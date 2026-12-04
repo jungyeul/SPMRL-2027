@@ -4,7 +4,9 @@
 
 SPMRL-2027 harmonises the constituency annotations of **Basque, French, German, Hebrew, Hungarian, Korean, Polish, and Swedish**. The source treebanks provide linguistically motivated analyses. This project expresses selected phrase categories, grammatical functions, and constituent domains through a common Penn-style organisation, preserving each sentence's overt terminals, order, punctuation, and native lexical POS inventory.
 
-The current release is **v0.3, a mechanically verified conversion candidate**. Construction-specific review records retain unresolved cases. It is not presented as an expert-adjudicated universal annotation standard. Arabic is outside the current release.
+The latest harmonisation is **v0.4, predicate-domains-v1**, with all eight full-data train/dev/test splits regenerated. It groups source-supported phrasal complements with their selecting predicate, preserves declared surface-order and scope exceptions, and uses exactly one `TOP` root. Native words and XPOS remain unchanged. See [the finalised rules and reproduction commands](docs/predicate-domains.md). Arabic is outside the current release.
+
+**The results below remain the archived v0.3 baseline.** New v0.4 parser runs use the same seed-1111, ten-pass pretrained static BU condition and reuse the current tokenizer/POS training. Revised-data results will be added after training and JP evaluation finish; v0.3 scores are not relabelled as v0.4 scores.
 
 **No datasets, trained weights, or complete predictions are stored in this repository.** Use the existing external dataset folders. This repository contains the converter, compact model-compatible Stanza source, JP evaluators, exact baseline settings, reproduction commands, and reported results.
 
