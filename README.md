@@ -6,6 +6,8 @@ SPMRL-2027 harmonises the constituency annotations of **Basque, French, German, 
 
 The latest harmonisation is **v0.4, predicate-domains-v1**, with all eight full-data train/dev/test splits regenerated. It groups source-supported phrasal complements with their selecting predicate, preserves declared surface-order and scope exceptions, and uses exactly one `TOP` root. Native words and XPOS remain unchanged. See [the finalised rules and reproduction commands](docs/predicate-domains.md). Arabic is outside the current release.
 
+A separate **original-structure, label-only alternative** preserves every source bracket and native XPOS, harmonises phrase labels, and reuses frozen upstream predictions for parser-only reruns. See [the alternative data policy and reproduction commands](docs/label-only.md). It does not replace v0.4 or the original treebanks.
+
 **The results below remain the archived v0.3 baseline.** New v0.4 parser runs use the same seed-1111, ten-pass pretrained static BU condition and reuse the current tokenizer/POS training. Revised-data results will be added after training and JP evaluation finish; v0.3 scores are not relabelled as v0.4 scores.
 
 **No datasets, trained weights, or complete predictions are stored in this repository.** Use the existing external dataset folders. This repository contains the converter, compact model-compatible Stanza source, JP evaluators, exact baseline settings, reproduction commands, and reported results.

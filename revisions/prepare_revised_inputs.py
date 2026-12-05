@@ -11,7 +11,7 @@ def digest(path):
     with Path(path).open('rb') as stream:
         for block in iter(lambda:stream.read(1024*1024),b''):h.update(block)
     return h.hexdigest()
-def reattach(work,revision,language):
+def reattach(work,revision,language,dataset_version="0.4-predicate-domains-v1"):
     from stanza.models.constituency import tree_reader
     from stanza.models.constituency.parse_transitions import TransitionScheme,Reduce
     from stanza.models.constituency.transition_sequence import build_sequence
@@ -22,7 +22,7 @@ def reattach(work,revision,language):
         if digest(frozen/filename)!=expected:raise ValueError('Frozen POS/cache hash changed: '+filename)
     out=revision/'inputs'/language;out.mkdir(parents=True,exist_ok=True)
     report={'language':language,'seed':1111,'reused_pos_model_sha256':digest(frozen/'best.pt'),
-        'new_pos_updates':0,'new_pos_inference':0,'dataset_version':'0.4-predicate-domains-v1','splits':{}}
+        'new_pos_updates':0,'new_pos_inference':0,'dataset_version':dataset_version,'splits':{}}
     for split in ('train','dev','test'):
         old=work/'data/constituency'/language/(split+'.mrg');new=revision/'data/constituency'/language/(split+'.mrg')
         if digest(old)!=ready['settings']['data'][split]:raise ValueError('POS source supervision changed')
