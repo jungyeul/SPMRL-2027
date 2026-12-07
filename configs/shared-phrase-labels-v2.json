@@ -1,0 +1,210 @@
+{
+  "version": "shared-phrase-labels-v2",
+  "bundle_version": "spmrl-original-phrase-structure-shared-labels-full-v2-20261205",
+  "shared_phrase_inventory": [
+    "ADJP",
+    "ADVP",
+    "CONJP",
+    "FRAG",
+    "INTJ",
+    "LST",
+    "NML",
+    "NP",
+    "NX",
+    "PP",
+    "PRN",
+    "PRT",
+    "QP",
+    "RRC",
+    "S",
+    "SBAR",
+    "SBARQ",
+    "SINV",
+    "SQ",
+    "UCP",
+    "VP",
+    "WHADJP",
+    "WHADVP",
+    "WHNP",
+    "WHPP",
+    "X"
+  ],
+  "root": "TOP",
+  "native_XPOS_preserved": true,
+  "structural_policy": "Original phrasal spans and ordered daughters, modulo declared non-phrasal layer omission and redundant same-category unary collapse; no new predicate/coordination domains.",
+  "root_policy": "One TOP outside preserved source phrase roots; technical wrappers promoted, no original S/NP root label discarded.",
+  "primary_sources": {
+    "hebrew": "HEBREW_SPMRL/doc/README.orig",
+    "basque": "BASQUE_SPMRL/doc/README.Basque.orig",
+    "hungarian": "HUNGARIAN_SPMRL/doc/README_Hungarian.orig.rtf",
+    "polish": "https://link.springer.com/article/10.1007/s10579-020-09511-7",
+    "swedish": "https://jnivre.github.io/files/talbanken05/index.html"
+  },
+  "converter_sha256": "70181c578386c795d4f949ac2cd5cc3234e12fabbe4137e8a9ffcb867a7401d5",
+  "totals": {
+    "train": 110542,
+    "dev": 12115,
+    "test": 13987,
+    "all_records": 136644
+  },
+  "files": {
+    "basque/train": {
+      "sentences": 7577,
+      "sha256": "d084a479e2c785928f687d24ae980d24dfaff69b9a607510ec24062e5854c11c",
+      "max_arity": 23,
+      "original_source_sha256": "e9a53176d99a8a9077d5b48025d3c38e08c4132d17de1f946587d34559993495"
+    },
+    "basque/dev": {
+      "sentences": 948,
+      "sha256": "b6d693d39fc41aabbef357c825806fca7bda99f53ce6dbaea2900594109a5b75",
+      "max_arity": 13,
+      "original_source_sha256": "1e7286a50e1c6d1f7f65918f6eccd8d0c6c246080fb8123acc0267f7c6be8abd"
+    },
+    "basque/test": {
+      "sentences": 946,
+      "sha256": "5140ec08818d517738f0d84212ba425a5fb2b6d732d4afbb24aaaf6d5cb5a2ec",
+      "max_arity": 12,
+      "original_source_sha256": "6e044835a694228a768c6a168225a49a4446bb2de99bb77ef4c9f182f6afdb9f"
+    },
+    "french/train": {
+      "sentences": 14759,
+      "sha256": "2679e03c6f9c7ef9d5d34485af176abb7b095202b7ff38adeaffc375c049dbf5",
+      "max_arity": 34,
+      "original_source_sha256": "a7d3ca5a0bc215f5960989e548ab507bcb6b6eb0b1392e871659353284550003"
+    },
+    "french/dev": {
+      "sentences": 1235,
+      "sha256": "33220153afd44a7d125935784cbebd5efb15be5e4f8ccd74bfe39dbbfc0662d4",
+      "max_arity": 23,
+      "original_source_sha256": "613c4ad2afbff650ea486447d9059f19c894cb7295d31bb8a6407349fc3dd14d"
+    },
+    "french/test": {
+      "sentences": 2541,
+      "sha256": "811a19186cefcf5d62c1099c84bf1d3f42fc142ae9c04e8c045de4458aa0786f",
+      "max_arity": 30,
+      "original_source_sha256": "ba68ffe666c060dee52ea0777189dc216ee32504e258bae3c177318c42d08706"
+    },
+    "german/train": {
+      "sentences": 40472,
+      "sha256": "d337b6c0b4a253c7b5e4ef2f5b5d64db90badba53434c360811b64e69b985e68",
+      "max_arity": 54,
+      "original_source_sha256": "899162ecb78d91851d08ab63468174ca8deb9b5ea4b61a9a31da6049acaa9317"
+    },
+    "german/dev": {
+      "sentences": 5000,
+      "sha256": "e1a8f0c9f78fbf6dfe1e8f2d31a9808add57b54da6c2f63ab088c69275fb93f9",
+      "max_arity": 39,
+      "original_source_sha256": "16472b9a9a2834e878c65e1eac245c24aca2b43fe0eb62dbf44ef7d7ba78e0e6"
+    },
+    "german/test": {
+      "sentences": 5000,
+      "sha256": "a805d27d881524aa5e10e24e17ffb6d96cc26f96398a075b36ce8260b70e3248",
+      "max_arity": 60,
+      "original_source_sha256": "70776a33834e73d9e9f5c9732bd1b13dd49340b3a46f7633dabaff959a3606e1"
+    },
+    "hebrew/train": {
+      "sentences": 5000,
+      "sha256": "783a4d79111373aaa41d62ba021db230fe64b6f9d283f60053d7fdf9137ed412",
+      "max_arity": 48,
+      "original_source_sha256": "83b6c62757f86909f9b016d592345fec40b65284f7147e19bcce750bd8b0d238"
+    },
+    "hebrew/dev": {
+      "sentences": 500,
+      "sha256": "2a7f3761d87734f1a3d23ece83eea35a7f5e806bc76ffea5010b6a02cee035bb",
+      "max_arity": 12,
+      "original_source_sha256": "875d6e9912b05e2df4221a29697aeca25a3bfec098abf27730d81ffee2e32bd0"
+    },
+    "hebrew/test": {
+      "sentences": 716,
+      "sha256": "9fa81b285145365519f29cc97a397f95511db310b2abc97fc081e7d8725ff753",
+      "max_arity": 49,
+      "original_source_sha256": "3c854ee8bbc45f1ffae161c45aee1e40e8eb3651375005259888c15cac42cfb7"
+    },
+    "hungarian/train": {
+      "sentences": 8146,
+      "sha256": "d1550826240f52c0a3a0195b910f5db05b7f2e70e7c7a8c33b01298f25aec875",
+      "max_arity": 45,
+      "original_source_sha256": "91708797861cb31782f9973b7878ad4602209c88ab962880bc2dd693402c3d60"
+    },
+    "hungarian/dev": {
+      "sentences": 1051,
+      "sha256": "a6b97eaf0046437693769f41865687b16c56735393acd80de737179339fa0f6d",
+      "max_arity": 20,
+      "original_source_sha256": "cd444a4478f483b84528423e725489cd92b92db5d58b1e47a6a205820b5836db"
+    },
+    "hungarian/test": {
+      "sentences": 1009,
+      "sha256": "27df75fdf386fc68513c0a3d4763dc16e82215df068d565104767a83440ed343",
+      "max_arity": 16,
+      "original_source_sha256": "f0cc2fb4070b8e6dc9c42bb74e2164321fa896d5bc75477707fab514ca1e51c2"
+    },
+    "korean/train": {
+      "sentences": 23010,
+      "sha256": "4d17f521a0577e9db85dc3f26ce6ab25c7be9679c58c4ebf9645a48c041bd969",
+      "max_arity": 23,
+      "original_source_sha256": "22590c2ff66c6c4071b806d1c342560c19786dec5ed9222e22e826fdfd386933"
+    },
+    "korean/dev": {
+      "sentences": 2066,
+      "sha256": "a3a7677a2b1a97309c228d96b5a241549b5d22d05d1878c94c63809942491b7b",
+      "max_arity": 26,
+      "original_source_sha256": "7fbc96c27e63e1a028560b6027683a4d25d11af856d42c69989ce28ab186df3a"
+    },
+    "korean/test": {
+      "sentences": 2287,
+      "sha256": "6375dfe8071f49d06b98395182c7816e695c5bf83a42f478de59a273751e317b",
+      "max_arity": 17,
+      "original_source_sha256": "45ba8da0a617697858930af84753f1ee24b761491adabb443f383bd708178127"
+    },
+    "polish/train": {
+      "sentences": 6578,
+      "sha256": "637f1231c1f62177383e74e121e262fb9421e6c40f488069b8792ba6503bf4c9",
+      "max_arity": 13,
+      "original_source_sha256": "7e9155dc19637cdd2c32353dd276665d53037dfcd6e287a57d4aff523c38a566"
+    },
+    "polish/dev": {
+      "sentences": 821,
+      "sha256": "8ce9102c44f1f005252daff5b9f5e80ef8f502acaba2644af24626c37adbbfe9",
+      "max_arity": 9,
+      "original_source_sha256": "ff9cde8fc5fe6bdb7fd0bd108a26e077f15af96995ead7b1f661c2197193a153"
+    },
+    "polish/test": {
+      "sentences": 822,
+      "sha256": "413120a9cd618532f50828349de84494f84b8e3fb331c762bc1369e1420039b8",
+      "max_arity": 9,
+      "original_source_sha256": "5d9789838055ebc19394593b78bb8859c98b058c6dfb09353c1f1a43df8bed0f"
+    },
+    "swedish/train": {
+      "sentences": 5000,
+      "sha256": "b451d920d32489871c4e3f0e7bc58417bdb200b763c06443369388bacb00199d",
+      "max_arity": 31,
+      "original_source_sha256": "2f533f81a074649f9c6f6e301a9d343ca127f145be8b341b69dadd1563078b18"
+    },
+    "swedish/dev": {
+      "sentences": 494,
+      "sha256": "b03ebaf2c34d74a444d20b4898d694dd63ebe074e53d35d8dcb9e1a8f44c96f4",
+      "max_arity": 16,
+      "original_source_sha256": "5927007841451a687e953f6e4b70227fe69829488ee2b4bafe6395fa45e4fb85"
+    },
+    "swedish/test": {
+      "sentences": 666,
+      "sha256": "a567271faae7efb4a1dd85d5052c627238b07a12e2a5ce6aeb10d88611be3cf0",
+      "max_arity": 23,
+      "original_source_sha256": "256dcd53c2044bc3b57a5c402322e56ea1967efe9fbd12437802e7309e7706de"
+    }
+  },
+  "unary_policy": "Collapse identical mapped base categories only when incoming function sets are identical or compatible by inclusion; preserve and audit distinct functions.",
+  "results": "Separate alt v2 results; earlier v1 and structural v0.4 scores remain distinct.",
+  "experiment_name": "alt v2",
+  "training": {
+    "system": "canonical arity-specific non-binary BOTTOM_UP",
+    "oracle": "static",
+    "seed": 1111,
+    "complete_passes": 10,
+    "epoch_size": 0,
+    "duplicate_trees": "retained",
+    "input": "word and frozen predicted XPOS",
+    "protocol": "configs/experiment.json",
+    "upstream_training_repeated": false
+  }
+}

@@ -10,10 +10,10 @@ def main():
     if out.exists():p.error('Choose a new preparation output')
     sys.path.insert(0,str(bundle/'code'))
     import harmonise_ptb as h
-    from label_only import topology,lexical,VERSION
+    from label_only import topology,lexical
     spec=importlib.util.spec_from_file_location('label_only_surface_tools',Path(__file__).with_name('prepare_data.py'));surface=importlib.util.module_from_spec(spec);spec.loader.exec_module(surface)
-    manifest=json.loads((bundle/'manifest.json').read_text());previous=json.loads((base/'preparation.json').read_text());report=copy.deepcopy(previous)
-    report.update(dataset=manifest['bundle_version'],condition_version=VERSION,source_manifest_sha256=digest(bundle/'manifest.json'),language_versions=manifest['language_versions'],upstream_training_repeated=False,topology='original linguistic SPMRL topology; bare preterminal TOP wrappers recorded in source manifest',languages={})
+    manifest=json.loads((bundle/'manifest.json').read_text());VERSION=manifest['version'];previous=json.loads((base/'preparation.json').read_text());report=copy.deepcopy(previous)
+    report.update(dataset=manifest['bundle_version'],condition_version=VERSION,source_manifest_sha256=digest(bundle/'manifest.json'),language_versions=manifest['language_versions'],upstream_training_repeated=False,topology=manifest.get('structural_policy',manifest.get('topology','source bundle topology')),languages={})
     out.mkdir(parents=True)
     for lang in manifest['languages']:
         details=copy.deepcopy(previous['languages'][lang]);details['splits']={}
