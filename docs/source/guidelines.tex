@@ -72,13 +72,13 @@
 
 \doublespacing
 
-This document specifies the structural Penn-style SPMRL release \texttt{0.4-predicate-domains-v1}. Its eight sections examine the original and harmonised Basque, French, German, Hebrew, Hungarian, Korean, Polish, and Swedish trees. The comparison covers all 136,644 sentences in the largest supplied training, development, and test splits; Hebrew and Swedish use their supplied 5,000-sentence training sets. Original files remain unchanged. This is the structural release used for the paper's main experiment, not alt v2, which preserves original phrasal attachments with shared labels \citep{seddah-etal-2013-SPMRL,seddah-etal-2014-SPMRL}.
+This document specifies the structural Penn-style SPMRL release \texttt{0.4-predicate-domains-v1}. Its eight sections examine the original and harmonised Basque, French, German, Hebrew, Hungarian, Korean, Polish, and Swedish trees. The comparison covers all 136,644 sentences in the largest supplied training, development, and test splits; Hebrew and Swedish use their supplied 5,000-sentence training sets. Original files remain unchanged. This is the structural release used for the paper's main experiment. The companion structure-preserving SPMRL harmonises retained phrase labels while preserving source phrasal attachments after declared annotation-layer projection and compatible redundant-unary normalisation \citep{seddah-etal-2013-SPMRL,seddah-etal-2014-SPMRL}.
 
 The Penn motivation is an interpretable separation of phrase category, grammatical function, and predicate domain. A subject is distinguished from the phrase containing a verb and its internal dependents, while a predicative expression can retain its own category. The original Penn work motivates consistent, relatively skeletal bracketing; the later bracketing guidelines make the relevant attachment conventions explicit \citep{marcus-etal-1993-building,bies-EtAl:1995}. Here those principles are applied without changing overt word order, adding empty subjects or copulas, or replacing native lexical XPOS. OBJ and OBL are declared extensions of the function inventory; NML follows a later Penn-style nominal annotation \citep{vadas-curran-2007-adding}. The target is a multilingual adaptation with construction-specific retention rules. The source treebanks have their own linguistic and annotation motivations.
 
 All argument--predicate configurations are inspected through the distinctions actually encoded in the released trees. Each language has a complete table of observed function/category combinations, a complete inventory of ordered directly marked complement frames in VPs with an immediate overt verbal head, and an inventory of unmarked phrasal children in verbal and adjectival domains. These are annotation profiles, not independently inferred valency dictionaries. An unmarked NP can still be a recipient; a VP with no directly marked complement can contain an unmarked dependent, an omitted argument, or an embedded verbal projection. The broad OBL relation can include dependents whose lexical selection is not established by the conversion. Topic is kept distinct from subject. Counts refer to phrase occurrences, including nested annotated projections, rather than distinct semantic participants.
 
-Eight three-way comparisons foreground the difference between original SPMRL, alt v2 and Penn-style structural harmonisation. They use the same root-to-terminal orientation and terminal numbering in every panel. Teal boxes identify new or regrouped Penn-style projections, and dashed amber edges identify changed incoming attachments; new projections can also occupy an existing word span. Shared label normalisation and retained structure are distinguished from those changes. Thirty complete original--harmonised sentence pairs provide the additional construction examples. The harmonised tree appears above the original, with the original root growing upward to the corresponding terminal row. Dashed guides identify unchanged terminal positions. Long labels wrap typographically without changing their strings. Inline feature bundles are omitted only from the drawings; original incoming functions and lexical XPOS remain visible. Hebrew and Korean romanisation is a display convention, and each example has a gloss and translation. Terminal spans in the explanations are one-based and inclusive; sentence identifiers give the split and one-based position within the original release. Standard PTB bracket aliases are decoded when comparing surface forms. Thirty-five Korean sentences use such aliases in the shared Korean parent; their decoded forms and native XPOS agree with the source.
+Eight three-way comparisons foreground the difference between original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation. They use the same root-to-terminal orientation and terminal numbering in every panel. Teal boxes identify new or regrouped Penn-style projections, and dashed amber edges identify changed incoming attachments; new projections can also occupy an existing word span. Shared label normalisation and retained structure are distinguished from those changes. Thirty complete original--harmonised sentence pairs provide the additional construction examples. The harmonised tree appears above the original, with the original root growing upward to the corresponding terminal row. Dashed guides identify unchanged terminal positions. Long labels wrap typographically without changing their strings. Inline feature bundles are omitted only from the drawings; original incoming functions and lexical XPOS remain visible. Hebrew and Korean romanisation is a display convention, and each example has a gloss and translation. Terminal spans in the explanations are one-based and inclusive; sentence identifiers give the split and one-based position within the original release. Standard PTB bracket aliases are decoded when comparing surface forms. Thirty-five Korean sentences use such aliases in the shared Korean parent; their decoded forms and native XPOS agree with the source.
 
 The conversion records distinguish changes inherited from the parent from the final predicate-domain revision. A zero count in the final-revision table therefore does not mean that a sentence is identical to the original. In every language, contiguous complement expansion requires a uniquely identified predicate domain and respects explicit subjects/topics, coordination, punctuation, independent clauses, and unresolved intervening phrases. A following subject can prevent a complete continuous VP even when the semantic dependency is clear. The document records the resulting partial or retained structures directly. It does not supply a more complete analysis in a drawing than the released data actually contains.
 
@@ -96,9 +96,9 @@ A source GV identifies verbal and inflectional material without necessarily incl
 
 
 % BEGIN THREE-WAY CONTRAST basque
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{Preverbal object and postverbal recipient enter one VP}. The original GV and the alt v2 VP contain only \textit{adierazi zioten} at terminals 7--8. The Penn-style VP spans terminals 4--9: it contains the preceding NP-OBJ, the verbal complex and the following recipient \textit{AEKri}. The change groups arguments on both sides of the verb while leaving the subject outside the predicate domain.
+\textbf{Preverbal object and postverbal recipient enter one VP}. The original GV and the structure-preserving SPMRL VP contain only \textit{adierazi zioten} at terminals 7--8. The Penn-style VP spans terminals 4--9: it contains the preceding NP-OBJ, the verbal complex and the following recipient \textit{AEKri}. The change groups arguments on both sides of the verb while leaving the subject outside the predicate domain.
 
 SN/GV and SUJ/CD/CI receive shared category/function labels, the profiles differ in ESPEC-layer handling, and final punctuation is attached to the clause separately from the VP expansion. The coordinated subject and the order of object, verb and recipient are preserved.
 
@@ -168,7 +168,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.946}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -290,7 +290,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Basque, dev sentence 229. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Basque, dev sentence 229. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-basque}
 \end{figure}
 % END THREE-WAY CONTRAST basque
@@ -1191,9 +1191,9 @@ A lexical clitic retains its native POS. An explicit subject projection at the l
 
 
 % BEGIN THREE-WAY CONTRAST french
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The clausal object becomes a daughter of the selecting VP}. The original VN and the alt v2 VP cover \textit{diront} at terminal 3, with the finite clausal object at terminals 4--8 as a sibling. The Penn-style VP spans 3--8 and dominates both the verb and SBAR-OBJ. Inside that complement, the verbal projection also expands from \textit{fonctionnent} at 7 to \textit{fonctionnent bien} at 7--8; the adverb is not reclassified as an argument.
+\textbf{The clausal object becomes a daughter of the selecting VP}. The original VN and the structure-preserving SPMRL VP cover \textit{diront} at terminal 3, with the finite clausal object at terminals 4--8 as a sibling. The Penn-style VP spans 3--8 and dominates both the verb and SBAR-OBJ. Inside that complement, the verbal projection also expands from \textit{fonctionnent} at 7 to \textit{fonctionnent bien} at 7--8; the adverb is not reclassified as an argument.
 
 SENT/Sint/Ssub and SUJ become S/S/SBAR and SBJ independently of the changed matrix and embedded VP membership. Each subject remains outside its own VP, and \textit{que} remains outside the embedded S.
 
@@ -1250,7 +1250,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{1.000}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -1348,7 +1348,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{French, dev sentence 1182. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{French, dev sentence 1182. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-french}
 \end{figure}
 % END THREE-WAY CONTRAST french
@@ -2394,9 +2394,9 @@ Finite and non-finite verbal material can receive separate VP projections, and a
 
 
 % BEGIN THREE-WAY CONTRAST german
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The finite auxiliary and its non-finite complement form one VP}. In the original and alt v2 trees, \textit{haben} at terminal 3 and the non-finite VP at terminals 4--9 are separate daughters of S. The Penn-style analysis introduces a VP over 3--9, containing the finite auxiliary and the existing VP-COMP. The lower predicate retains its dative and accusative dependents and its adverb.
+\textbf{The finite auxiliary and its non-finite complement form one VP}. In the original and structure-preserving SPMRL trees, \textit{haben} at terminal 3 and the non-finite VP at terminals 4--9 are separate daughters of S. The Penn-style analysis introduces a VP over 3--9, containing the finite auxiliary and the existing VP-COMP. The lower predicate retains its dative and accusative dependents and its adverb.
 
 OC, DA and OA become COMP, IOBJ and OBJ, while root and punctuation normalisation remain separate from the new auxiliary--complement grouping. The lower VP's internal arguments and their preverbal order are preserved.
 
@@ -2452,7 +2452,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.896}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -2550,7 +2550,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{German, dev sentence 2941. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{German, dev sentence 2941. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-german}
 \end{figure}
 % END THREE-WAY CONTRAST german
@@ -3437,16 +3437,16 @@ Unclassified phrase boundary & 22 \\
 
 \label{sec:hebrew}
 
-The Hebrew source explicitly separates terminals, lexical POS, syntactic POS, and phrases. A lexical item can have a syntactic use distinct from its lexical classification. Version 0.4 omits an eligible unary SYN layer while retaining lexical XPOS and the phrase above it. A branching SYN group is handled by the declared multiword correspondence rather than the unary rule. This differs from alt v2's projection of all declared syntactic-POS layers.
+The Hebrew source explicitly separates terminals, lexical POS, syntactic POS, and phrases. A lexical item can have a syntactic use distinct from its lexical classification. Version 0.4 omits an eligible unary SYN layer while retaining lexical XPOS and the phrase above it. A branching SYN group is handled by the declared multiword correspondence rather than the unary rule. This differs from structure-preserving SPMRL's projection of all declared syntactic-POS layers.
 
 SUBJ and OBJ support SBJ and OBJ; CCOMP, XCOMP, RELCOMP, and COMP share COMP, while POBJ and GOBJ receive OBL. These are distinctions in incoming function, not instructions to change an NP into a PP. In particular, a PP can bear COMP while its internal nominal complement bears OBL. PREDP-PRD with one eligible NP, ADJP, PP, or ADVP daughter transfers PRD to that daughter. An adjectival or nominal predicate can consequently remain nonverbal when the source has no overt copula. Overt COP or verbal/participial predicates follow the verbal-domain rules. Person and tense properties are not inferred from an English translation.
 
 
 
 % BEGIN THREE-WAY CONTRAST hebrew
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The matrix and embedded predicates include their complements}. The original and alt v2 analyses keep the matrix BN-tagged predicate at terminal 2 separate from the complement clause at 3--9. The Penn-style VP spans 2--9 and contains that clause. Inside the clause, the predicate at 5 and PP-COMP at 6--9 also become daughters of one VP spanning 5--9. The two changes are nested predicate domains, rather than one movement of all dependents to the matrix predicate.
+\textbf{The matrix and embedded predicates include their complements}. The original and structure-preserving SPMRL analyses keep the matrix BN-tagged predicate at terminal 2 separate from the complement clause at 3--9. The Penn-style VP spans 2--9 and contains that clause. Inside the clause, the predicate at 5 and PP-COMP at 6--9 also become daughters of one VP spanning 5--9. The two changes are nested predicate domains, rather than one movement of all dependents to the matrix predicate.
 
 SYN-layer removal, function correspondences and the change from VP-PRD to VP are annotation decisions distinct from the new dominance of the complement clause and PP. The embedded subject remains inside its own clause, and all segmented terminals and BN preterminals are preserved.
 
@@ -3536,7 +3536,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.814}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -3660,7 +3660,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Hebrew, dev sentence 421. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Hebrew, dev sentence 421. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-hebrew}
 \end{figure}
 % END THREE-WAY CONTRAST hebrew
@@ -4737,7 +4737,7 @@ Coordination boundary & 4 \\
 
 \label{sec:hungarian}
 
-The source has a broad CP category, rich morphological case, and intermediate V/V0, INF/INF0, and PA/PA0 projections. The shared clause correspondence is S; CP is not treated as sufficient evidence for the English S/SBAR distinction. Selected unary intermediate layers are omitted, but a branching grouping is retained under the declared category correspondence. PA has the inherited VP counterpart in this structural release. The later ADVP decision used for PA in alt v2 is not silently substituted here.
+The source has a broad CP category, rich morphological case, and intermediate V/V0, INF/INF0, and PA/PA0 projections. The shared clause correspondence is S; CP is not treated as sufficient evidence for the English S/SBAR distinction. Selected unary intermediate layers are omitted, but a branching grouping is retained under the declared category correspondence. PA has the inherited VP counterpart in this structural release. The later ADVP decision used for PA in structure-preserving SPMRL is not silently substituted here.
 
 Missing functions on eligible existing phrases can be supplemented from exactly aligned native dependency records when the phrase has a unique incoming lexical head. SUBJ, OBJ, OBL, and PRED support SBJ, OBJ, OBL, and PRD, including the documented composite relations referring to deleted VAN or ELL nodes. No deleted node is recreated. Nominative case alone is not taken to prove subjecthood, and a lexical adjective does not force an NP-PRD to become ADJP. The source's category, the word's lexical class, and the phrase's predicate function remain separately inspectable.
 
@@ -4747,9 +4747,9 @@ Supplementation applies only to an existing, undecorated NP, PP, S, or SBAR afte
 
 
 % BEGIN THREE-WAY CONTRAST hungarian
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{Preverbal oblique and postverbal object enter the predicate domain}. The original verbal projection and the alt v2 VP cover \textit{kifejleszti} at terminal 6. The Penn-style VP spans terminals 3--10 and contains the preceding NP-OBL, the verb and the following NP-OBJ. The subject at 1--2 remains outside. Function assignment identifies the admitted dependents; the wider VP is the separate structural operation that groups them.
+\textbf{Preverbal oblique and postverbal object enter the predicate domain}. The original verbal projection and the structure-preserving SPMRL VP cover \textit{kifejleszti} at terminal 6. The Penn-style VP spans terminals 3--10 and contains the preceding NP-OBL, the verb and the following NP-OBJ. The subject at 1--2 remains outside. Function assignment identifies the admitted dependents; the wider VP is the separate structural operation that groups them.
 
 Promotion of V0 and category correspondences are distinct from the SBJ/OBL/OBJ functions supplied by the structural profile's admitted aligned dependency evidence. Nominal internal groupings and the oblique--verb--object order are preserved.
 
@@ -4816,7 +4816,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.985}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -4930,7 +4930,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Hungarian, dev sentence 1031. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Hungarian, dev sentence 1031. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-hungarian}
 \end{figure}
 % END THREE-WAY CONTRAST hungarian
@@ -5585,7 +5585,7 @@ Domain & Unmarked child & Occurrences \\
 
 \subsection{Applied and retained structural decisions}
 
-The profile retains the broad S correspondence for CP and the inherited PA treatment; the differing alt v2 choices belong to that separate dataset. Unmarked nominals remain unmarked where aligned native evidence cannot establish an incoming role. Three training sentences lack a usable dependency correspondence but remain constituency examples. Nominal and adjectival predication is not forced into a VP with a silent copula. Consequently the frame census must be read together with the separate nonverbal-predicate and unmarked-dependent inventories.
+The profile retains the broad S correspondence for CP and the inherited PA treatment; the differing structure-preserving SPMRL choices belong to that separate dataset. Unmarked nominals remain unmarked where aligned native evidence cannot establish an incoming role. Three training sentences lack a usable dependency correspondence but remain constituency examples. Nominal and adjectival predication is not forced into a VP with a silent copula. Consequently the frame census must be read together with the separate nonverbal-predicate and unmarked-dependent inventories.
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -5643,9 +5643,9 @@ For a preceding S to enter the selecting VP as a quotative complement, its final
 Single-terminal \textit{geureotago} or \textit{geureondago} can have a concessive/discourse reading. These cases require the narrower registered selectors corresponding to thinking, certainty, belief, assertion, or saying. Other selectors retain the clause's existing scope. No clause is absorbed solely because it is adjacent to a verb. The resulting restrictions encode an explicit selection policy while preserving uncertain readings for inspection.
 
 % BEGIN THREE-WAY CONTRAST korean
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The overt subject attaches to S outside the verbal domain}. The original and alt v2 outer VP contain the overt subject \textit{jaebeori} at terminal 2 as well as the following predicate expression. In the Penn-style tree, NP-SBJ at 2 is a daughter of S and the VP begins at terminal 3 and ends at 9. The subject's incoming attachment therefore changes even though its word span is unchanged. Punctuation placement does not account for this contrast. Within the remaining predicate expression, an added S projection spans the cash-giving expression at terminals 4--6.
+\textbf{The overt subject attaches to S outside the verbal domain}. The original and structure-preserving SPMRL outer VP contain the overt subject \textit{jaebeori} at terminal 2 as well as the following predicate expression. In the Penn-style tree, NP-SBJ at 2 is a daughter of S and the VP begins at terminal 3 and ends at 9. The subject's incoming attachment therefore changes even though its word span is unchanged. Punctuation placement does not account for this contrast. Within the remaining predicate expression, an added S projection spans the cash-giving expression at terminals 4--6.
 
 IP/AUXP correspondences and the SBJ/OBJ functions are distinguished from subject reattachment; the recipient with jca and the focused nominal with jxc remain unmarked NPs. The recipient and focused nominal keep their word order, and eojeol segmentation and composite XPOS are unchanged.
 
@@ -5721,7 +5721,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.881}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -5859,7 +5859,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Korean, dev sentence 1731. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Korean, dev sentence 1731. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-korean}
 \end{figure}
 % END THREE-WAY CONTRAST korean
@@ -6723,7 +6723,7 @@ Native quotative domain unresolved & 2 \\
 
 \label{sec:polish}
 
-The source distinguishes clauses, constituent phrases, syntactic forms, and valency-related layers. zdanie corresponds to S; fno, fwe, fpt, fps, fpm, and fzd correspond to NP, VP, ADJP, ADVP, PP, and SBAR. A unary form or function layer can be omitted while keeping its native lexical preterminal. A branching form or function layer retains its grouping under its declared counterpart or X. Version 0.4 therefore differs from alt v2, which projects the declared annotation layers at any arity.
+The source distinguishes clauses, constituent phrases, syntactic forms, and valency-related layers. zdanie corresponds to S; fno, fwe, fpt, fps, fpm, and fzd correspond to NP, VP, ADJP, ADVP, PP, and SBAR. A unary form or function layer can be omitted while keeping its native lexical preterminal. A branching form or function layer retains its grouping under its declared counterpart or X. Version 0.4 therefore differs from structure-preserving SPMRL, which projects the declared annotation layers at any arity.
 
 Exact native dependency correspondence can supply SBJ, OBJ, and IOBJ to eligible existing phrases with one external head. Native morphological case remains in source lexical annotation; it is not used as a universal function dictionary. A genitive NP can be an object in a negative construction, and a dative recipient can remain functionally unspecified when the declared supplementation does not establish IOBJ on its phrase. The conversion preserves analytic verb forms and overt infinitival expressions. It does not infer an English auxiliary hierarchy for every finite selector, and it does not collapse every nested S or NP simply because their labels coincide.
 
@@ -6733,9 +6733,9 @@ The dependency supplement operates on exactly aligned, undecorated NP, PP, S, an
 
 
 % BEGIN THREE-WAY CONTRAST polish
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The preverbal object joins the impersonal predicate in VP}. The original and alt v2 analyses place the object at terminals 1--3, the predicate \textit{założono} at 4 and the temporal PP at 5--10 in separate clause-level groups. The Penn-style VP spans 1--10 and includes the object, the impersonal verb and that existing temporal expression. The PP keeps its category and internal grouping; inclusion in this wider VP does not label it a selected argument.
+\textbf{The preverbal object joins the impersonal predicate in VP}. The original and structure-preserving SPMRL analyses place the object at terminals 1--3, the predicate \textit{założono} at 4 and the temporal PP at 5--10 in separate clause-level groups. The Penn-style VP spans 1--10 and includes the object, the impersonal verb and that existing temporal expression. The PP keeps its category and internal grouping; inclusion in this wider VP does not label it a selected argument.
 
 Removal of syntactic-form and valency layers and the object's OBJ function are separate from replacing the narrow verbal projection with the wider predicate grouping. The predicate remains impersonal, and no subject is inserted.
 
@@ -6840,7 +6840,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.739}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -6980,7 +6980,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Polish, dev sentence 517. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Polish, dev sentence 517. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-polish}
 \end{figure}
 % END THREE-WAY CONTRAST polish
@@ -7675,7 +7675,7 @@ Domain & Unmarked child & Occurrences \\
 
 \subsection{Applied and retained structural decisions}
 
-A minimal VP and an argument outside it can coexist in the released continuous profile. Analytic forms, infinitival selectors, and nominalisations are not all normalised to one hierarchy. Branching form/valency layers retain their grouping, including X where the shared phrase category remains unresolved; genuine different-category unary phrases are not deleted by a blanket reduction. These choices distinguish structural version 0.4 from alt v2. Native case and valency information remain evidence in the original resource even where the shared functional suffix is unavailable.
+A minimal VP and an argument outside it can coexist in the released continuous profile. Analytic forms, infinitival selectors, and nominalisations are not all normalised to one hierarchy. Branching form/valency layers retain their grouping, including X where the shared phrase category remains unresolved; genuine different-category unary phrases are not deleted by a blanket reduction. These choices distinguish structural version 0.4 from structure-preserving SPMRL. Native case and valency information remain evidence in the original resource even where the shared functional suffix is unavailable.
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -7724,9 +7724,9 @@ An overt copula can combine with a source-supported predicative phrase within VP
 
 
 % BEGIN THREE-WAY CONTRAST swedish
-\subsection{Structural contrast with alt v2}
+\subsection{Structural contrast with structure-preserving SPMRL}
 
-\textbf{The copula and adjectival predicate form a verbal domain}. The original and alt v2 trees place \textit{är} at terminal 5, the adjectival predicate at 6 and PP-MOD at 7--10 as separate daughters of S. The Penn-style tree introduces a VP spanning 5--10 that contains all three. The adjective remains ADJP-PRD, and the PP retains MOD rather than becoming an object or being newly declared a selected complement.
+\textbf{The copula and adjectival predicate form a verbal domain}. The original and structure-preserving SPMRL trees place \textit{är} at terminal 5, the adjectival predicate at 6 and PP-MOD at 7--10 as separate daughters of S. The Penn-style tree introduces a VP spanning 5--10 that contains all three. The adjective remains ADJP-PRD, and the PP retains MOD rather than becoming an object or being newly declared a selected complement.
 
 SS/SP/AA and AP receive the shared SBJ/PRD/MOD functions and ADJP category independently of the new VP mother. The subject's internal PP and the overt copula--adjective--PP order are preserved.
 
@@ -7791,7 +7791,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\textbf{(b) Alt v2}\par
+\textbf{(b) Structure-preserving SPMRL}\par
 \scalebox{0.843}{%
 \begin{forest}
 for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
@@ -7907,7 +7907,7 @@ for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=
 ]
 \end{forest}}
 \par\smallskip
-\caption{Swedish, dev sentence 126. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\caption{Swedish, dev sentence 126. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
 \label{fig:contrast-swedish}
 \end{figure}
 % END THREE-WAY CONTRAST swedish

@@ -19,7 +19,9 @@ The harmonisation preserves overt terminals, word order, punctuation, and native
 
 ## Reading the guidelines
 
-Each language chapter begins with a direct **original → alt v2 → Penn-style** comparison. Boxed projections and dashed attachment edges make the structural changes visible.
+Each language chapter begins with a direct **original SPMRL → structure-preserving SPMRL → Penn-style structural harmonisation** comparison. Boxed projections and dashed attachment edges make the structural changes visible.
+
+**Structure-preserving label harmonisation** produces **structure-preserving SPMRL**: it maps retained phrase categories to shared labels while preserving source phrasal attachments after declared annotation-layer projection and compatible redundant-unary normalisation. Penn-style structural harmonisation additionally changes selected predicate and clause domains, as shown in the three-way comparisons.
 
 The guide also contains **30 complete sentence pairs** and **86 tables** covering label mappings, observed argument configurations, and applied or retained structural decisions. Each paired diagram places the harmonised tree above the original, with corresponding terminals aligned. Examples include glosses and English translations; Hebrew and Korean tree diagrams use romanisation.
 

@@ -1,6 +1,6 @@
-# Shared phrase labels over original phrasal analyses
+# Structure-preserving label harmonisation
 
-The experiment is called **alt v2**; its dataset identity is `shared-phrase-labels-v2`. Every retained phrase uses the declared Penn-style base inventory. Native terminals and lexical XPOS remain unchanged, including atomic Korean combinations. The eight largest training splits and their development/test splits are retained. Source files and previous v0.4/v1 conditions remain unchanged.
+**Structure-preserving label harmonisation** produces **structure-preserving SPMRL**; its stable dataset identity is `shared-phrase-labels-v2`. Source phrasal attachments are preserved after the declared annotation-layer projection and compatible redundant-unary normalisation. Every retained phrase uses the declared Penn-style base inventory. Native terminals and lexical XPOS remain unchanged, including atomic Korean combinations. The eight largest training splits and their development/test splits are retained. Source files and previous v0.4/v1 conditions remain unchanged.
 
 ## The distinction between phrase and annotation
 
@@ -43,7 +43,7 @@ The manifest records all 24 file identities, source mappings, omissions, unary m
 
 ## Results belong to their dataset version
 
-The completed node-preserving alternative scores belong to `label-only-original-structure-v1`. Structural-harmonisation scores belong to `0.4-predicate-domains-v1`. Neither set evaluates v2. The alt v2 baseline trains the parser with the same pretrained/LoRA protocol, seed 1111 and ten complete passes. Upstream tokenization and POS models remain shared. All three test conditions use one development-selected checkpoint; upstream score counts are checked against the frozen reference.
+The completed node-preserving alternative scores belong to `label-only-original-structure-v1`. Structural-harmonisation scores belong to `0.4-predicate-domains-v1`. Neither set evaluates the structure-preserving dataset. The structure-preserving SPMRL baseline trains the parser with the same pretrained/LoRA protocol, seed 1111 and ten complete passes. Upstream tokenization and POS models remain shared. All three test conditions use one development-selected checkpoint; upstream score counts are checked against the frozen reference.
 
 ## Source documentation
 
@@ -51,19 +51,19 @@ The completed node-preserving alternative scores belong to `label-only-original-
 - [Składnica's annotation layers](https://link.springer.com/article/10.1007/s10579-020-09511-7), section 3, distinguish syntactic forms, constituent phrases and valency projections.
 - [Talbanken05](https://jnivre.github.io/files/talbanken05/index.html) describes the source phrase-structure and grammatical-function representations.
 
-## Train and evaluate alt v2
+## Train and evaluate structure-preserving SPMRL
 
-Use the validated v2 pipeline directory and the existing shared study containing frozen tokenizer/POS checkpoints, readiness records and tagged caches.
+Use the validated structure-preserving pipeline directory and the existing shared study containing frozen tokenizer/POS checkpoints, readiness records and tagged caches.
 
 ```sh
 python -m revisions.run_alt_v2 --work /path/to/shared-study --revision /path/to/shared-phrase-labels-v2/pipeline --upstream /path/to/shared-resource-bundle --language swedish --stage parser --device cuda:0
 python -m revisions.run_alt_v2 --work /path/to/shared-study --revision /path/to/shared-phrase-labels-v2/pipeline --upstream /path/to/shared-resource-bundle --language swedish --stage evaluate --device cuda:0
 ```
 
-Repeat independently for all eight languages. Hebrew and Swedish also require new alt v2 parsers because their phrase targets have changed.
+Repeat independently for all eight languages. Hebrew and Swedish also require new structure-preserving SPMRL parsers because their phrase targets have changed.
 
 The runner rejects an incorrect dataset identity or a preparation record that no longer matches its validated hashes. It preserves the pinned native model source, shared resource configuration, full functional labels, duplicate trees, static oracle, and complete-pass budget. Adapter updates and the frozen transformer base are checked. Raw evaluation reuses the exact cached sentence boundaries, tokens, spans, and predicted POS. The jp-preprocessing/jp-evalb framework supplies all four F1 measures and gold-boundary/gold-POS diagnostics.
 
-Models use saved_models/LANGUAGE/1111/parser-alt-v2; results use results/alt-v2. Both directories remain outside Git. Each result records condition_name as alt v2 and dataset_version as shared-phrase-labels-v2. Earlier conditions are not overwritten. Alt v2 test scores are reported only after the corresponding training and evaluation complete.
+Models use saved_models/LANGUAGE/1111/parser-alt-v2; results use results/alt-v2. Both directories remain outside Git. Result records retain their original machine-readable condition and dataset-version fields for compatibility; the dataset version is `shared-phrase-labels-v2`. Earlier conditions are not overwritten. Structure-preserving SPMRL test scores are reported only after the corresponding training and evaluation complete.
 
-Current verified alt v2 results cover seven completed ten-pass parsers and all three test conditions; German remains pending. See [unrounded scores and counts](../results/alt-v2.json) and the [LaTeX table](../results/alt-v2-table.tex). Earlier v1 scores have not been substituted for missing v2 results.
+Current verified structure-preserving SPMRL results cover seven completed ten-pass parsers and all three test conditions; German remains pending. See [unrounded scores and counts](../results/alt-v2.json) and the [LaTeX table](../results/alt-v2-table.tex). Earlier v1 scores have not been substituted for missing structure-preserving results.

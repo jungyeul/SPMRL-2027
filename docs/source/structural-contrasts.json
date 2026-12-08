@@ -122,7 +122,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/basque-dev-229-alt_v2.svg",
         "width": 807.522,
         "height": 178.647,
@@ -246,7 +246,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/french-dev-1182-alt_v2.svg",
         "width": 611.564,
         "height": 205.457,
@@ -364,7 +364,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/german-dev-2941-alt_v2.svg",
         "width": 849.475,
         "height": 177.383,
@@ -511,7 +511,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/hebrew-dev-421-alt_v2.svg",
         "width": 945.632,
         "height": 258.503,
@@ -652,7 +652,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/hungarian-1031-alt_v2.svg",
         "width": 782.354,
         "height": 177.179,
@@ -849,7 +849,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/korean-dev-1731-alt_v2.svg",
         "width": 875.241,
         "height": 288.983,
@@ -990,7 +990,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/polish-517-alt_v2.svg",
         "width": 1030.988,
         "height": 291.505,
@@ -1131,7 +1131,7 @@
       },
       {
         "condition": "alt_v2",
-        "title": "Alt v2",
+        "title": "Structure-preserving SPMRL",
         "asset": "assets/contrasts/swedish-126-alt_v2.svg",
         "width": 897.576,
         "height": 205.457,

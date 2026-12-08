@@ -21,7 +21,7 @@ from harmonise_ptb import parse,preterminal
 SOURCE=ROOT/'docs/source/guidelines.tex'
 RECORDS=ROOT/'docs/source/structural-contrasts.json'
 NOTES=ROOT/'docs/source/structural-contrast-notes.json'
-CONDITIONS=[('original','Original SPMRL'),('alt_v2','Alt v2'),('penn','Penn-style structural harmonisation')]
+CONDITIONS=[('original','Original SPMRL'),('alt_v2','Structure-preserving SPMRL'),('penn','Penn-style structural harmonisation')]
 ALIASES={'-LRB-':'(','-RRB-':')','-LSB-':'[','-RSB-':']','-LCB-':'{','-RCB-':'}'}
 
 
@@ -205,12 +205,12 @@ def main():
     for r in records:
         n=notes[r['key']];panels=forests(r,dims)
         scale=min(1.,140/max(p['width_mm'] for p in panels),172/(sum(p['height_mm'] for p in panels)+24))
-        pieces=[r'\subsection{Structural contrast with alt v2}',r'\textbf{'+esc(n['headline'])+r'}. '+prose(n['change']),prose(n['normalisation'])+' '+prose(n['preserved']),r'The three panels show the same complete '+esc(r['split'])+' sentence '+str(r['sentence_index'])+r' in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:'+r['key']+r'} supplies the full interlinear gloss and translation.',r'\begin{figure}[!htbp]',r'\centering\singlespacing\footnotesize']
+        pieces=[r'\subsection{Structural contrast with structure-preserving SPMRL}',r'\textbf{'+esc(n['headline'])+r'}. '+prose(n['change']),prose(n['normalisation'])+' '+prose(n['preserved']),r'The three panels show the same complete '+esc(r['split'])+' sentence '+str(r['sentence_index'])+r' in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:'+r['key']+r'} supplies the full interlinear gloss and translation.',r'\begin{figure}[!htbp]',r'\centering\singlespacing\footnotesize']
         r['panels']=[]
         for i,p in enumerate(panels):
             pieces.extend([r'\textbf{('+chr(97+i)+') '+esc(p['title'])+r'}\par',r'\scalebox{'+f'{scale:.3f}'+r'}{%',r'\begin{forest}',p['forest'],r'\end{forest}}',r'\par\smallskip'])
             r['panels'].append({'condition':p['condition'],'title':p['title'],'asset':'assets/contrasts/'+r['key']+'-'+p['condition']+'.svg','width':round(p['width_mm']*72/25.4*2,3),'height':round(p['height_mm']*72/25.4*2,3),'forest_sha256':sha256(p['forest'].strip().encode()).hexdigest()})
-        caption=r['language'].capitalize()+', '+r['split']+' sentence '+str(r['sentence_index'])+'. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.'
+        caption=r['language'].capitalize()+', '+r['split']+' sentence '+str(r['sentence_index'])+'. Original, structure-preserving SPMRL and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to structure-preserving SPMRL. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.'
         pieces.extend([r'\caption{'+esc(caption)+r'}',r'\label{fig:contrast-'+r['language']+r'}',r'\end{figure}'])
         block='\n\n'.join(pieces[:4])+'\n\n'+'\n'.join(pieces[4:])
         start='% BEGIN THREE-WAY CONTRAST '+r['language'];end='% END THREE-WAY CONTRAST '+r['language']
@@ -224,7 +224,7 @@ def main():
         for key in list(r):
             if key.startswith('_'):r.pop(key)
     old='Thirty complete sentence pairs make the conversion decisions inspectable.'
-    new='Eight three-way comparisons foreground the difference between original SPMRL, alt v2 and Penn-style structural harmonisation. They use the same root-to-terminal orientation and terminal numbering in every panel. Teal boxes identify new or regrouped Penn-style projections, and dashed amber edges identify changed incoming attachments; new projections can also occupy an existing word span. Shared label normalisation and retained structure are distinguished from those changes. Thirty complete original--harmonised sentence pairs provide the additional construction examples.'
+    new='Eight three-way comparisons foreground the difference between original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation. They use the same root-to-terminal orientation and terminal numbering in every panel. Teal boxes identify new or regrouped Penn-style projections, and dashed amber edges identify changed incoming attachments; new projections can also occupy an existing word span. Shared label normalisation and retained structure are distinguished from those changes. Thirty complete original--harmonised sentence pairs provide the additional construction examples.'
     if old in text:text=text.replace(old,new,1)
     assert text.split(r'\begin{document}',1)[0]==head
     SOURCE.write_text(text)

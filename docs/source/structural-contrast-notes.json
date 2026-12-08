@@ -1,7 +1,7 @@
 {
   "basque-dev-229": {
     "headline": "Preverbal object and postverbal recipient enter one VP",
-    "change": "The original GV and the alt v2 VP contain only adierazi zioten at terminals 7–8. The Penn-style VP spans terminals 4–9: it contains the preceding NP-OBJ, the verbal complex and the following recipient AEKri. The change groups arguments on both sides of the verb while leaving the subject outside the predicate domain.",
+    "change": "The original GV and the structure-preserving SPMRL VP contain only adierazi zioten at terminals 7–8. The Penn-style VP spans terminals 4–9: it contains the preceding NP-OBJ, the verbal complex and the following recipient AEKri. The change groups arguments on both sides of the verb while leaving the subject outside the predicate domain.",
     "normalisation": "SN/GV and SUJ/CD/CI receive shared category/function labels, the profiles differ in ESPEC-layer handling, and final punctuation is attached to the clause separately from the VP expansion.",
     "preserved": "The coordinated subject and the order of object, verb and recipient are preserved.",
     "focus_nodes": [
@@ -17,7 +17,7 @@
   },
   "french-dev-1182": {
     "headline": "The clausal object becomes a daughter of the selecting VP",
-    "change": "The original VN and the alt v2 VP cover diront at terminal 3, with the finite clausal object at terminals 4–8 as a sibling. The Penn-style VP spans 3–8 and dominates both the verb and SBAR-OBJ. Inside that complement, the verbal projection also expands from fonctionnent at 7 to fonctionnent bien at 7–8; the adverb is not reclassified as an argument.",
+    "change": "The original VN and the structure-preserving SPMRL VP cover diront at terminal 3, with the finite clausal object at terminals 4–8 as a sibling. The Penn-style VP spans 3–8 and dominates both the verb and SBAR-OBJ. Inside that complement, the verbal projection also expands from fonctionnent at 7 to fonctionnent bien at 7–8; the adverb is not reclassified as an argument.",
     "normalisation": "SENT/Sint/Ssub and SUJ become S/S/SBAR and SBJ independently of the changed matrix and embedded VP membership.",
     "preserved": "Each subject remains outside its own VP, and que remains outside the embedded S.",
     "focus_nodes": [
@@ -40,7 +40,7 @@
   },
   "german-dev-2941": {
     "headline": "The finite auxiliary and its non-finite complement form one VP",
-    "change": "In the original and alt v2 trees, haben at terminal 3 and the non-finite VP at terminals 4–9 are separate daughters of S. The Penn-style analysis introduces a VP over 3–9, containing the finite auxiliary and the existing VP-COMP. The lower predicate retains its dative and accusative dependents and its adverb.",
+    "change": "In the original and structure-preserving SPMRL trees, haben at terminal 3 and the non-finite VP at terminals 4–9 are separate daughters of S. The Penn-style analysis introduces a VP over 3–9, containing the finite auxiliary and the existing VP-COMP. The lower predicate retains its dative and accusative dependents and its adverb.",
     "normalisation": "OC, DA and OA become COMP, IOBJ and OBJ, while root and punctuation normalisation remain separate from the new auxiliary–complement grouping.",
     "preserved": "The lower VP’s internal arguments and their preverbal order are preserved.",
     "focus_nodes": [
@@ -56,7 +56,7 @@
   },
   "hebrew-dev-421": {
     "headline": "The matrix and embedded predicates include their complements",
-    "change": "The original and alt v2 analyses keep the matrix BN-tagged predicate at terminal 2 separate from the complement clause at 3–9. The Penn-style VP spans 2–9 and contains that clause. Inside the clause, the predicate at 5 and PP-COMP at 6–9 also become daughters of one VP spanning 5–9. The two changes are nested predicate domains, rather than one movement of all dependents to the matrix predicate.",
+    "change": "The original and structure-preserving SPMRL analyses keep the matrix BN-tagged predicate at terminal 2 separate from the complement clause at 3–9. The Penn-style VP spans 2–9 and contains that clause. Inside the clause, the predicate at 5 and PP-COMP at 6–9 also become daughters of one VP spanning 5–9. The two changes are nested predicate domains, rather than one movement of all dependents to the matrix predicate.",
     "normalisation": "SYN-layer removal, function correspondences and the change from VP-PRD to VP are annotation decisions distinct from the new dominance of the complement clause and PP.",
     "preserved": "The embedded subject remains inside its own clause, and all segmented terminals and BN preterminals are preserved.",
     "focus_nodes": [
@@ -75,11 +75,11 @@
         ]
       }
     ],
-    "focus_description": "Highlight the matrix VP over predicate plus SBAR-COMP and the embedded VP over predicate plus PP-COMP; both contrast with narrow predicate-only VPs in alt v2."
+    "focus_description": "Highlight the matrix VP over predicate plus SBAR-COMP and the embedded VP over predicate plus PP-COMP; both contrast with narrow predicate-only VPs in structure-preserving SPMRL."
   },
   "hungarian-1031": {
     "headline": "Preverbal oblique and postverbal object enter the predicate domain",
-    "change": "The original verbal projection and the alt v2 VP cover kifejleszti at terminal 6. The Penn-style VP spans terminals 3–10 and contains the preceding NP-OBL, the verb and the following NP-OBJ. The subject at 1–2 remains outside. Function assignment identifies the admitted dependents; the wider VP is the separate structural operation that groups them.",
+    "change": "The original verbal projection and the structure-preserving SPMRL VP cover kifejleszti at terminal 6. The Penn-style VP spans terminals 3–10 and contains the preceding NP-OBL, the verb and the following NP-OBJ. The subject at 1–2 remains outside. Function assignment identifies the admitted dependents; the wider VP is the separate structural operation that groups them.",
     "normalisation": "Promotion of V0 and category correspondences are distinct from the SBJ/OBL/OBJ functions supplied by the structural profile’s admitted aligned dependency evidence.",
     "preserved": "Nominal internal groupings and the oblique–verb–object order are preserved.",
     "focus_nodes": [
@@ -91,11 +91,11 @@
         ]
       }
     ],
-    "focus_description": "Highlight the wide VP over terminals 3–10 rather than treating the new function suffixes as the structural difference; the alt v2 predicate spans only terminal 6."
+    "focus_description": "Highlight the wide VP over terminals 3–10 rather than treating the new function suffixes as the structural difference; the structure-preserving SPMRL predicate spans only terminal 6."
   },
   "korean-dev-1731": {
     "headline": "The overt subject attaches to S outside the verbal domain",
-    "change": "The original and alt v2 outer VP contain the overt subject jaebeori at terminal 2 as well as the following predicate expression. In the Penn-style tree, NP-SBJ at 2 is a daughter of S and the VP begins at terminal 3 and ends at 9. The subject’s incoming attachment therefore changes even though its word span is unchanged. Punctuation placement does not account for this contrast. Within the remaining predicate expression, an added S projection spans the cash-giving expression at terminals 4–6.",
+    "change": "The original and structure-preserving SPMRL outer VP contain the overt subject jaebeori at terminal 2 as well as the following predicate expression. In the Penn-style tree, NP-SBJ at 2 is a daughter of S and the VP begins at terminal 3 and ends at 9. The subject’s incoming attachment therefore changes even though its word span is unchanged. Punctuation placement does not account for this contrast. Within the remaining predicate expression, an added S projection spans the cash-giving expression at terminals 4–6.",
     "normalisation": "IP/AUXP correspondences and the SBJ/OBJ functions are distinguished from subject reattachment; the recipient with jca and the focused nominal with jxc remain unmarked NPs.",
     "preserved": "The recipient and focused nominal keep their word order, and eojeol segmentation and composite XPOS are unchanged.",
     "focus_nodes": [
@@ -125,7 +125,7 @@
   },
   "polish-517": {
     "headline": "The preverbal object joins the impersonal predicate in VP",
-    "change": "The original and alt v2 analyses place the object at terminals 1–3, the predicate założono at 4 and the temporal PP at 5–10 in separate clause-level groups. The Penn-style VP spans 1–10 and includes the object, the impersonal verb and that existing temporal expression. The PP keeps its category and internal grouping; inclusion in this wider VP does not label it a selected argument.",
+    "change": "The original and structure-preserving SPMRL analyses place the object at terminals 1–3, the predicate założono at 4 and the temporal PP at 5–10 in separate clause-level groups. The Penn-style VP spans 1–10 and includes the object, the impersonal verb and that existing temporal expression. The PP keeps its category and internal grouping; inclusion in this wider VP does not label it a selected argument.",
     "normalisation": "Removal of syntactic-form and valency layers and the object’s OBJ function are separate from replacing the narrow verbal projection with the wider predicate grouping.",
     "preserved": "The predicate remains impersonal, and no subject is inserted.",
     "focus_nodes": [
@@ -137,11 +137,11 @@
         ]
       }
     ],
-    "focus_description": "Highlight VP over terminals 1–10 and its dominance over NP-OBJ; alt v2 has a clause with a predicate-only VP at 4, so the comparison must show labels and parent relations as well as spans."
+    "focus_description": "Highlight VP over terminals 1–10 and its dominance over NP-OBJ; structure-preserving SPMRL has a clause with a predicate-only VP at 4, so the comparison must show labels and parent relations as well as spans."
   },
   "swedish-126": {
     "headline": "The copula and adjectival predicate form a verbal domain",
-    "change": "The original and alt v2 trees place är at terminal 5, the adjectival predicate at 6 and PP-MOD at 7–10 as separate daughters of S. The Penn-style tree introduces a VP spanning 5–10 that contains all three. The adjective remains ADJP-PRD, and the PP retains MOD rather than becoming an object or being newly declared a selected complement.",
+    "change": "The original and structure-preserving SPMRL trees place är at terminal 5, the adjectival predicate at 6 and PP-MOD at 7–10 as separate daughters of S. The Penn-style tree introduces a VP spanning 5–10 that contains all three. The adjective remains ADJP-PRD, and the PP retains MOD rather than becoming an object or being newly declared a selected complement.",
     "normalisation": "SS/SP/AA and AP receive the shared SBJ/PRD/MOD functions and ADJP category independently of the new VP mother.",
     "preserved": "The subject’s internal PP and the overt copula–adjective–PP order are preserved.",
     "focus_nodes": [

@@ -2,7 +2,7 @@
 
 The HTML guideline is published at **https://jungyeul.github.io/SPMRL-2027/** once GitHub Pages is enabled and these changes are pushed. It follows the reading/navigation approach of [Korean treebanks](https://jungyeul.github.io/korean-treebanks/), with English pages for all eight SPMRL languages.
 
-The preserved source is [source/guidelines.tex](source/guidelines.tex). This is the supplied structural **v0.4-predicate-domains-v1** guide, with eight direct original/alt v2/Penn-style comparisons, 30 complete original/harmonised sentence pairs, 86 mapping/inventory/decision tables and 57 construction or inventory sections. The website does not change conversion rules, dataset contents or experimental results. The alternative v2 condition remains separate.
+The preserved source is [source/guidelines.tex](source/guidelines.tex). This is the supplied structural **v0.4-predicate-domains-v1** guide, with eight direct original/structure-preserving SPMRL/Penn-style comparisons, 30 complete original/harmonised sentence pairs, 86 mapping/inventory/decision tables and 57 construction or inventory sections. The website does not change conversion rules, dataset contents or experimental results. The structure-preserving SPMRL condition remains separate. Its source phrasal attachments are retained after declared annotation-layer projection and compatible redundant-unary normalisation.
 
 ## Update the website
 
