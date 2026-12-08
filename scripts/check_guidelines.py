@@ -26,6 +26,9 @@ class Document(HTMLParser):
 
 
 def main():
+    root_index = (SITE.parent/'index.html').read_text()
+    assert 'http-equiv="refresh" content="0; url=docs/"' in root_index
+    assert 'README' not in root_index and (SITE.parent/'.nojekyll').is_file()
     manifest=json.loads((SITE/'guidelines-manifest.json').read_text())
     assert manifest['source_sha256']==sha256(SOURCE.read_bytes()).hexdigest()
     assert manifest['languages']==LANGUAGES

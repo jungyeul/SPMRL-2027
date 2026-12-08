@@ -28,3 +28,9 @@ Open `http://localhost:8000/`. The site also works by opening `docs/index.html` 
 In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Push the changes to `main`, or run **Publish harmonisation guidelines** from the Actions tab. The workflow validates the committed pages before publishing `docs/` to the project URL. It does not train parsers or access dataset folders.
 
 If the existing Pages setting uses **Deploy from a branch** instead, select `main` and `/docs`; the committed site is also directly usable in that configuration. Use only one deployment method.
+
+## If the homepage shows the repository README
+
+The guidelines are `docs/index.html`. Publishing the repository root through Jekyll without a homepage can display the README and its development or experiment summaries. Those summaries are not part of the supplied guidelines.
+
+Publish `docs/` using the workflow above, or select **Deploy from a branch → main → /docs** in Pages settings. For an existing `main → /(root)` configuration, the root `index.html` opens `docs/` directly and `.nojekyll` keeps the files static. This entry point does not change the repository README, conversion rules, results or history.
