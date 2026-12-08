@@ -1,5 +1,5 @@
 \contentsline {section}{\numberline {1}Basque}{4}{section.1}%
-\contentsline {subsection}{\numberline {1.1}Structural contrast with alt v2}{5}{subsection.1.1}%
+\contentsline {subsection}{\numberline {1.1}Structural contrast with structure-preserving SPMRL}{5}{subsection.1.1}%
 \contentsline {subsection}{\numberline {1.2}Basque case marking and preverbal objects}{5}{subsection.1.2}%
 \contentsline {subsection}{\numberline {1.3}Objects and a dative recipient}{9}{subsection.1.3}%
 \contentsline {subsection}{\numberline {1.4}A finite clausal object}{11}{subsection.1.4}%
@@ -7,7 +7,7 @@
 \contentsline {subsection}{\numberline {1.6}Observed argument and predicate configurations}{15}{subsection.1.6}%
 \contentsline {subsection}{\numberline {1.7}Applied and retained structural decisions}{15}{subsection.1.7}%
 \contentsline {section}{\numberline {2}French}{20}{section.2}%
-\contentsline {subsection}{\numberline {2.1}Structural contrast with alt v2}{20}{subsection.2.1}%
+\contentsline {subsection}{\numberline {2.1}Structural contrast with structure-preserving SPMRL}{20}{subsection.2.1}%
 \contentsline {subsection}{\numberline {2.2}French verbal complementation and adjective coordination}{23}{subsection.2.2}%
 \contentsline {subsection}{\numberline {2.3}A clitic subject and an infinitival object}{25}{subsection.2.3}%
 \contentsline {subsection}{\numberline {2.4}A finite complement and its inner clause}{27}{subsection.2.4}%
@@ -15,7 +15,7 @@
 \contentsline {subsection}{\numberline {2.6}Observed argument and predicate configurations}{31}{subsection.2.6}%
 \contentsline {subsection}{\numberline {2.7}Applied and retained structural decisions}{31}{subsection.2.7}%
 \contentsline {section}{\numberline {3}German}{39}{section.3}%
-\contentsline {subsection}{\numberline {3.1}Structural contrast with alt v2}{39}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.1}Structural contrast with structure-preserving SPMRL}{39}{subsection.3.1}%
 \contentsline {subsection}{\numberline {3.2}German modal and infinitival projection}{42}{subsection.3.2}%
 \contentsline {subsection}{\numberline {3.3}Accusative and dative dependents in a verbal complex}{43}{subsection.3.3}%
 \contentsline {subsection}{\numberline {3.4}A reported finite complement}{45}{subsection.3.4}%
@@ -23,7 +23,7 @@
 \contentsline {subsection}{\numberline {3.6}Observed argument and predicate configurations}{47}{subsection.3.6}%
 \contentsline {subsection}{\numberline {3.7}Applied and retained structural decisions}{52}{subsection.3.7}%
 \contentsline {section}{\numberline {4}Hebrew}{53}{section.4}%
-\contentsline {subsection}{\numberline {4.1}Structural contrast with alt v2}{53}{subsection.4.1}%
+\contentsline {subsection}{\numberline {4.1}Structural contrast with structure-preserving SPMRL}{53}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Hebrew nominal and adjectival predication}{56}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}An overt copula with an adjectival predicate}{58}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}A complementiser and embedded participial predication}{60}{subsection.4.4}%
@@ -32,7 +32,7 @@
 \contentsline {subsection}{\numberline {4.7}Applied and retained structural decisions}{64}{subsection.4.7}%
 \contentsline {section}{\numberline {5}Hungarian}{69}{section.5}%
 \contentsline {subsection}{\numberline {5.1}When dependency evidence licenses a phrase function}{69}{subsection.5.1}%
-\contentsline {subsection}{\numberline {5.2}Structural contrast with alt v2}{70}{subsection.5.2}%
+\contentsline {subsection}{\numberline {5.2}Structural contrast with structure-preserving SPMRL}{70}{subsection.5.2}%
 \contentsline {subsection}{\numberline {5.3}Hungarian case, obliques, and verbal domain}{70}{subsection.5.3}%
 \contentsline {subsection}{\numberline {5.4}A case-marked expression in a verbal idiom}{74}{subsection.5.4}%
 \contentsline {subsection}{\numberline {5.5}An adjectival predicate with nominal distribution}{75}{subsection.5.5}%
@@ -40,26 +40,26 @@
 \contentsline {subsection}{\numberline {5.7}Applied and retained structural decisions}{76}{subsection.5.7}%
 \contentsline {section}{\numberline {6}Korean}{81}{section.6}%
 \contentsline {subsection}{\numberline {6.1}Nominal and quotative predicate criteria}{81}{subsection.6.1}%
-\contentsline {subsection}{\numberline {6.2}Structural contrast with alt v2}{82}{subsection.6.2}%
+\contentsline {subsection}{\numberline {6.2}Structural contrast with structure-preserving SPMRL}{82}{subsection.6.2}%
 \contentsline {subsection}{\numberline {6.3}Korean verbal nominalisation and object scope}{82}{subsection.6.3}%
-\contentsline {subsection}{\numberline {6.4}Korean selected quotative complementation}{86}{subsection.6.4}%
-\contentsline {subsection}{\numberline {6.5}A recipient, a focused nominal and subject separation}{88}{subsection.6.5}%
-\contentsline {subsection}{\numberline {6.6}A causal connective does not license quotation}{90}{subsection.6.6}%
-\contentsline {subsection}{\numberline {6.7}Observed argument and predicate configurations}{92}{subsection.6.7}%
-\contentsline {subsection}{\numberline {6.8}Applied and retained structural decisions}{93}{subsection.6.8}%
-\contentsline {section}{\numberline {7}Polish}{95}{section.7}%
-\contentsline {subsection}{\numberline {7.1}When native valency information changes the shared tree}{95}{subsection.7.1}%
-\contentsline {subsection}{\numberline {7.2}Structural contrast with alt v2}{96}{subsection.7.2}%
-\contentsline {subsection}{\numberline {7.3}Polish grammatical projections and impersonal predication}{98}{subsection.7.3}%
-\contentsline {subsection}{\numberline {7.4}A finite selector and its infinitival expression}{100}{subsection.7.4}%
-\contentsline {subsection}{\numberline {7.5}A postverbal subject and a dative recipient}{102}{subsection.7.5}%
-\contentsline {subsection}{\numberline {7.6}Observed argument and predicate configurations}{104}{subsection.7.6}%
-\contentsline {subsection}{\numberline {7.7}Applied and retained structural decisions}{105}{subsection.7.7}%
-\contentsline {section}{\numberline {8}Swedish}{107}{section.8}%
-\contentsline {subsection}{\numberline {8.1}Structural contrast with alt v2}{107}{subsection.8.1}%
-\contentsline {subsection}{\numberline {8.2}Swedish copular predication and retained nominal scope}{109}{subsection.8.2}%
-\contentsline {subsection}{\numberline {8.3}A finite modal, reflexive dependent and clausal object}{111}{subsection.8.3}%
-\contentsline {subsection}{\numberline {8.4}An infinitival predicate with two nominal dependents}{113}{subsection.8.4}%
-\contentsline {subsection}{\numberline {8.5}Inversion and the boundary of a continuous VP}{115}{subsection.8.5}%
-\contentsline {subsection}{\numberline {8.6}Observed argument and predicate configurations}{116}{subsection.8.6}%
-\contentsline {subsection}{\numberline {8.7}Applied and retained structural decisions}{119}{subsection.8.7}%
+\contentsline {subsection}{\numberline {6.4}Korean selected quotative complementation}{87}{subsection.6.4}%
+\contentsline {subsection}{\numberline {6.5}A recipient, a focused nominal and subject separation}{89}{subsection.6.5}%
+\contentsline {subsection}{\numberline {6.6}A causal connective does not license quotation}{91}{subsection.6.6}%
+\contentsline {subsection}{\numberline {6.7}Observed argument and predicate configurations}{93}{subsection.6.7}%
+\contentsline {subsection}{\numberline {6.8}Applied and retained structural decisions}{94}{subsection.6.8}%
+\contentsline {section}{\numberline {7}Polish}{96}{section.7}%
+\contentsline {subsection}{\numberline {7.1}When native valency information changes the shared tree}{96}{subsection.7.1}%
+\contentsline {subsection}{\numberline {7.2}Structural contrast with structure-preserving SPMRL}{97}{subsection.7.2}%
+\contentsline {subsection}{\numberline {7.3}Polish grammatical projections and impersonal predication}{99}{subsection.7.3}%
+\contentsline {subsection}{\numberline {7.4}A finite selector and its infinitival expression}{101}{subsection.7.4}%
+\contentsline {subsection}{\numberline {7.5}A postverbal subject and a dative recipient}{103}{subsection.7.5}%
+\contentsline {subsection}{\numberline {7.6}Observed argument and predicate configurations}{105}{subsection.7.6}%
+\contentsline {subsection}{\numberline {7.7}Applied and retained structural decisions}{106}{subsection.7.7}%
+\contentsline {section}{\numberline {8}Swedish}{108}{section.8}%
+\contentsline {subsection}{\numberline {8.1}Structural contrast with structure-preserving SPMRL}{108}{subsection.8.1}%
+\contentsline {subsection}{\numberline {8.2}Swedish copular predication and retained nominal scope}{110}{subsection.8.2}%
+\contentsline {subsection}{\numberline {8.3}A finite modal, reflexive dependent and clausal object}{112}{subsection.8.3}%
+\contentsline {subsection}{\numberline {8.4}An infinitival predicate with two nominal dependents}{114}{subsection.8.4}%
+\contentsline {subsection}{\numberline {8.5}Inversion and the boundary of a continuous VP}{116}{subsection.8.5}%
+\contentsline {subsection}{\numberline {8.6}Observed argument and predicate configurations}{117}{subsection.8.6}%
+\contentsline {subsection}{\numberline {8.7}Applied and retained structural decisions}{120}{subsection.8.7}%

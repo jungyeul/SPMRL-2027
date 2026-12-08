@@ -1,14 +1,14 @@
 # Fdb version 4
-["bibtex guidelines"] 1796726433.46659 "guidelines.aux" "guidelines.bbl" "guidelines" 1796726507.17013 0
+["bibtex guidelines"] 1796733268.51374 "guidelines.aux" "guidelines.bbl" "guidelines" 1796733349.54388 0
   "./references.bib" 1796704255.1888 3123 3b4f22efa8abd9f94fd4e0dcb1786294 ""
   "/usr/local/texlive/2026/texmf-dist/bibtex/bst/natbib/plainnat.bst" 1233624470 26816 ffe5423d2019860bad9f54bc402fac15 ""
-  "guidelines.aux" 1796726506.50303 95046 dfce7df129fa230b93a71002f2e89d45 "pdflatex"
+  "guidelines.aux" 1796733348.87782 95871 e6ff14c69b87e704cef12afb8e541c46 "pdflatex"
   (generated)
   "guidelines.bbl"
   "guidelines.blg"
   (rewritten before read)
-["pdflatex"] 1796726433.60132 "/Users/jungyeul/ChatGPT/Universal constituencies/SPMRL-2027/docs/source/guidelines.tex" "guidelines.pdf" "guidelines" 1796726507.1706 0
-  "/Users/jungyeul/ChatGPT/Universal constituencies/SPMRL-2027/docs/source/guidelines.tex" 1796726262.77561 463432 d0801031bc9fb30b280e04dcea3679ff ""
+["pdflatex"] 1796733268.67265 "/Users/jungyeul/ChatGPT/Universal constituencies/SPMRL-2027/docs/source/guidelines.tex" "guidelines.pdf" "guidelines" 1796733349.54428 0
+  "/Users/jungyeul/ChatGPT/Universal constituencies/SPMRL-2027/docs/source/guidelines.tex" 1796733223.65682 464483 4b88341e75eaef2cd5efce6aa28f00c1 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/enc/dvips/cm-super/cm-super-t1.enc" 1136849721 2971 def0b6c1f0b107b3b936def894055589 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/map/fontname/texfonts.map" 1577235249 3524 cb3e574dea2d1052e39280babc910dc8 ""
   "/usr/local/texlive/2026/texmf-dist/fonts/tfm/jknappen/ec/ecbi1728.tfm" 1136768653 3072 2959528dccaaa7d10ad6a2c207db6ce3 ""
@@ -311,10 +311,10 @@
   "/usr/local/texlive/2026/texmf-var/fonts/map/pdftex/updmap/pdftex.map" 1777203197 5573038 b99aad5e4898a9034e953632f940512b ""
   "/usr/local/texlive/2026/texmf-var/web2c/pdftex/pdflatex.fmt" 1777203097 3636774 a4c0df130a2091d6517ebc1c1b057bd2 ""
   "/usr/local/texlive/2026/texmf.cnf" 1774209515 577 648cd9f92f9c0eac486f4c71c85cfbbe ""
-  "guidelines.aux" 1796726506.50303 95046 dfce7df129fa230b93a71002f2e89d45 "pdflatex"
-  "guidelines.bbl" 1796726433.59554 3198 e7cd376c843f21382f7d6f8002825b00 "bibtex guidelines"
-  "guidelines.out" 1796726506.50917 16868 8d79b04f087943568d8b79d6b1fd5874 "pdflatex"
-  "guidelines.toc" 1796726506.50952 6763 40c8ad3332b001095c7a8d96c3239dba "pdflatex"
+  "guidelines.aux" 1796733348.87782 95871 e6ff14c69b87e704cef12afb8e541c46 "pdflatex"
+  "guidelines.bbl" 1796733268.66646 3198 e7cd376c843f21382f7d6f8002825b00 "bibtex guidelines"
+  "guidelines.out" 1796733348.8843 17668 530fbb6d880b481e2596c4ecbe91930f "pdflatex"
+  "guidelines.toc" 1796733348.88476 6923 3328e1d64debbc3aa7eebcaf29e31ec5 "pdflatex"
   (generated)
   "guidelines.aux"
   "guidelines.log"
