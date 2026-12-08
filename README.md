@@ -12,6 +12,10 @@ The revised **original-phrase-structure alternative, v2**, maps every retained p
 
 **No datasets, trained weights, or complete predictions are stored in this repository.** Use the existing external dataset folders. This repository contains the converter, compact model-compatible Stanza source, JP evaluators, exact baseline settings, reproduction commands, and reported results.
 
+## Online conversion guidelines
+
+The [web guideline](https://jungyeul.github.io/SPMRL-2027/) presents structural **v0.4** language by language, with 30 original/harmonised sentence pairs, scalable Forest diagrams, label mappings, construction inventories, glosses and references. Read the [local HTML version](docs/index.html) or see [website maintenance and GitHub Pages setup](docs/github-pages.md). The supplied [single-file LaTeX source](docs/source/guidelines.tex) is preserved. The website is documentation; datasets and trained models remain outside Git.
+
 ## What is harmonised
 
 - Shared phrase categories include `S`, `NP`, `VP`, `PP`, `ADJP`, `ADVP`, `NML`, and coordination categories.
