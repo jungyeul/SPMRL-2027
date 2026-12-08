@@ -133,13 +133,27 @@ class Builder:
         self.subsection_number = 0
         self.current_page = 'index.html'
         self.figure_data = {}
+        contrast_path = SITE/'source/structural-contrasts.json'
+        notes_path = SITE/'source/structural-contrast-notes.json'
+        self.contrasts = {}
+        self.contrast_notes = json.loads(notes_path.read_text()) if notes_path.exists() else {}
+        if contrast_path.exists():
+            records = json.loads(contrast_path.read_text())
+            assert isinstance(records, list), 'Structural contrast records must be a list'
+            self.contrasts = {item['language'].lower(): item for item in records}
+            assert len(self.contrasts) == len(records), 'Duplicate contrast language'
         for env, items, prefix in [('table', self.tables, 'Table'), ('figure', self.figures, 'Figure'), ('exe', self.examples, 'Example')]:
             for n, match in enumerate(items, 1):
                 text = match.group()
                 labels = re.findall(r'\\label\{([^}]+)\}', text)
                 lang = next(m.group(1).lower() for m in reversed(list(re.finditer(r'\\section\{([^}]+)\}', self.body[:match.start()]))))
                 for label in labels:
-                    suffix = ('a' if label.endswith('-harm') else 'b') if env == 'figure' and label != labels[-1] else ''
+                    suffix = ''
+                    if env == 'figure' and label != labels[-1]:
+                        if figure_key(text).startswith('contrast-'):
+                            suffix = 'a' if label.endswith('-original') else 'b' if label.endswith(('-alt-v2', '-alt_v2', '-alt')) else 'c'
+                        else:
+                            suffix = 'a' if label.endswith('-harm') else 'b'
                     self.refs[label] = (f'{lang}.html#{label}', f'{n}{suffix}', prefix)
         for n, lang in enumerate(LANGUAGES, 1):
             self.refs[f'sec:{lang.lower()}'] = (f'{lang.lower()}.html', str(n), 'Section')
@@ -250,6 +264,8 @@ class Builder:
         label = re.findall(r'\\label\{([^}]+)\}', text)[-1]
         _, number, _ = self.refs[label]
         key = figure_key(text)
+        if key.startswith('contrast-'):
+            return self.contrast(text)
         asset = f'assets/trees/{key}.svg'
         svg = ET.parse(SITE / asset).getroot()
         meta = json.loads(svg.find('{http://www.w3.org/2000/svg}metadata').text)
@@ -258,8 +274,59 @@ class Builder:
         caption = self.inline(argument(text, 'caption'))
         trees = self.brackets(forest)
         caption_plain = self.plain(argument(text, 'caption'))
-        self.figure_data[key] = {'number':int(number),'forest_sha256':meta['forest_sha256'],'display_brackets':trees}
+        self.figure_data[key] = {'kind':'paired','number':int(number),'forest_sha256':meta['forest_sha256'],'display_brackets':trees}
         return f'''<figure class="paired-tree" id="{label}"><div class="figure-toolbar"><span>Harmonised above · original below</span><div><button type="button" data-fit="tree-{key}" aria-pressed="false">Fit to width</button><a href="{asset}" download>Download SVG</a></div></div><div class="tree-frame" id="tree-{key}" tabindex="0" role="region" aria-label="Scrollable aligned trees"><img src="{asset}" width="{svg.get('width')}" height="{svg.get('height')}" loading="lazy" alt="{escape(caption_plain,quote=True)} Harmonised tree above; original tree below; dashed lines align terminals."></div><figcaption><strong>Figure {number}.</strong> {caption}</figcaption><details><summary>Read the displayed trees in bracket notation</summary><p>These transcriptions retain the figure's labels and display forms; inline feature bundles are omitted and Hebrew/Korean forms are romanised.</p><h4 id="{label}-harm">Penn-style</h4><pre><code>{escape(trees[0])}</code></pre><h4 id="{label}-original">Original</h4><pre><code>{escape(trees[1])}</code></pre></details></figure>'''
+
+    def contrast(self, text):
+        label = re.findall(r'\\label\{([^}]+)\}', text)[-1]
+        _, number, _ = self.refs[label]
+        language = figure_key(text).removeprefix('contrast-')
+        if language not in self.contrasts:
+            raise SystemExit('Missing structural contrast record for ' + language + '. Create docs/source/structural-contrasts.json before building.')
+        data = self.contrasts[language]
+        key = data['key']
+        if key not in self.contrast_notes:
+            raise SystemExit('Missing editorial contrast notes for ' + key)
+        notes = self.contrast_notes[key]
+        forests = [m.group(1).strip() for m in re.finditer(r'\\begin\{forest\}(.*?)\\end\{forest\}', text, re.S)]
+        panels = data['panels']
+        assert len(forests) == len(panels) == 3, language
+        assert [p['condition'] for p in panels] == ['original', 'alt_v2', 'penn'], language
+        legend = '<ul class="contrast-legend" aria-label="How structural changes are marked"><li><span class="legend-key context" aria-hidden="true"></span><strong>Context</strong> — source and shared structure</li><li><span class="legend-key domain" aria-hidden="true"></span><strong>New or regrouped domain</strong> — highlighted predicate or clause projection</li><li><span class="legend-key attachment" aria-hidden="true"></span><strong>Changed attachment</strong> — a dependent has a different parent</li></ul>'
+        rendered = []
+        panel_records = []
+        conditions = {'original':'Source analysis', 'alt_v2':'Source phrasal groupings after normalisation', 'penn':'Structural changes highlighted'}
+        NS = '{http://www.w3.org/2000/svg}'
+        for panel, forest in zip(panels, forests, strict=True):
+            condition = panel['condition']
+            expected = sha256(forest.encode()).hexdigest()
+            assert panel['forest_sha256'] == expected, ('Contrast Forest changed; regenerate', key, condition)
+            asset = panel['asset']
+            assert asset.startswith('assets/contrasts/') and asset.endswith('.svg'), asset
+            path = SITE/asset
+            if not path.is_file():
+                raise SystemExit('Missing structural contrast SVG: ' + str(path.relative_to(ROOT)))
+            svg = ET.parse(path).getroot()
+            meta = json.loads(svg.find(NS+'metadata').text)
+            assert meta['forest_sha256'] == expected, ('Contrast SVG does not match Forest', key, condition)
+            width, height = svg.get('width'), svg.get('height')
+            assert float(width) > 0 and float(height) > 0
+            assert abs(float(width)-float(panel['width'])) < .02 and abs(float(height)-float(panel['height'])) < .02
+            frame = f'contrast-tree-{key}-{condition}'
+            accessible = f"{panel['title']} analysis of {language.capitalize()}, {data['split']} sentence {data['sentence_index']}. All three panels use the same reading direction. {notes['headline']}"
+            rendered.append(f'<section class="contrast-panel {condition}" aria-labelledby="{frame}-heading"><div class="contrast-panel-heading"><div><h3 id="{frame}-heading">{escape(panel["title"])}</h3><p>{conditions[condition]}</p></div><div class="figure-controls"><button type="button" data-fit="{frame}" aria-pressed="false">Fit to width</button><a href="{asset}" download>Download SVG</a></div></div><div class="tree-frame" id="{frame}" tabindex="0" role="region" aria-label="Scrollable {escape(panel["title"],quote=True)} tree"><img src="{asset}" width="{width}" height="{height}" loading="lazy" alt="{escape(accessible,quote=True)}"></div></section>')
+            panel_records.append({'condition':condition,'asset':asset,'forest_sha256':expected})
+        caption = self.inline(argument(text, 'caption'))
+        shown = []
+        native = []
+        for panel in panels:
+            condition = panel['condition']
+            shown.append('<h4>'+escape(panel['title'])+'</h4><pre><code>'+escape(data['displays'][condition])+'</code></pre>')
+            source_key = {'original':'source_original','alt_v2':'source_alt_v2','penn':'source_penn'}[condition]
+            native.append('<h4>'+escape(panel['title'])+'</h4><pre dir="ltr"><code>'+escape(data[source_key])+'</code></pre>')
+        self.figure_data[figure_key(text)] = {'kind':'three-way','number':int(number),'language':language,'example_key':key,'panels':panel_records,'display_brackets':[data['displays'][p['condition']] for p in panels],'changed_nodes':data['changed_nodes'],'changed_attachments':data.get('changed_attachments',[])}
+        example_ref = self.refs['ex:'+key][0]
+        return f'<figure class="structural-contrast" id="{label}"><div class="contrast-intro"><p class="eyebrow">Original → alt v2 → Penn-style</p><p>Read all three trees in the same direction. Compare constituent membership and parent–child attachment, alongside the category names.</p><p class="metadata">{language.capitalize()} · {escape(data["split"])} sentence {data["sentence_index"]} · <a href="{example_ref}">Full sentence, gloss and translation</a></p>{legend}</div><div class="contrast-panels">'+''.join(rendered)+f'</div><figcaption><strong>Figure {number}.</strong> {caption}</figcaption><details class="contrast-brackets"><summary>Read the displayed analyses in bracket notation</summary><p>The display uses the same selected sentence and the registered romanisation where applicable. Any collapsed context is identified in the diagram.</p>'+''.join(shown)+'</details><details class="contrast-brackets native-brackets"><summary>Inspect the complete released trees with native words and XPOS</summary><p>These are the original, alt v2 and Penn-style trees for the same sentence. Source feature bundles remain in this transcription; the diagrams use the documented display simplification.</p>'+''.join(native)+'</details></figure>'
 
     def blocks(self, s):
         parts = []
@@ -325,19 +392,19 @@ class Builder:
             prev = LANGUAGES[n-2] if n > 1 else None
             nxt = LANGUAGES[n] if n < 8 else None
             neighbors = ''.join(f'<a href="{l.lower()}.html"><small>{direction}</small>{l}</a>' for l,direction in [(prev,'Previous language'),(nxt,'Next language')] if l)
-            self.page(slug+'.html', lang+' conversion guidelines', f'<div class="entry-title"><p class="eyebrow">Language {n} / 8 · v0.4</p><h1>{lang}</h1><p class="subtitle">Original analyses and Penn-style conversion</p></div><article class="guideline">{content}</article><nav class="neighbors" aria-label="Other languages">{neighbors}</nav>', sidebar)
+            self.page(slug+'.html', lang+' conversion guidelines', f'<div class="entry-title"><p class="eyebrow">Language {n} / 8 · v0.4</p><h1>{lang}</h1><p class="subtitle">Original analyses and Penn-style conversion</p><p class="contrast-jump"><a href="#fig:contrast-{slug}">Compare original, alt v2 and Penn-style structure</a></p></div><article class="guideline">{content}</article><nav class="neighbors" aria-label="Other languages">{neighbors}</nav>', sidebar)
         cards = []
         for n,l in enumerate(LANGUAGES,1):
             count = sum(1 for f in self.figures if figure_key(f.group()).startswith(l.lower()+'-'))
-            cards.append(f'<li><a href="{l.lower()}.html"><span class="language-number">0{n}</span><h3>{l}</h3><span>{count} complete sentence pairs</span></a></li>')
+            cards.append(f'<li><a href="{l.lower()}.html"><span class="language-number">0{n}</span><h3>{l}</h3><span>{count} complete paired examples<br>+ a three-way structural comparison</span></a></li>')
         items = ''.join(f'<li data-search="{escape(t["language"]+" "+t["title"]+" "+t["text"],quote=True)}"><a href="{t["url"]}"><span>{t["language"]} · {t["number"]}</span><strong>{escape(t["title"])}</strong></a></li>' for t in self.search)
         home = f'''<section class="hero"><p class="eyebrow">Eight languages · Penn-style constituency harmonisation</p><h1>{TITLE}</h1><p class="lead">How source-specific phrase structures become a shared Penn-style representation, explained through their categories, grammatical functions and predicate–argument relations.</p><p class="release">Structural release <code>0.4-predicate-domains-v1</code></p><div class="hero-links"><a href="#languages">Read the language guidelines</a><a href="source/guidelines.tex" download>Download the LaTeX source</a></div></section>
-<section class="home-section" id="languages"><h2>Language guidelines</h2><p>Each chapter presents label mappings, sentence-by-sentence conversion examples, observed argument configurations and structural decisions.</p><ul class="language-grid">{''.join(cards)}</ul></section>
+<section class="home-section" id="languages"><h2>Language guidelines</h2><p>Each chapter foregrounds a direct original–alt v2–Penn-style comparison with changed domains and attachments highlighted, followed by label mappings, full sentence examples and construction inventories.</p><ul class="language-grid">{''.join(cards)}</ul></section>
 <section class="home-section" id="principles"><h2>Scope and conversion principles</h2>{intro}</section>
 <section class="home-section" id="search"><h2>Find a construction</h2><form role="search"><label for="search-input">Search languages, phrase labels, constructions or examples</label><div class="search-field"><input id="search-input" type="search" name="q" placeholder="For example, NP-OBJ, copula, nominalisation" autocomplete="off"><button type="reset">Clear</button></div></form><p id="search-count" class="metadata" aria-live="polite">{len(self.search)} construction and inventory entries</p><p id="no-results" hidden>No matching entry. Try another phrase label or construction.</p><ul class="search-results">{items}</ul></section>'''
         self.page('index.html', TITLE, home)
         self.references()
-        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search)}
+        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
         self.outputs[SITE/'guidelines-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2)+'\n'
         for filename in manifest['pages']:
             self.outputs[ROOT/filename] = root_entry(filename)
@@ -391,6 +458,7 @@ def main():
         for marker in [destination/'.nojekyll', destination/'docs/.nojekyll']:
             marker.write_text('')
         print('Exported the static guidelines with both root and docs/ URLs.')
-    print(('Checked' if args.check or args.export else 'Built')+' 10 guideline pages and 10 root URL entries, 30 Forest figures, 86 tables and 49 construction entries.')
+    manifest = json.loads(outputs[SITE/'guidelines-manifest.json'])
+    print(('Checked' if args.check or args.export else 'Built')+f" {len(manifest['pages'])} guideline pages and root entries, {manifest['paired_figures']} paired figures, {manifest['comparison_figures']} three-way comparisons, {manifest['tables']} tables and {manifest['construction_entries']} construction entries.")
 
 if __name__ == '__main__': main()

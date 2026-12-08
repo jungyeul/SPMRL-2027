@@ -1,7 +1,7 @@
 {
   "title": "Harmonised Penn-style SPMRL",
   "release": "0.4-predicate-domains-v1",
-  "source_sha256": "70b77fe066959d5177063e36fd96b83cc41abe6ac33936ada817663dc5a3eada",
+  "source_sha256": "af5ce17aba873214f118597610ef06cd4b1cdd73dd3bd99610b2d9da29258d1c",
   "languages": [
     "Basque",
     "French",
@@ -25,8 +25,91 @@
     "references.html"
   ],
   "figures": {
-    "basque-471": {
+    "contrast-basque": {
+      "kind": "three-way",
       "number": 1,
+      "language": "basque",
+      "example_key": "basque-dev-229",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/basque-dev-229-original.svg",
+          "forest_sha256": "c4a93036bdf84f6643f10cc979a4e34a986963f762cb769af701afd110bb7c53"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/basque-dev-229-alt_v2.svg",
+          "forest_sha256": "0937334694654a36fdaaca89fa4db28bccdf40bd57ddb65f81db697cc19de601"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/basque-dev-229-penn.svg",
+          "forest_sha256": "7949d2e9804b8340fec2aacd099c81250080a1c08d8f59671108ececf96c58ec"
+        }
+      ],
+      "display_brackets": [
+        "(TOP (S (SN-SUJ (GRUP.NOM (IZE UEMAk)) (COORD (LOT eta)) (GRUP.NOM (IZE Uda_Trebiñok))) (SN-CD (SP-CC (ESPEC (LOT ere) (DET bere))) (GRUP.NOM (IZE elkartasuna))) (GV (ADI adierazi) (ADL zioten)) (SP-CI (GRUP.NOM (IZE AEKri) (PUNT .)))))",
+        "(TOP (S (NP-SBJ (NML (IZE UEMAk)) (CONJP (LOT eta)) (NML (IZE Uda_Trebiñok))) (NP-OBJ (NP-MOD (LOT ere) (DET bere)) (NML (IZE elkartasuna))) (VP (ADI adierazi) (ADL zioten)) (NP-IOBJ (NML (IZE AEKri) (PUNT .)))))",
+        "(TOP (S (NP-SBJ (NML (IZE UEMAk)) (CONJP (LOT eta)) (NML (IZE Uda_Trebiñok))) (VP (NP-OBJ (NP-MOD (X (LOT ere) (DET bere))) (NML (IZE elkartasuna))) (ADI adierazi) (ADL zioten) (NP-IOBJ (NML (IZE AEKri)))) (PUNT .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            4,
+            9
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "NP-OBJ",
+          "span": [
+            4,
+            6
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              4,
+              9
+            ]
+          }
+        },
+        {
+          "label": "NP-IOBJ",
+          "span": [
+            9,
+            9
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              4,
+              9
+            ]
+          }
+        }
+      ]
+    },
+    "basque-471": {
+      "kind": "paired",
+      "number": 2,
       "forest_sha256": "49af6c26ff42b5ef61eb8be395a0fd256667be1aabbc7bbf504e5a86f468dbce",
       "display_brackets": [
         "(TOP (S (NP-SBJ (NP-MOD (NML (IZE Aristideren))) (NML (IZE Familia) (IZE Lavalas) (IZE alderdiak))) (NP-MOD (NP-MOD (NML (IZE Senatuko))) (DET bederatzi) (NML (IZE eserlekuetatik))) (VP (NP-OBJ (NML (IZE zortzi))) (ADI eskuratu) (ADL zituen)) (PUNT .)))",
@@ -34,7 +117,8 @@
       ]
     },
     "basque-dev-229": {
-      "number": 2,
+      "kind": "paired",
+      "number": 3,
       "forest_sha256": "1a3f6965c69a10cce970800347cd9fcacc64d22391f4468435bdaaee3d0c6e67",
       "display_brackets": [
         "(TOP (S (NP-SBJ (NML (IZE UEMAk)) (CONJP (LOT eta)) (NML (IZE Uda_Trebiñok))) (VP (NP-OBJ (NP-MOD (X (LOT ere) (DET bere))) (NML (IZE elkartasuna))) (ADI adierazi) (ADL zioten) (NP-IOBJ (NML (IZE AEKri)))) (PUNT .)))",
@@ -42,7 +126,8 @@
       ]
     },
     "basque-dev-327": {
-      "number": 3,
+      "kind": "paired",
+      "number": 4,
       "forest_sha256": "428f7db267a59a78bbd8271816ba566f4a11e71c1ae85dfe300746e993b0a2a9",
       "display_brackets": [
         "(TOP (S (VP (LOT Halaber) (PUNT ,) (ADI jakinaraziko) (ADL diete) (S-OBJ (S-SBJ (VP (NP-OBJ (NML (IZE kale) (IZE borroka))) (LOT ere) (ADI amaitu) (NML (IZE beharra)))) (VP (ADT dagoela)))) (PUNT .)))",
@@ -50,15 +135,86 @@
       ]
     },
     "basque-dev-808": {
-      "number": 4,
+      "kind": "paired",
+      "number": 5,
       "forest_sha256": "5559153d45044a3fc8974b87befb41e00c500886f91b180bc0fc1ffeeee8db86",
       "display_brackets": [
         "(TOP (S (ADVP-MOD (ADB Pertsonalki)) (ADVP-MOD (ADB nola)) (VP (ADI hartu) (ADL duzu)) (NP-SBJ (IOR zuk)) (NP-OBJ (S-MOD (VP (NP-OBJ (NP-MOD (NML (IZE sindikatuko))) (NML (IZE diruzaina))) (ADI izateko))) (NML (IZE erronka))) (PUNT ?)))",
         "(TOP (S (SADV-CC (ADB Pertsonalki)) (SADV-CC (ADB nola)) (GV (ADI hartu) (ADL duzu)) (SN-SUJ (IOR zuk)) (SN-CD (S-CC (SN-CD (SP-CC (GRUP.NOM (IZE sindikatuko))) (GRUP.NOM (IZE diruzaina))) (GV (ADI izateko))) (GRUP.NOM (IZE erronka) (PUNT ?)))))"
       ]
     },
+    "contrast-french": {
+      "kind": "three-way",
+      "number": 6,
+      "language": "french",
+      "example_key": "french-dev-1182",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/french-dev-1182-original.svg",
+          "forest_sha256": "3bdb353dcbf9e5f15d7f87952a66ecfdc201987ae6bd70b1fa4b5acf0da91d1d"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/french-dev-1182-alt_v2.svg",
+          "forest_sha256": "17ba4fdc3a7a5873f8ced4c72afc038bf905dc5e8bc1e3caff208877930b9561"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/french-dev-1182-penn.svg",
+          "forest_sha256": "1b556e763c2ceee947ee680385560e713cb2f82d8567f71f7414168747cae7a6"
+        }
+      ],
+      "display_brackets": [
+        "(TOP (SENT (NP-SUJ (DET Les) (NC politiques)) (VN (V diront)) (Ssub-OBJ (CS que) (Sint (NP-SUJ (DET les) (NC lobbies)) (VN (V fonctionnent)) (ADV bien))) (PONCT .)))",
+        "(TOP (S (NP-SBJ (DET Les) (NC politiques)) (VP (V diront)) (SBAR-OBJ (CS que) (S (NP-SBJ (DET les) (NC lobbies)) (VP (V fonctionnent)) (ADV bien))) (PONCT .)))",
+        "(TOP (S (NP-SBJ (DET Les) (NC politiques)) (VP (V diront) (SBAR-OBJ (CS que) (S (NP-SBJ (DET les) (NC lobbies)) (VP (V fonctionnent) (ADV bien))))) (PONCT .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            3,
+            8
+          ],
+          "kind": "new_span"
+        },
+        {
+          "label": "VP",
+          "span": [
+            7,
+            8
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "SBAR-OBJ",
+          "span": [
+            4,
+            8
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              9
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              3,
+              8
+            ]
+          }
+        }
+      ]
+    },
     "french-1068": {
-      "number": 5,
+      "kind": "paired",
+      "number": 7,
       "forest_sha256": "e4c9c195f7d7f8a7d5dfe760e27d01be9c62cac5cc9dd691b757e8d67320691d",
       "display_brackets": [
         "(TOP (S (NP-SBJ (PROWH Qui)) (VP (V apporte) (NP-OBJ (DET les) (NC ingrédients) (ADJP (ADJ nécessaires) (PP (P+D aux) (NP (NC complexes) (ADJP (ADJP (ADJ sidérurgiques)) (CC et) (ADJP (ADJ chimiques)))))))) (PONCT ?)))",
@@ -66,7 +222,8 @@
       ]
     },
     "french-dev-716": {
-      "number": 6,
+      "kind": "paired",
+      "number": 8,
       "forest_sha256": "1629fd9f2b75a027b7d2b79ffd3e8db4451a464b8d3a5e83a35b15bb89a92388",
       "display_brackets": [
         "(TOP (S (PP-MOD (P Pour) (VP (VP (NP-OBJ (CLO le)) (VINF dire)) (ADV autrement))) (PONCT :) (S (NP-SBJ (CLS vous)) (VP (V voulez) (VP-OBJ (VP (VINF supprimer)) (NP-OBJ (DET le) (NC chômage))))) (PONCT ?)))",
@@ -74,7 +231,8 @@
       ]
     },
     "french-dev-1182": {
-      "number": 7,
+      "kind": "paired",
+      "number": 9,
       "forest_sha256": "62c4180a206ca97fb2b5dd03b9ba233600f816a800cd6814a9b2865568d5419b",
       "display_brackets": [
         "(TOP (S (NP-SBJ (DET Les) (NC politiques)) (VP (V diront) (SBAR-OBJ (CS que) (S (NP-SBJ (DET les) (NC lobbies)) (VP (V fonctionnent) (ADV bien))))) (PONCT .)))",
@@ -82,15 +240,78 @@
       ]
     },
     "french-1055": {
-      "number": 8,
+      "kind": "paired",
+      "number": 10,
       "forest_sha256": "9d5bece7a89140da347ad65ff4e94f15290cf688364136c747ae5e4db0032e09",
       "display_brackets": [
         "(TOP (S (ADVP (P+D Au) (ADV mieux)) (PONCT ,) (NP-SBJ (DET la) (NC reprise)) (VP (V sera) (ADJP-PRD (ADJ lente))) (X (CC et) (PP (P de) (NP (ADJ faible) (NC ampleur)))) (PONCT .)))",
         "(TOP (SENT (ADV+ (P+D Au) (ADV mieux)) (PONCT ,) (NP-SUJ (DET la) (NC reprise)) (VN (V sera)) (AP-ATS (ADJ lente)) (COORD (CC et) (PP (P de) (NP (ADJ faible) (NC ampleur)))) (PONCT .)))"
       ]
     },
+    "contrast-german": {
+      "kind": "three-way",
+      "number": 11,
+      "language": "german",
+      "example_key": "german-dev-2941",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/german-dev-2941-original.svg",
+          "forest_sha256": "29ed801bc67e9bd86f2beac6a448f7c6b81f0b68cb81bd2f115f1b37b3b6ec81"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/german-dev-2941-alt_v2.svg",
+          "forest_sha256": "e1b05844da51667fed060ec46bec26b82aae55023153e4a915849d41d2b5a4ff"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/german-dev-2941-penn.svg",
+          "forest_sha256": "08294ed21eb9b8c9e456b56787fb04149109772be19e7780b32441a075d57149"
+        }
+      ],
+      "display_brackets": [
+        "(VROOT (S (NP-SB (CARD-NK Zwei) (NN-NK Faktoren)) (VAFIN-HD haben) (VP-OC (NP-DA (ART-NK den) (NN-NK Münchnern)) (ADV-MO nun) (NP-OA (ADJA-NK erheblichen) (NN-NK Auftrieb)) (VVPP-HD gegeben))) ($. .))",
+        "(TOP (S (NP-SBJ (CARD Zwei) (NN Faktoren)) (VAFIN haben) (VP-COMP (NP-IOBJ (ART den) (NN Münchnern)) (ADV nun) (NP-OBJ (ADJA erheblichen) (NN Auftrieb)) (VVPP gegeben))) ($. .))",
+        "(TOP (S (NP-SBJ (CARD Zwei) (NN Faktoren)) (VP (VAFIN haben) (VP-COMP (NP-IOBJ (ART den) (NN Münchnern)) (ADV nun) (NP-OBJ (ADJA erheblichen) (NN Auftrieb)) (VVPP gegeben))) ($. .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            3,
+            9
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "VP-COMP",
+          "span": [
+            4,
+            9
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              9
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              3,
+              9
+            ]
+          }
+        }
+      ]
+    },
     "german-1796": {
-      "number": 9,
+      "kind": "paired",
+      "number": 12,
       "forest_sha256": "204500d602b74c452362be802f0f012ccf64d2ff5182243f9b13311040d3f768",
       "display_brackets": [
         "(TOP (S (NP-SBJ (ADV Auch) (ART die) (NN Verteuerung) (NP-GEN (ART der) (NN Importe)) (PP-MOD (APPR durch) (ART die) (NN Mark-Abwertung))) (VP (VMFIN müsse) (VP (PTKNEG nicht) (VVINF andauern))) ($. .)))",
@@ -98,7 +319,8 @@
       ]
     },
     "german-dev-2941": {
-      "number": 10,
+      "kind": "paired",
+      "number": 13,
       "forest_sha256": "7d3c52f69ca3104a93eb73908ddbe54553fe41886ba91adaff9d6577b127b3bb",
       "display_brackets": [
         "(TOP (S (NP-SBJ (CARD Zwei) (NN Faktoren)) (VP (VAFIN haben) (VP-COMP (NP-IOBJ (ART den) (NN Münchnern)) (ADV nun) (NP-OBJ (ADJA erheblichen) (NN Auftrieb)) (VVPP gegeben))) ($. .)))",
@@ -106,7 +328,8 @@
       ]
     },
     "german-dev-3500": {
-      "number": 11,
+      "kind": "paired",
+      "number": 14,
       "forest_sha256": "764a3d572380178b7b70b00ce6818337d79e1fe32ea2b485eac93338eee8ecd9",
       "display_brackets": [
         "(TOP (S (NP-SBJ (ART Ein) (NN Sprecher) (NP-GEN (ART der) (NE Allianz))) (VP (VVFIN erklärte))) ($, ,) (S-COMP (NP-SBJ (ART die) (NN Gespräche)) (VP (VVFIN dauerten) (PTKVZ an))) ($. .))",
@@ -114,15 +337,107 @@
       ]
     },
     "german-dev-3436": {
-      "number": 12,
+      "kind": "paired",
+      "number": 15,
       "forest_sha256": "41174954e45c943f0fd4fb4f72f5d300a6f4b387ddb91ededa5c2a4b2adad6f8",
       "display_brackets": [
         "(TOP (S (VP (NP-OBJ (ART Den) (NN Mindestbetrag)) (VVFIN legt)) (NP-SBJ (ART das) (NN Kreditinstitut)) (PP-OBL (APPR auf) (CARD 100) (NN Mark)) (PTKVZ fest) ($. .)))",
         "(VROOT (S (NP-OA (ART-NK Den) (NN-NK Mindestbetrag)) (VVFIN-HD legt) (NP-SB (ART-NK das) (NN-NK Kreditinstitut)) (PP-OP (APPR-AC auf) (CARD-NK 100) (NN-NK Mark)) (PTKVZ-SVP fest)) ($. .))"
       ]
     },
+    "contrast-hebrew": {
+      "kind": "three-way",
+      "number": 16,
+      "language": "hebrew",
+      "example_key": "hebrew-dev-421",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/hebrew-dev-421-original.svg",
+          "forest_sha256": "834c1eb6248792224d5e7f763c8e3914b4c2fc12dee75f1051b1a23adb521b7b"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/hebrew-dev-421-alt_v2.svg",
+          "forest_sha256": "5f76dc070c47104067bf6e4f8f85872872993f38d7c0b04077979002a8706de8"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/hebrew-dev-421-penn.svg",
+          "forest_sha256": "b997b889b741cff0bc40a6b648722706a071df555e13c36b3bc3119f7c2c2c23"
+        }
+      ],
+      "display_brackets": [
+        "(TOP (S-ROOT (NP-SUBJ (SYN_PRP (PRP ani))) (VP-PRD (SYN_VB-PRD (BN savur))) (SBAR-COMP (SYN_COM-COMPLMN (REL she)) (S-CCOMP (NP-SUBJ (SYN_PRP (PRP hem))) (VP-PRD (SYN_VB-PRD (BN nehenim))) (PP-COMP (SYN_IN-PREP (PREPOSITION mi)) (NP-POBJ (NP (SYN_NN (NN hizdahut))) (ADJP-AMOD (SYN_JJ (JJ maamadit))) (ADJP-AMOD (SYN_JJ (JJ amitit))))))) (SYN_yyDOT-PUNCT (yyDOT .))))",
+        "(TOP (S (NP-SBJ (PRP ani)) (VP-PRD (BN savur)) (SBAR-COMP (REL she) (S-COMP (NP-SBJ (PRP hem)) (VP-PRD (BN nehenim)) (PP-COMP (PREPOSITION mi) (NP-OBL (NP (NN hizdahut)) (ADJP-MOD (JJ maamadit)) (ADJP-MOD (JJ amitit)))))) (yyDOT .)))",
+        "(TOP (S (NP-SBJ (PRP ani)) (VP (BN savur) (SBAR-COMP (REL she) (S-COMP (NP-SBJ (PRP hem)) (VP (BN nehenim) (PP-COMP (PREPOSITION mi) (NP-OBL (NP (NN hizdahut)) (ADJP-MOD (JJ maamadit)) (ADJP-MOD (JJ amitit)))))))) (yyDOT .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            2,
+            9
+          ],
+          "kind": "new_span"
+        },
+        {
+          "label": "VP",
+          "span": [
+            5,
+            9
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "PP-COMP",
+          "span": [
+            6,
+            9
+          ],
+          "old_parent": {
+            "label": "S-COMP",
+            "span": [
+              4,
+              9
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              5,
+              9
+            ]
+          }
+        },
+        {
+          "label": "SBAR-COMP",
+          "span": [
+            3,
+            9
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              2,
+              9
+            ]
+          }
+        }
+      ]
+    },
     "hebrew-169": {
-      "number": 13,
+      "kind": "paired",
+      "number": 17,
       "forest_sha256": "2d3208bb7a38678c95b6c16c2e550cce0568a02be78f022fb331638966c2f3ae",
       "display_brackets": [
         "(TOP (S (NP-SBJ (PRP zo)) (NP-PRD (CDT akhat) (NP (NP (DEF ha) (NN sibot)) (PP (PREPOSITION le) (NP-OBL (NP (PRP kakh)) (SBAR-REL (REL she) (S-COMP (NP-SBJ (NNT ma'anakei) (NP-OBL (NNP makartur))) (ADJP-PRD (ADJP (JJ mevukashim)) (ADVP (DTT kol) (RB kakh))))))))) (yyDOT .)))",
@@ -130,7 +445,8 @@
       ]
     },
     "hebrew-dev-202": {
-      "number": 14,
+      "kind": "paired",
+      "number": 18,
       "forest_sha256": "c04e96f1ac9d652b0b4f6e29c11da6a9a4ba267ab75e09c433c9292b68eb0585",
       "display_brackets": [
         "(TOP (FRAG (CC akh) (S (NP-SBJ (PRP ze)) (ADVP-NEG (RB lo)) (VP (COP haya) (ADJP-PRD (RB maspik) (ADJP (ADJP (JJ tov)) (PP (PREPOSITION le) (NP-OBL (DEF ha) (NN keren))))))) (yyDOT .)))",
@@ -138,7 +454,8 @@
       ]
     },
     "hebrew-dev-421": {
-      "number": 15,
+      "kind": "paired",
+      "number": 19,
       "forest_sha256": "72c364744c2d4ff7fe7fff37fa9cad7852aeec204e41ffc008c8c6fc05102bcb",
       "display_brackets": [
         "(TOP (S (NP-SBJ (PRP ani)) (VP (BN savur) (SBAR-COMP (REL she) (S-COMP (NP-SBJ (PRP hem)) (VP (BN nehenim) (PP-COMP (PREPOSITION mi) (NP-OBL (NP (NN hizdahut)) (ADJP-MOD (JJ maamadit)) (ADJP-MOD (JJ amitit)))))))) (yyDOT .)))",
@@ -146,15 +463,99 @@
       ]
     },
     "hebrew-dev-436": {
-      "number": 16,
+      "kind": "paired",
+      "number": 20,
       "forest_sha256": "0a56a7cebb43e611f814f024a42a3569868075650cc39399e7a981cead949148",
       "display_brackets": [
         "(TOP (S (PP (PREPOSITION be) (NP-OBL (NP (NN sha'a)) (NP (CD 1500)))) (VP-PRD (VB higi'a)) (NP-SBJ (DEF ha) (NN aron)) (PP-COMP (PREPOSITION le) (NP-OBL (DEF ha) (NN makom))) (yyDOT .)))",
         "(TOP (S-ROOT (PP-PREPMOD (SYN_IN-PREP (PREPOSITION be)) (NP-POBJ (NP (SYN_NN (NN sha'a))) (NP-NN (SYN_CD (CD 1500))))) (VP-PRD (SYN_VB-PRD (VB higi'a))) (NP-SUBJ (SYN_H-DEF (DEF ha)) (SYN_NN (NN aron))) (PP-COMP (SYN_IN-PREP (PREPOSITION le)) (NP-POBJ (SYN_H-DEF (DEF ha)) (SYN_NN (NN makom)))) (SYN_yyDOT-PUNCT (yyDOT .))))"
       ]
     },
+    "contrast-hungarian": {
+      "kind": "three-way",
+      "number": 21,
+      "language": "hungarian",
+      "example_key": "hungarian-1031",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/hungarian-1031-original.svg",
+          "forest_sha256": "59f7a195781bc24229a8f4cf3a4d1162d88cc73349663d0025ae8d0e37108535"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/hungarian-1031-alt_v2.svg",
+          "forest_sha256": "e1a7343fd1165566528060b8dd81655033236afb7226313e2410a2f97d7885e0"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/hungarian-1031-penn.svg",
+          "forest_sha256": "d13921ab261b139dcc9939597a1cde60bfe4198fc1c6e28c9e8979a2aed059fd"
+        }
+      ],
+      "display_brackets": [
+        "(ROOT (CP (NP-NOM:V (T A) (N Microsoft)) (NP-SUB:V (NP (T az) (N IBM)) (N megbízására)) (V (V0 (V kifejleszti))) (NP-ACC:V (T az) (NP (N MS-DOS)) (ADJP (A operációs)) (N rendszert)) (PUNC .)))",
+        "(TOP (S (NP (T A) (N Microsoft)) (NP (NP (T az) (N IBM)) (N megbízására)) (VP (V kifejleszti)) (NP (T az) (NP (N MS-DOS)) (ADJP (A operációs)) (N rendszert)) (PUNC .)))",
+        "(TOP (S (NP-SBJ (T A) (N Microsoft)) (VP (NP-OBL (NP (T az) (N IBM)) (N megbízására)) (V kifejleszti) (NP-OBJ (T az) (NP (N MS-DOS)) (ADJP (A operációs)) (N rendszert))) (PUNC .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            3,
+            10
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "NP-OBL",
+          "span": [
+            3,
+            5
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              11
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              3,
+              10
+            ]
+          }
+        },
+        {
+          "label": "NP-OBJ",
+          "span": [
+            7,
+            10
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              11
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              3,
+              10
+            ]
+          }
+        }
+      ]
+    },
     "hungarian-1031": {
-      "number": 17,
+      "kind": "paired",
+      "number": 22,
       "forest_sha256": "c29a9601c7c02a54035158d01992f7af90f2e57e1305b576e9b2f489e514eb6d",
       "display_brackets": [
         "(TOP (S (NP-SBJ (T A) (N Microsoft)) (VP (NP-OBL (NP (T az) (N IBM)) (N megbízására)) (V kifejleszti) (NP-OBJ (T az) (NP (N MS-DOS)) (ADJP (A operációs)) (N rendszert))) (PUNC .)))",
@@ -162,7 +563,8 @@
       ]
     },
     "hungarian-dev-123": {
-      "number": 18,
+      "kind": "paired",
+      "number": 23,
       "forest_sha256": "409a4f56e1be2256d1f71cb24cc163baafdbee0a65fad1962d0871a91b7dc1df",
       "display_brackets": [
         "(TOP (S (NP-SBJ (T Az) (N intézkedés)) (PP-MNR (NP (T a) (N tervek)) (S szerint)) (VP (NP-OBL (N október) (N 1-jétől)) (V lép) (NP-OBL (N életbe))) (PUNC .)))",
@@ -170,15 +572,157 @@
       ]
     },
     "hungarian-dev-919": {
-      "number": 19,
+      "kind": "paired",
+      "number": 24,
       "forest_sha256": "1eaac6d940380983d65f8542f9c9d27ce9c8cc0894676df6c96e784d2daab241",
       "display_brackets": [
         "(TOP (S (NP-SBJ (T A) (ADJP (A mai)) (ADJP (A modern)) (N vadászrepülők)) (NP (P ennek)) (NP-OBL (T a) (A negyvenszeresére)) (C is) (NP-PRD (A képesek)) (PUNC .)))",
         "(ROOT (CP (NP (T A) (ADJP (A mai)) (ADJP (A modern)) (N vadászrepülők)) (NP (P ennek)) (NP (T a) (A negyvenszeresére)) (C0 (C is)) (NP (A képesek)) (PUNC .)))"
       ]
     },
+    "contrast-korean": {
+      "kind": "three-way",
+      "number": 25,
+      "language": "korean",
+      "example_key": "korean-dev-1731",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/korean-dev-1731-original.svg",
+          "forest_sha256": "4659afcb99c02f3f7483b03acf3fd95c87035ef5f4efe694a59500f9a1d08174"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/korean-dev-1731-alt_v2.svg",
+          "forest_sha256": "cb269d0be3c32703255035976f83f43025e313a891a9a8d34ca04b6efbdce839"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/korean-dev-1731-penn.svg",
+          "forest_sha256": "b81953b5c79beb32d41e772eae77f97fc32321e35d79a2e8084b4cab97152d5a"
+        }
+      ],
+      "display_brackets": [
+        "(TOP (S (IP (maj jeuk)) (VP (NP (ncn+jcs jaebeori)) (VP (NP (ncn+jca jungsogieobege)) (VP (VP (NP (ncn+jco hyeongeumeul)) (VP (ADVP (mag an)) (pvg+ecc jugo))) (VP (VP (NP (ncn+jxc eoeumman)) (pvg+ecx+px+etm kkeuneojun)) (AUXP (nbn+jp+ef geosida) (sf .))))))))",
+        "(TOP (S (ADVP (maj jeuk)) (VP (NP (ncn+jcs jaebeori)) (VP (NP (ncn+jca jungsogieobege)) (VP (VP (NP (ncn+jco hyeongeumeul)) (VP (ADVP (mag an)) (pvg+ecc jugo))) (VP (VP (NP (ncn+jxc eoeumman)) (pvg+ecx+px+etm kkeuneojun)) (VP (nbn+jp+ef geosida) (sf .))))))))",
+        "(TOP (S (ADVP (maj jeuk)) (NP-SBJ (ncn+jcs jaebeori)) (VP (VP (NP (ncn+jca jungsogieobege)) (VP (S (VP (NP-OBJ (ncn+jco hyeongeumeul)) (VP (ADVP (mag an)) (pvg+ecc jugo)))) (VP (VP (NP (ncn+jxc eoeumman)) (pvg+ecx+px+etm kkeuneojun)) (VP (nbn+jp+ef geosida)))))) (sf .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "NP-SBJ",
+          "span": [
+            2,
+            2
+          ],
+          "kind": "reattachment"
+        },
+        {
+          "label": "VP",
+          "span": [
+            3,
+            9
+          ],
+          "kind": "reattachment"
+        },
+        {
+          "label": "S",
+          "span": [
+            4,
+            6
+          ],
+          "kind": "new_projection"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "NP-SBJ",
+          "span": [
+            2,
+            2
+          ],
+          "old_parent": {
+            "label": "VP",
+            "span": [
+              2,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "label": "VP",
+          "span": [
+            4,
+            6
+          ],
+          "old_parent": {
+            "label": "VP",
+            "span": [
+              4,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "S",
+            "span": [
+              4,
+              6
+            ]
+          }
+        },
+        {
+          "label": "VP",
+          "span": [
+            3,
+            9
+          ],
+          "old_parent": {
+            "label": "VP",
+            "span": [
+              2,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              3,
+              9
+            ]
+          }
+        },
+        {
+          "label": "VP",
+          "span": [
+            3,
+            9
+          ],
+          "old_parent": {
+            "label": "VP",
+            "span": [
+              2,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          }
+        }
+      ]
+    },
     "korean-445": {
-      "number": 20,
+      "kind": "paired",
+      "number": 26,
       "forest_sha256": "dff3af3b497dcc10425134b026c27179de20243b3841fc62bf4ce2933afde076",
       "display_brackets": [
         "(TOP (S (ADVP (maj geureomyeon)) (VP (VP (NP (S (VP (NP-OBJ (NP (NP (ncpa chulpan)) (ncn+jcm jeonsaui)) (ncpa+jco ihaereul)) (pvg+etn dopgi)))) (pvg+ecs wihae)) (VP (VP (NP-OBJ (NP (ncn+ncpa+jcm godaechulpanui)) (ncn+jco heunjeogeul)) (pvg+ecx+px+ecx deodeumeobogoja)) (VP (px+ef handa)))) (sf .)))",
@@ -186,7 +730,8 @@
       ]
     },
     "korean-356": {
-      "number": 21,
+      "kind": "paired",
+      "number": 27,
       "forest_sha256": "73ef0cfb4a76665d7ed934820ed03609e81364eaf908490837eb40d1ebb51430",
       "display_brackets": [
         "(TOP (S (VP (S (NP-TPC (NP (nq+jcm namgeugui)) (ncn+jxt gyeoureun)) (VP (NP (NP (NP (nno+nbu sawol)) (ncn hasun)) (NP (NP (nno+nbu owol)) (ncn+jxc chosunbuteo))) (ncpa+xsv+ecs sijakdoendago))) (VP (pvg+etm hal)) (VP (nbn su) (paa+ef itda))) (sf .)))",
@@ -194,7 +739,8 @@
       ]
     },
     "korean-dev-1731": {
-      "number": 22,
+      "kind": "paired",
+      "number": 28,
       "forest_sha256": "6a15053c18b84bee6313f87304be1c5df08937e1169b6491d193a85dc7d5eeba",
       "display_brackets": [
         "(TOP (S (ADVP (maj jeuk)) (NP-SBJ (ncn+jcs jaebeori)) (VP (VP (NP (ncn+jca jungsogieobege)) (VP (S (VP (NP-OBJ (ncn+jco hyeongeumeul)) (VP (ADVP (mag an)) (pvg+ecc jugo)))) (VP (VP (NP (ncn+jxc eoeumman)) (pvg+ecx+px+etm kkeuneojun)) (VP (nbn+jp+ef geosida)))))) (sf .)))",
@@ -202,15 +748,99 @@
       ]
     },
     "korean-dev-95": {
-      "number": 23,
+      "kind": "paired",
+      "number": 29,
       "forest_sha256": "5b91d92f681a58f7e6b43b2b682991c1378c7adb991b34301ffcb35a43df7351",
       "display_brackets": [
         "(TOP (S (S (VP (NP-OBJ (S (VP (NP (ncn meot)) (pvg+etm naeneun))) (ncn+jco doneul)) (pvg+ecs beoneurago))) (VP (VP (ADVP (NP (NP (nnc han)) (nbu dal)) (mag naenae)) (ncpa+xsv+etm ilhan)) (VP (nbn+jp+ef semida))) (sf .)))",
         "(TOP (S (VP (VP (NP (VP (NP (ncn meot)) (pvg+etm naeneun)) (ncn+jco doneul)) (pvg+ecs beoneurago)) (VP (VP (ADVP (NP (NP (nnc han)) (nbu dal)) (mag naenae)) (ncpa+xsv+etm ilhan)) (AUXP (nbn+jp+ef semida) (sf .))))))"
       ]
     },
+    "contrast-polish": {
+      "kind": "three-way",
+      "number": 30,
+      "language": "polish",
+      "example_key": "polish-517",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/polish-517-original.svg",
+          "forest_sha256": "6e53aaa20ce0309da255522fd666564addaaadabfc94eb098285b8e0526bb52c"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/polish-517-alt_v2.svg",
+          "forest_sha256": "e2175f7912fedf8bd155dd0f2eda8f9786b62cbce653fac6ef50e19f0123dfe1"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/polish-517-penn.svg",
+          "forest_sha256": "aadc072937a13cfd57df9347fc9e80a012880ab6494b0e8a0ab47d35809c6ac1"
+        }
+      ],
+      "display_brackets": [
+        "(wypowiedzenie (zdanie (fw (fno (fpt (formaprzym (adj Pierwsze))) (fpt (formaprzym (adj trwałe))) (fno (formarzecz (subst osady))))) (ff (fwe (formaczas (imps założono)))) (fl (fpm (modpart (qub dopiero)) (fpm (przyimek (prep w)) (fno (fpt (formaprzym (adj drugiej))) (fno (formarzecz (subst połowie))) (fno (fpt (formaprzym (adj XIX))) (fno (formarzecz (subst wieku))))))))) (znakkonca (interp .)))",
+        "(TOP (S (S (NP (ADJP (adj Pierwsze)) (ADJP (adj trwałe)) (NP (subst osady))) (VP (imps założono)) (PP (qub dopiero) (PP (prep w) (NP (ADJP (adj drugiej)) (NP (subst połowie)) (NP (ADJP (adj XIX)) (NP (subst wieku))))))) (interp .)))",
+        "(TOP (S (VP (NP-OBJ (ADJP (adj Pierwsze)) (ADJP (adj trwałe)) (NP (subst osady))) (imps założono) (PP (qub dopiero) (PP (prep w) (NP (ADJP (adj drugiej)) (NP (subst połowie)) (NP (ADJP (adj XIX)) (NP (subst wieku))))))) (interp .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            1,
+            10
+          ],
+          "kind": "new_projection"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "NP-OBJ",
+          "span": [
+            1,
+            3
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              1,
+              10
+            ]
+          }
+        },
+        {
+          "label": "PP",
+          "span": [
+            5,
+            10
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              10
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              1,
+              10
+            ]
+          }
+        }
+      ]
+    },
     "polish-517": {
-      "number": 24,
+      "kind": "paired",
+      "number": 31,
       "forest_sha256": "17be84399b23a412e9ccdea6a9b8a66d3cce2f0ed52d9d0490506738b5f64ae4",
       "display_brackets": [
         "(TOP (S (VP (NP-OBJ (ADJP (adj Pierwsze)) (ADJP (adj trwałe)) (NP (subst osady))) (imps założono) (PP (qub dopiero) (PP (prep w) (NP (ADJP (adj drugiej)) (NP (subst połowie)) (NP (ADJP (adj XIX)) (NP (subst wieku))))))) (interp .)))",
@@ -218,7 +848,8 @@
       ]
     },
     "polish-dev-550": {
-      "number": 25,
+      "kind": "paired",
+      "number": 32,
       "forest_sha256": "1d068390f827cd697de9f24257b6b0417180ab03eba9b2a835573a648d418526",
       "display_brackets": [
         "(TOP (S (VP (qub Nie) (fin umiem)) (VP (PP (prep w) (NP (ADJP (adj tych)) (NP (subst sprawach)))) (VP (inf trzymać)) (NP-OBJ (subst języka)) (PP (prep za) (NP (subst zębami)))) (interp .)))",
@@ -226,15 +857,99 @@
       ]
     },
     "polish-train-1031": {
-      "number": 26,
+      "kind": "paired",
+      "number": 33,
       "forest_sha256": "56ffa02da4978c612e0a6228a61d11a97a7112f5922c3810e458d5486ad0d3ce",
       "display_brackets": [
         "(TOP (S (VP (fin Daje)) (NP-SBJ (ppron3 on)) (NP (ADJP (adj młodym)) (NP (subst ludziom))) (NP-OBJ (NP (subst szansę)) (NP (NP (ger wykazania)) (qub się) (NP (NP (subst umiejętnościami)) (ADJP (adj organizatorskimi))))) (interp .)))",
         "(wypowiedzenie (zdanie (ff (fwe (formaczas (fin Daje)))) (fw (fno (zaimos (ppron3 on)))) (fw (fno (fpt (formaprzym (adj młodym))) (fno (formarzecz (subst ludziom))))) (fw (fno (fno (formarzecz (subst szansę))) (fno (fno (formarzecz (ger wykazania))) (fw (qub się)) (fw (fno (fno (formarzecz (subst umiejętnościami))) (fpt (formaprzym (adj organizatorskimi))))))))) (znakkonca (interp .)))"
       ]
     },
+    "contrast-swedish": {
+      "kind": "three-way",
+      "number": 34,
+      "language": "swedish",
+      "example_key": "swedish-126",
+      "panels": [
+        {
+          "condition": "original",
+          "asset": "assets/contrasts/swedish-126-original.svg",
+          "forest_sha256": "a0150971496799206a40453a7cb277cdb90d8226c6a39dc633ed8f1f3d936884"
+        },
+        {
+          "condition": "alt_v2",
+          "asset": "assets/contrasts/swedish-126-alt_v2.svg",
+          "forest_sha256": "6b52de713930793b8841e098605670f477b97b611d3c0e715cc41bdc42400fb4"
+        },
+        {
+          "condition": "penn",
+          "asset": "assets/contrasts/swedish-126-penn.svg",
+          "forest_sha256": "9886b4087cc22a80e40a62bee62369e25e348a1b40d32c4dcbd2f7ab14c511ba"
+        }
+      ],
+      "display_brackets": [
+        "(TOP (S-MS (NP-SS (DT-DT En) (NN-HD avromantisering) (PP-ET (P-PR av) (NP-PA (NN-HD äktenskapet)))) (VB-FV är) (AP-SP (JJ-HD nödvändigt)) (PP-AA (XP-PR (P-HD för)) (AP-PA (NN-DT kvinnans) (JJ-HD egen)) (NN-HD skull)) (MAD-IP .)))",
+        "(TOP (S (NP-SBJ (DT En) (NN avromantisering) (PP (P av) (NP (NN äktenskapet)))) (VB är) (ADJP-PRD (JJ nödvändigt)) (PP-MOD (X (P för)) (ADJP (NN kvinnans) (JJ egen)) (NN skull)) (MAD .)))",
+        "(TOP (S (NP-SBJ (DT En) (NN avromantisering) (PP (P av) (NP (NN äktenskapet)))) (VP (VB är) (ADJP-PRD (JJ nödvändigt)) (PP-MOD (X (P för)) (ADJP (NN kvinnans) (JJ egen)) (NN skull))) (MAD .)))"
+      ],
+      "changed_nodes": [
+        {
+          "label": "VP",
+          "span": [
+            5,
+            10
+          ],
+          "kind": "new_span"
+        }
+      ],
+      "changed_attachments": [
+        {
+          "label": "ADJP-PRD",
+          "span": [
+            6,
+            6
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              11
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              5,
+              10
+            ]
+          }
+        },
+        {
+          "label": "PP-MOD",
+          "span": [
+            7,
+            10
+          ],
+          "old_parent": {
+            "label": "S",
+            "span": [
+              1,
+              11
+            ]
+          },
+          "new_parent": {
+            "label": "VP",
+            "span": [
+              5,
+              10
+            ]
+          }
+        }
+      ]
+    },
     "swedish-126": {
-      "number": 27,
+      "kind": "paired",
+      "number": 35,
       "forest_sha256": "d31f51aa717501222f58a431cdf368016f56170aaca88caa755c26374cc5308c",
       "display_brackets": [
         "(TOP (S (NP-SBJ (DT En) (NN avromantisering) (PP (P av) (NP (NN äktenskapet)))) (VP (VB är) (ADJP-PRD (JJ nödvändigt)) (PP-MOD (X (P för)) (ADJP (NN kvinnans) (JJ egen)) (NN skull))) (MAD .)))",
@@ -242,7 +957,8 @@
       ]
     },
     "swedish-dev-15": {
-      "number": 28,
+      "kind": "paired",
+      "number": 36,
       "forest_sha256": "b0a3f16147067ef4cca93a2e06a68bbe2f9789cad2f7bc1ba925b9046f9bb289",
       "display_brackets": [
         "(TOP (S (NP-SBJ (PN Man)) (VP (VB kan) (VP (VB fråga) (NP-IOBJ (PN sig)) (S-OBJ (ADVP-MOD (HA hur)) (NP-SBJ (DT dessa) (NN barn)) (VP (VB blir))))) (MAD .)))",
@@ -250,7 +966,8 @@
       ]
     },
     "swedish-test-217": {
-      "number": 29,
+      "kind": "paired",
+      "number": 37,
       "forest_sha256": "ba50dde95882b6def60aa56c923e54afe51b58176b310fadcf9e1259894d5d09",
       "display_brackets": [
         "(TOP (S (NP-SBJ (NN Hemskillnadstiden)) (VP (VB är) (PL till) (PP-MOD (P för) (VP (IE att) (VP (VB ge) (NP-IOBJ (NN makarna)) (NP-OBJ (DT en) (NN prövotid)))))) (MAD .)))",
@@ -258,7 +975,8 @@
       ]
     },
     "swedish-dev-479": {
-      "number": 30,
+      "kind": "paired",
+      "number": 38,
       "forest_sha256": "1cce4a6a71e66fb2f750aaa7b00c3ba8ce022047805b11790f1bfed549c34045",
       "display_brackets": [
         "(TOP (S (VP (VB Behöver)) (NP-SBJ (PN vi)) (NP-OBJ (ADJP-MOD (ADJP-CONJ (JJ nya)) (MID ,) (ADJP-CONJ (JJ annorlunda))) (NN former)) (PP (P för) (NP (DT den) (ADJP-MOD (JJ nära)) (NN samlevnaden))) (MAD ?)))",
@@ -269,5 +987,8 @@
   "tables": 86,
   "table_body_rows": 977,
   "examples": 30,
-  "construction_entries": 49
+  "construction_entries": 57,
+  "paired_figures": 30,
+  "comparison_figures": 8,
+  "comparison_images": 24
 }

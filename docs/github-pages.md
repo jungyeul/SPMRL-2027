@@ -2,12 +2,12 @@
 
 The HTML guideline is published at **https://jungyeul.github.io/SPMRL-2027/** once GitHub Pages is enabled and these changes are pushed. It follows the reading/navigation approach of [Korean treebanks](https://jungyeul.github.io/korean-treebanks/), with English pages for all eight SPMRL languages.
 
-The preserved source is [source/guidelines.tex](source/guidelines.tex). This is the supplied structural **v0.4-predicate-domains-v1** guide, with 30 complete original/harmonised sentence pairs, 86 mapping/inventory/decision tables and 49 construction or inventory sections. The website does not change conversion rules, dataset contents or experimental results. The alternative v2 condition remains separate.
+The preserved source is [source/guidelines.tex](source/guidelines.tex). This is the supplied structural **v0.4-predicate-domains-v1** guide, with eight direct original/alt v2/Penn-style comparisons, 30 complete original/harmonised sentence pairs, 86 mapping/inventory/decision tables and 57 construction or inventory sections. The website does not change conversion rules, dataset contents or experimental results. The alternative v2 condition remains separate.
 
 ## Update the website
 
 1. Revise `docs/source/guidelines.tex`, preserving its citation keys and native XPOS conventions.
-2. If a Forest figure changes, run `python3 scripts/render_guideline_trees.py`. This uses `latex` and `dvisvgm`, with koTeX and Forest installed. SVGs contain outlined glyphs and need no web fonts. The original LaTeX template remains unchanged; only the separate rendering wrapper selects the SVG driver and resolves panel letters.
+2. For the eight three-way comparisons, update `docs/source/structural-contrast-notes.json` and the pinned example excerpts in `docs/source/structural-contrasts.json`, then run `python3 scripts/prepare_structural_contrasts.py`. This regenerates the inline comparison figures and preserves the original template. If a Forest figure changes, run `python3 scripts/render_guideline_trees.py`. This uses `latex` and `dvisvgm`, with koTeX and Forest installed. SVGs contain outlined glyphs and need no web fonts. The original LaTeX template remains unchanged; only the separate rendering wrapper selects the SVG driver and resolves panel letters.
 3. Run `python3 scripts/build_guidelines.py` and `python3 scripts/check_guidelines.py`.
 4. Commit the source, generated HTML, SVGs and any relevant changes together.
 

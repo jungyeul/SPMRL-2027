@@ -78,7 +78,7 @@ The Penn motivation is an interpretable separation of phrase category, grammatic
 
 All argument--predicate configurations are inspected through the distinctions actually encoded in the released trees. Each language has a complete table of observed function/category combinations, a complete inventory of ordered directly marked complement frames in VPs with an immediate overt verbal head, and an inventory of unmarked phrasal children in verbal and adjectival domains. These are annotation profiles, not independently inferred valency dictionaries. An unmarked NP can still be a recipient; a VP with no directly marked complement can contain an unmarked dependent, an omitted argument, or an embedded verbal projection. The broad OBL relation can include dependents whose lexical selection is not established by the conversion. Topic is kept distinct from subject. Counts refer to phrase occurrences, including nested annotated projections, rather than distinct semantic participants.
 
-Thirty complete sentence pairs make the conversion decisions inspectable. The harmonised tree appears above the original, with the original root growing upward to the corresponding terminal row. Dashed guides identify unchanged terminal positions. Long labels wrap typographically without changing their strings. Inline feature bundles are omitted only from the drawings; original incoming functions and lexical XPOS remain visible. Hebrew and Korean romanisation is a display convention, and each example has a gloss and translation. Terminal spans in the explanations are one-based and inclusive; sentence identifiers give the split and one-based position within the original release. Standard PTB bracket aliases are decoded when comparing surface forms. Thirty-five Korean sentences use such aliases in the shared Korean parent; their decoded forms and native XPOS agree with the source.
+Eight three-way comparisons foreground the difference between original SPMRL, alt v2 and Penn-style structural harmonisation. They use the same root-to-terminal orientation and terminal numbering in every panel. Teal boxes identify new or regrouped Penn-style projections, and dashed amber edges identify changed incoming attachments; new projections can also occupy an existing word span. Shared label normalisation and retained structure are distinguished from those changes. Thirty complete original--harmonised sentence pairs provide the additional construction examples. The harmonised tree appears above the original, with the original root growing upward to the corresponding terminal row. Dashed guides identify unchanged terminal positions. Long labels wrap typographically without changing their strings. Inline feature bundles are omitted only from the drawings; original incoming functions and lexical XPOS remain visible. Hebrew and Korean romanisation is a display convention, and each example has a gloss and translation. Terminal spans in the explanations are one-based and inclusive; sentence identifiers give the split and one-based position within the original release. Standard PTB bracket aliases are decoded when comparing surface forms. Thirty-five Korean sentences use such aliases in the shared Korean parent; their decoded forms and native XPOS agree with the source.
 
 The conversion records distinguish changes inherited from the parent from the final predicate-domain revision. A zero count in the final-revision table therefore does not mean that a sentence is identical to the original. In every language, contiguous complement expansion requires a uniquely identified predicate domain and respects explicit subjects/topics, coordination, punctuation, independent clauses, and unresolved intervening phrases. A following subject can prevent a complete continuous VP even when the semantic dependency is clear. The document records the resulting partial or retained structures directly. It does not supply a more complete analysis in a drawing than the released data actually contains.
 
@@ -94,6 +94,206 @@ The source distinguishes SN, its internal GRUP.NOM, GV, and case-related SP grou
 A source GV identifies verbal and inflectional material without necessarily including a preceding object. The harmonised VP can include that object while keeping the same head-final sequence. An indirect object after the verbal complex can belong to the same VP when the domain is contiguous. Nominal and clausal objects are distinguished by category, not by different definitions of OBJ. The inherited NML, determiner, case-marked modifier, and clause-internal groupings remain inside their own argument spans. A complement nested inside an object is not promoted to the matrix verb's argument list.
 
 
+
+% BEGIN THREE-WAY CONTRAST basque
+\subsection{Structural contrast with alt v2}
+
+\textbf{Preverbal object and postverbal recipient enter one VP}. The original GV and the alt v2 VP contain only \textit{adierazi zioten} at terminals 7--8. The Penn-style VP spans terminals 4--9: it contains the preceding NP-OBJ, the verbal complex and the following recipient \textit{AEKri}. The change groups arguments on both sides of the verb while leaving the subject outside the predicate domain.
+
+SN/GV and SUJ/CD/CI receive shared category/function labels, the profiles differ in ESPEC-layer handling, and final punctuation is attached to the clause separately from the VP expansion. The coordinated subject and the order of object, verb and recipient are preserved.
+
+The three panels show the same complete dev sentence 229 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:basque-dev-229} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.946}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=74.003mm,y=30.528mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=74.003mm,y=25.576mm}
+  [{\textsf{SN-SUJ}}, before drawing tree={x=28.152mm,y=16.057mm}
+   [{\textsf{GRUP.NOM}}, before drawing tree={x=9.691mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=9.691mm,y=5.768mm}
+     [{\shortstack{\textit{UEMAk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.691mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{COORD}}, before drawing tree={x=26.587mm,y=10.616mm}
+    [{\textsf{LOT}}, before drawing tree={x=26.587mm,y=5.664mm}
+     [{\shortstack{\textit{eta}\\{\scriptsize 2}}}, text=black, before drawing tree={x=26.587mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{GRUP.NOM}}, before drawing tree={x=45.048mm,y=11.105mm}
+    [{\textsf{IZE}}, before drawing tree={x=45.048mm,y=6.153mm}
+     [{\shortstack{\textit{Uda\_Trebiñok}\\{\scriptsize 3}}}, text=black, before drawing tree={x=45.048mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{SN-CD}}, before drawing tree={x=75.925mm,y=20.624mm}
+   [{\textsf{SP-CC}}, before drawing tree={x=66.234mm,y=15.672mm}
+    [{\textsf{ESPEC}}, before drawing tree={x=66.234mm,y=10.720mm}
+     [{\textsf{LOT}}, before drawing tree={x=61.240mm,y=5.405mm}
+      [{\shortstack{\textit{ere}\\{\scriptsize 4}}}, text=black, before drawing tree={x=61.240mm,y=0mm}]
+     ]
+     [{\textsf{DET}}, before drawing tree={x=71.169mm,y=5.768mm}
+      [{\shortstack{\textit{bere}\\{\scriptsize 5}}}, text=black, before drawing tree={x=71.169mm,y=0mm}]
+     ]
+    ]
+   ]
+   [{\textsf{GRUP.NOM}}, before drawing tree={x=85.854mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=85.854mm,y=5.768mm}
+     [{\shortstack{\textit{elkartasuna}\\{\scriptsize 6}}}, text=black, before drawing tree={x=85.854mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{GV}}, before drawing tree={x=107.999mm,y=10.720mm}
+   [{\textsf{ADI}}, before drawing tree={x=102.389mm,y=5.768mm}
+    [{\shortstack{\textit{adierazi}\\{\scriptsize 7}}}, text=black, before drawing tree={x=102.389mm,y=0mm}]
+   ]
+   [{\textsf{ADL}}, before drawing tree={x=114.842mm,y=5.732mm}
+    [{\shortstack{\textit{zioten}\\{\scriptsize 8}}}, text=black, before drawing tree={x=114.842mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{SP-CI}}, before drawing tree={x=134.229mm,y=15.672mm}
+   [{\textsf{GRUP.NOM}}, before drawing tree={x=134.229mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=128.176mm,y=5.768mm}
+     [{\shortstack{\textit{AEKri}\\{\scriptsize 9}}}, text=black, before drawing tree={x=128.176mm,y=0mm}]
+    ]
+    [{\textsf{PUNT}}, before drawing tree={x=141.954mm,y=4.956mm}
+     [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=141.954mm,y=0mm}]
+    ]
+   ]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.946}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=74.003mm,y=25.961mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=74.003mm,y=21.009mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=28.152mm,y=16.057mm}
+   [{\textsf{NML}}, before drawing tree={x=9.691mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=9.691mm,y=5.768mm}
+     [{\shortstack{\textit{UEMAk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.691mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{CONJP}}, before drawing tree={x=26.587mm,y=10.616mm}
+    [{\textsf{LOT}}, before drawing tree={x=26.587mm,y=5.664mm}
+     [{\shortstack{\textit{eta}\\{\scriptsize 2}}}, text=black, before drawing tree={x=26.587mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{NML}}, before drawing tree={x=45.048mm,y=11.105mm}
+    [{\textsf{IZE}}, before drawing tree={x=45.048mm,y=6.153mm}
+     [{\shortstack{\textit{Uda\_Trebiñok}\\{\scriptsize 3}}}, text=black, before drawing tree={x=45.048mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{NP-OBJ}}, before drawing tree={x=75.925mm,y=15.672mm}
+   [{\textsf{NP-MOD}}, before drawing tree={x=66.234mm,y=10.720mm}
+    [{\textsf{LOT}}, before drawing tree={x=61.240mm,y=5.405mm}
+     [{\shortstack{\textit{ere}\\{\scriptsize 4}}}, text=black, before drawing tree={x=61.240mm,y=0mm}]
+    ]
+    [{\textsf{DET}}, before drawing tree={x=71.169mm,y=5.768mm}
+     [{\shortstack{\textit{bere}\\{\scriptsize 5}}}, text=black, before drawing tree={x=71.169mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{NML}}, before drawing tree={x=85.854mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=85.854mm,y=5.768mm}
+     [{\shortstack{\textit{elkartasuna}\\{\scriptsize 6}}}, text=black, before drawing tree={x=85.854mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{VP}}, before drawing tree={x=107.999mm,y=10.720mm}
+   [{\textsf{ADI}}, before drawing tree={x=102.389mm,y=5.768mm}
+    [{\shortstack{\textit{adierazi}\\{\scriptsize 7}}}, text=black, before drawing tree={x=102.389mm,y=0mm}]
+   ]
+   [{\textsf{ADL}}, before drawing tree={x=114.842mm,y=5.732mm}
+    [{\shortstack{\textit{zioten}\\{\scriptsize 8}}}, text=black, before drawing tree={x=114.842mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{NP-IOBJ}}, before drawing tree={x=134.229mm,y=15.672mm}
+   [{\textsf{NML}}, before drawing tree={x=134.229mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=128.176mm,y=5.768mm}
+     [{\shortstack{\textit{AEKri}\\{\scriptsize 9}}}, text=black, before drawing tree={x=128.176mm,y=0mm}]
+    ]
+    [{\textsf{PUNT}}, before drawing tree={x=141.954mm,y=4.956mm}
+     [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=141.954mm,y=0mm}]
+    ]
+   ]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.946}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=74.003mm,y=35.480mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=74.003mm,y=30.528mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=28.152mm,y=16.057mm}
+   [{\textsf{NML}}, before drawing tree={x=9.691mm,y=10.720mm}
+    [{\textsf{IZE}}, before drawing tree={x=9.691mm,y=5.768mm}
+     [{\shortstack{\textit{UEMAk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.691mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{CONJP}}, before drawing tree={x=26.587mm,y=10.616mm}
+    [{\textsf{LOT}}, before drawing tree={x=26.587mm,y=5.664mm}
+     [{\shortstack{\textit{eta}\\{\scriptsize 2}}}, text=black, before drawing tree={x=26.587mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{NML}}, before drawing tree={x=45.048mm,y=11.105mm}
+    [{\textsf{IZE}}, before drawing tree={x=45.048mm,y=6.153mm}
+     [{\shortstack{\textit{Uda\_Trebiñok}\\{\scriptsize 3}}}, text=black, before drawing tree={x=45.048mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=96.102mm,y=25.576mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{NP-OBJ}}, before drawing tree={x=75.925mm,y=20.624mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{NP-MOD}}, before drawing tree={x=66.234mm,y=15.672mm}
+     [{\textsf{X}}, before drawing tree={x=66.234mm,y=10.720mm}
+      [{\textsf{LOT}}, before drawing tree={x=61.240mm,y=5.405mm}
+       [{\shortstack{\textit{ere}\\{\scriptsize 4}}}, text=black, before drawing tree={x=61.240mm,y=0mm}]
+      ]
+      [{\textsf{DET}}, before drawing tree={x=71.169mm,y=5.768mm}
+       [{\shortstack{\textit{bere}\\{\scriptsize 5}}}, text=black, before drawing tree={x=71.169mm,y=0mm}]
+      ]
+     ]
+    ]
+    [{\textsf{NML}}, before drawing tree={x=85.854mm,y=10.720mm}
+     [{\textsf{IZE}}, before drawing tree={x=85.854mm,y=5.768mm}
+      [{\shortstack{\textit{elkartasuna}\\{\scriptsize 6}}}, text=black, before drawing tree={x=85.854mm,y=0mm}]
+     ]
+    ]
+   ]
+   [{\textsf{ADI}}, before drawing tree={x=102.389mm,y=5.768mm}
+    [{\shortstack{\textit{adierazi}\\{\scriptsize 7}}}, text=black, before drawing tree={x=102.389mm,y=0mm}]
+   ]
+   [{\textsf{ADL}}, before drawing tree={x=114.842mm,y=5.732mm}
+    [{\shortstack{\textit{zioten}\\{\scriptsize 8}}}, text=black, before drawing tree={x=114.842mm,y=0mm}]
+   ]
+   [{\textsf{NP-IOBJ}}, before drawing tree={x=128.176mm,y=15.672mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{NML}}, before drawing tree={x=128.176mm,y=10.720mm}
+     [{\textsf{IZE}}, before drawing tree={x=128.176mm,y=5.768mm}
+      [{\shortstack{\textit{AEKri}\\{\scriptsize 9}}}, text=black, before drawing tree={x=128.176mm,y=0mm}]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{PUNT}}, before drawing tree={x=141.954mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=141.954mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Basque, dev sentence 229. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-basque}
+\end{figure}
+% END THREE-WAY CONTRAST basque
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -989,6 +1189,169 @@ French VN identifies a verbal nucleus, while selected nominal, adjectival, adpos
 A lexical clitic retains its native POS. An explicit subject projection at the left of a verbal nucleus is separated to the clause, whereas an object clitic stays in the verbal domain. The rule neither moves an inverted subject across the verb nor infers an English question structure from a question mark. Ssub and Srel map to SBAR, with an inner S when directly represented predication requires a clause domain; a separately represented introducer remains outside that S. Native verbal complements can retain OBJ on VP or SBAR rather than being rewritten as nominal objects. Expanded multiword groups retain their overt components and source scope.
 
 
+
+% BEGIN THREE-WAY CONTRAST french
+\subsection{Structural contrast with alt v2}
+
+\textbf{The clausal object becomes a daughter of the selecting VP}. The original VN and the alt v2 VP cover \textit{diront} at terminal 3, with the finite clausal object at terminals 4--8 as a sibling. The Penn-style VP spans 3--8 and dominates both the verb and SBAR-OBJ. Inside that complement, the verbal projection also expands from \textit{fonctionnent} at 7 to \textit{fonctionnent bien} at 7--8; the adverb is not reclassified as an argument.
+
+SENT/Sint/Ssub and SUJ become S/S/SBAR and SBJ independently of the changed matrix and embedded VP membership. Each subject remains outside its own VP, and \textit{que} remains outside the embedded S.
+
+The three panels show the same complete dev sentence 1182 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:french-dev-1182} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{1.000}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=55.585mm,y=30.850mm}, no edge
+ [{\textsf{SENT}}, before drawing tree={x=55.585mm,y=25.898mm}
+  [{\textsf{NP-SUJ}}, before drawing tree={x=12.798mm,y=10.993mm}
+   [{\textsf{DET}}, before drawing tree={x=4.994mm,y=5.768mm}
+    [{\shortstack{\textit{Les}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.994mm,y=0mm}]
+   ]
+   [{\textsf{NC}}, before drawing tree={x=17.792mm,y=6.041mm}
+    [{\shortstack{\textit{politiques}\\{\scriptsize 2}}}, text=black, before drawing tree={x=17.792mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VN}}, before drawing tree={x=31.242mm,y=10.720mm}
+   [{\textsf{V}}, before drawing tree={x=31.242mm,y=5.768mm}
+    [{\shortstack{\textit{diront}\\{\scriptsize 3}}}, text=black, before drawing tree={x=31.242mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{Ssub-OBJ}}, before drawing tree={x=66.943mm,y=20.922mm}
+   [{\textsf{CS}}, before drawing tree={x=40.887mm,y=5.678mm}
+    [{\shortstack{\textit{que}\\{\scriptsize 4}}}, text=black, before drawing tree={x=40.887mm,y=0mm}]
+   ]
+   [{\textsf{Sint}}, before drawing tree={x=70.943mm,y=15.945mm}
+    [{\textsf{NP-SUJ}}, before drawing tree={x=55.912mm,y=10.720mm}
+     [{\textsf{DET}}, before drawing tree={x=49.881mm,y=5.768mm}
+      [{\shortstack{\textit{les}\\{\scriptsize 5}}}, text=black, before drawing tree={x=49.881mm,y=0mm}]
+     ]
+     [{\textsf{NC}}, before drawing tree={x=60.906mm,y=5.768mm}
+      [{\shortstack{\textit{lobbies}\\{\scriptsize 6}}}, text=black, before drawing tree={x=60.906mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VN}}, before drawing tree={x=76.919mm,y=10.993mm}
+     [{\textsf{V}}, before drawing tree={x=76.919mm,y=6.041mm}
+      [{\shortstack{\textit{fonctionnent}\\{\scriptsize 7}}}, text=black, before drawing tree={x=76.919mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADV}}, before drawing tree={x=91.951mm,y=5.768mm}
+     [{\shortstack{\textit{bien}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.951mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{PONCT}}, before drawing tree={x=104.085mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 9}}}, text=black, before drawing tree={x=104.085mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{1.000}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=55.585mm,y=30.802mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=55.585mm,y=25.850mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=12.798mm,y=10.993mm}
+   [{\textsf{DET}}, before drawing tree={x=4.994mm,y=5.768mm}
+    [{\shortstack{\textit{Les}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.994mm,y=0mm}]
+   ]
+   [{\textsf{NC}}, before drawing tree={x=17.792mm,y=6.041mm}
+    [{\shortstack{\textit{politiques}\\{\scriptsize 2}}}, text=black, before drawing tree={x=17.792mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VP}}, before drawing tree={x=31.242mm,y=10.720mm}
+   [{\textsf{V}}, before drawing tree={x=31.242mm,y=5.768mm}
+    [{\shortstack{\textit{diront}\\{\scriptsize 3}}}, text=black, before drawing tree={x=31.242mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{SBAR-OBJ}}, before drawing tree={x=66.943mm,y=20.897mm}
+   [{\textsf{CS}}, before drawing tree={x=40.887mm,y=5.678mm}
+    [{\shortstack{\textit{que}\\{\scriptsize 4}}}, text=black, before drawing tree={x=40.887mm,y=0mm}]
+   ]
+   [{\textsf{S}}, before drawing tree={x=70.943mm,y=15.945mm}
+    [{\textsf{NP-SBJ}}, before drawing tree={x=55.912mm,y=10.720mm}
+     [{\textsf{DET}}, before drawing tree={x=49.881mm,y=5.768mm}
+      [{\shortstack{\textit{les}\\{\scriptsize 5}}}, text=black, before drawing tree={x=49.881mm,y=0mm}]
+     ]
+     [{\textsf{NC}}, before drawing tree={x=60.906mm,y=5.768mm}
+      [{\shortstack{\textit{lobbies}\\{\scriptsize 6}}}, text=black, before drawing tree={x=60.906mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VP}}, before drawing tree={x=76.919mm,y=10.993mm}
+     [{\textsf{V}}, before drawing tree={x=76.919mm,y=6.041mm}
+      [{\shortstack{\textit{fonctionnent}\\{\scriptsize 7}}}, text=black, before drawing tree={x=76.919mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADV}}, before drawing tree={x=91.951mm,y=5.768mm}
+     [{\shortstack{\textit{bien}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.951mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{PONCT}}, before drawing tree={x=104.085mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 9}}}, text=black, before drawing tree={x=104.085mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{1.000}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=55.585mm,y=35.753mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=55.585mm,y=30.801mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=12.798mm,y=10.993mm}
+   [{\textsf{DET}}, before drawing tree={x=4.994mm,y=5.768mm}
+    [{\shortstack{\textit{Les}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.994mm,y=0mm}]
+   ]
+   [{\textsf{NC}}, before drawing tree={x=17.792mm,y=6.041mm}
+    [{\shortstack{\textit{politiques}\\{\scriptsize 2}}}, text=black, before drawing tree={x=17.792mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=61.298mm,y=25.849mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{V}}, before drawing tree={x=31.242mm,y=5.768mm}
+    [{\shortstack{\textit{diront}\\{\scriptsize 3}}}, text=black, before drawing tree={x=31.242mm,y=0mm}]
+   ]
+   [{\textsf{SBAR-OBJ}}, before drawing tree={x=66.943mm,y=20.897mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{CS}}, before drawing tree={x=40.887mm,y=5.678mm}
+     [{\shortstack{\textit{que}\\{\scriptsize 4}}}, text=black, before drawing tree={x=40.887mm,y=0mm}]
+    ]
+    [{\textsf{S}}, before drawing tree={x=70.943mm,y=15.945mm}
+     [{\textsf{NP-SBJ}}, before drawing tree={x=55.912mm,y=10.720mm}
+      [{\textsf{DET}}, before drawing tree={x=49.881mm,y=5.768mm}
+       [{\shortstack{\textit{les}\\{\scriptsize 5}}}, text=black, before drawing tree={x=49.881mm,y=0mm}]
+      ]
+      [{\textsf{NC}}, before drawing tree={x=60.906mm,y=5.768mm}
+       [{\shortstack{\textit{lobbies}\\{\scriptsize 6}}}, text=black, before drawing tree={x=60.906mm,y=0mm}]
+      ]
+     ]
+     [{\textbf{\textsf{VP}}}, before drawing tree={x=81.968mm,y=10.993mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+      [{\textsf{V}}, before drawing tree={x=76.919mm,y=6.041mm}
+       [{\shortstack{\textit{fonctionnent}\\{\scriptsize 7}}}, text=black, before drawing tree={x=76.919mm,y=0mm}]
+      ]
+      [{\textsf{ADV}}, before drawing tree={x=91.951mm,y=5.768mm}
+       [{\shortstack{\textit{bien}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.951mm,y=0mm}]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{PONCT}}, before drawing tree={x=104.085mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 9}}}, text=black, before drawing tree={x=104.085mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{French, dev sentence 1182. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-french}
+\end{figure}
+% END THREE-WAY CONTRAST french
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -2030,6 +2393,168 @@ Finite and non-finite verbal material can receive separate VP projections, and a
 
 
 
+% BEGIN THREE-WAY CONTRAST german
+\subsection{Structural contrast with alt v2}
+
+\textbf{The finite auxiliary and its non-finite complement form one VP}. In the original and alt v2 trees, \textit{haben} at terminal 3 and the non-finite VP at terminals 4--9 are separate daughters of S. The Penn-style analysis introduces a VP over 3--9, containing the finite auxiliary and the existing VP-COMP. The lower predicate retains its dative and accusative dependents and its adverb.
+
+OC, DA and OA become COMP, IOBJ and OBJ, while root and punctuation normalisation remain separate from the new auxiliary--complement grouping. The lower VP's internal arguments and their preverbal order are preserved.
+
+The three panels show the same complete dev sentence 2941 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:german-dev-2941} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.896}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{VROOT}}, before drawing tree={x=78.162mm,y=25.850mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=74.162mm,y=20.897mm}
+  [{\textsf{NP-SB}}, before drawing tree={x=16.006mm,y=10.720mm}
+   [{\textsf{CARD-NK}}, before drawing tree={x=8.583mm,y=5.768mm}
+    [{\shortstack{\textit{Zwei}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.583mm,y=0mm}]
+   ]
+   [{\textsf{NN-NK}}, before drawing tree={x=24.589mm,y=5.768mm}
+    [{\shortstack{\textit{Faktoren}\\{\scriptsize 2}}}, text=black, before drawing tree={x=24.589mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VAFIN-HD}}, before drawing tree={x=40.832mm,y=5.768mm}
+   [{\shortstack{\textit{haben}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.832mm,y=0mm}]
+  ]
+  [{\textsf{VP-OC}}, before drawing tree={x=98.988mm,y=15.945mm}
+   [{\textsf{NP-DA}}, before drawing tree={x=66.439mm,y=10.720mm}
+    [{\textsf{ART-NK}}, before drawing tree={x=57.223mm,y=5.768mm}
+     [{\shortstack{\textit{den}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.223mm,y=0mm}]
+    ]
+    [{\textsf{NN-NK}}, before drawing tree={x=74.009mm,y=5.768mm}
+     [{\shortstack{\textit{Münchnern}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.009mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{ADV-MO}}, before drawing tree={x=91.157mm,y=5.405mm}
+    [{\shortstack{\textit{nun}\\{\scriptsize 6}}}, text=black, before drawing tree={x=91.157mm,y=0mm}]
+   ]
+   [{\textsf{NP-OA}}, before drawing tree={x=115.177mm,y=10.993mm}
+    [{\textsf{ADJA-NK}}, before drawing tree={x=108.149mm,y=5.768mm}
+     [{\shortstack{\textit{erheblichen}\\{\scriptsize 7}}}, text=black, before drawing tree={x=108.149mm,y=0mm}]
+    ]
+    [{\textsf{NN-NK}}, before drawing tree={x=124.237mm,y=6.041mm}
+     [{\shortstack{\textit{Auftrieb}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.237mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{VVPP-HD}}, before drawing tree={x=139.794mm,y=6.041mm}
+    [{\shortstack{\textit{gegeben}\\{\scriptsize 9}}}, text=black, before drawing tree={x=139.794mm,y=0mm}]
+   ]
+  ]
+ ]
+ [{\textsf{\$.}}, before drawing tree={x=152.323mm,y=5.083mm}
+  [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=152.323mm,y=0mm}]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.896}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=78.162mm,y=25.850mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=74.162mm,y=20.897mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=16.006mm,y=10.720mm}
+   [{\textsf{CARD}}, before drawing tree={x=8.583mm,y=5.768mm}
+    [{\shortstack{\textit{Zwei}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.583mm,y=0mm}]
+   ]
+   [{\textsf{NN}}, before drawing tree={x=24.589mm,y=5.768mm}
+    [{\shortstack{\textit{Faktoren}\\{\scriptsize 2}}}, text=black, before drawing tree={x=24.589mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VAFIN}}, before drawing tree={x=40.832mm,y=5.768mm}
+   [{\shortstack{\textit{haben}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.832mm,y=0mm}]
+  ]
+  [{\textsf{VP-COMP}}, before drawing tree={x=98.988mm,y=15.945mm}
+   [{\textsf{NP-IOBJ}}, before drawing tree={x=66.439mm,y=10.720mm}
+    [{\textsf{ART}}, before drawing tree={x=57.223mm,y=5.768mm}
+     [{\shortstack{\textit{den}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.223mm,y=0mm}]
+    ]
+    [{\textsf{NN}}, before drawing tree={x=74.009mm,y=5.768mm}
+     [{\shortstack{\textit{Münchnern}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.009mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{ADV}}, before drawing tree={x=91.157mm,y=5.405mm}
+    [{\shortstack{\textit{nun}\\{\scriptsize 6}}}, text=black, before drawing tree={x=91.157mm,y=0mm}]
+   ]
+   [{\textsf{NP-OBJ}}, before drawing tree={x=115.177mm,y=10.993mm}
+    [{\textsf{ADJA}}, before drawing tree={x=108.149mm,y=5.768mm}
+     [{\shortstack{\textit{erheblichen}\\{\scriptsize 7}}}, text=black, before drawing tree={x=108.149mm,y=0mm}]
+    ]
+    [{\textsf{NN}}, before drawing tree={x=124.237mm,y=6.041mm}
+     [{\shortstack{\textit{Auftrieb}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.237mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{VVPP}}, before drawing tree={x=139.794mm,y=6.041mm}
+    [{\shortstack{\textit{gegeben}\\{\scriptsize 9}}}, text=black, before drawing tree={x=139.794mm,y=0mm}]
+   ]
+  ]
+ ]
+ [{\textsf{\$.}}, before drawing tree={x=152.323mm,y=5.083mm}
+  [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=152.323mm,y=0mm}]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.896}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=78.162mm,y=30.801mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=78.162mm,y=25.849mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=16.006mm,y=10.720mm}
+   [{\textsf{CARD}}, before drawing tree={x=8.583mm,y=5.768mm}
+    [{\shortstack{\textit{Zwei}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.583mm,y=0mm}]
+   ]
+   [{\textsf{NN}}, before drawing tree={x=24.589mm,y=5.768mm}
+    [{\shortstack{\textit{Faktoren}\\{\scriptsize 2}}}, text=black, before drawing tree={x=24.589mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=90.168mm,y=20.897mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{VAFIN}}, before drawing tree={x=40.832mm,y=5.768mm}
+    [{\shortstack{\textit{haben}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.832mm,y=0mm}]
+   ]
+   [{\textsf{VP-COMP}}, before drawing tree={x=98.988mm,y=15.945mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{NP-IOBJ}}, before drawing tree={x=66.439mm,y=10.720mm}
+     [{\textsf{ART}}, before drawing tree={x=57.223mm,y=5.768mm}
+      [{\shortstack{\textit{den}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.223mm,y=0mm}]
+     ]
+     [{\textsf{NN}}, before drawing tree={x=74.009mm,y=5.768mm}
+      [{\shortstack{\textit{Münchnern}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.009mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADV}}, before drawing tree={x=91.157mm,y=5.405mm}
+     [{\shortstack{\textit{nun}\\{\scriptsize 6}}}, text=black, before drawing tree={x=91.157mm,y=0mm}]
+    ]
+    [{\textsf{NP-OBJ}}, before drawing tree={x=115.177mm,y=10.993mm}
+     [{\textsf{ADJA}}, before drawing tree={x=108.149mm,y=5.768mm}
+      [{\shortstack{\textit{erheblichen}\\{\scriptsize 7}}}, text=black, before drawing tree={x=108.149mm,y=0mm}]
+     ]
+     [{\textsf{NN}}, before drawing tree={x=124.237mm,y=6.041mm}
+      [{\shortstack{\textit{Auftrieb}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.237mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VVPP}}, before drawing tree={x=139.794mm,y=6.041mm}
+     [{\shortstack{\textit{gegeben}\\{\scriptsize 9}}}, text=black, before drawing tree={x=139.794mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{\$.}}, before drawing tree={x=152.323mm,y=5.083mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=152.323mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{German, dev sentence 2941. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-german}
+\end{figure}
+% END THREE-WAY CONTRAST german
+
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -2917,6 +3442,228 @@ The Hebrew source explicitly separates terminals, lexical POS, syntactic POS, an
 SUBJ and OBJ support SBJ and OBJ; CCOMP, XCOMP, RELCOMP, and COMP share COMP, while POBJ and GOBJ receive OBL. These are distinctions in incoming function, not instructions to change an NP into a PP. In particular, a PP can bear COMP while its internal nominal complement bears OBL. PREDP-PRD with one eligible NP, ADJP, PP, or ADVP daughter transfers PRD to that daughter. An adjectival or nominal predicate can consequently remain nonverbal when the source has no overt copula. Overt COP or verbal/participial predicates follow the verbal-domain rules. Person and tense properties are not inferred from an English translation.
 
 
+
+% BEGIN THREE-WAY CONTRAST hebrew
+\subsection{Structural contrast with alt v2}
+
+\textbf{The matrix and embedded predicates include their complements}. The original and alt v2 analyses keep the matrix BN-tagged predicate at terminal 2 separate from the complement clause at 3--9. The Penn-style VP spans 2--9 and contains that clause. Inside the clause, the predicate at 5 and PP-COMP at 6--9 also become daughters of one VP spanning 5--9. The two changes are nested predicate domains, rather than one movement of all dependents to the matrix predicate.
+
+SYN-layer removal, function correspondences and the change from VP-PRD to VP are annotation decisions distinct from the new dominance of the complement clause and PP. The embedded subject remains inside its own clause, and all segmented terminals and BN preterminals are preserved.
+
+The three panels show the same complete dev sentence 421 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:hebrew-dev-421} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.814}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=86.024mm,y=49.207mm}, no edge
+ [{\textsf{S-ROOT}}, before drawing tree={x=86.024mm,y=44.255mm}
+  [{\textsf{NP-SUBJ}}, before drawing tree={x=8.061mm,y=19.459mm}
+   [{\shortstack{\textsf{SYN\_}\\\textsf{PRP}}}, before drawing tree={x=8.061mm,y=12.596mm}
+    [{\textsf{PRP}}, before drawing tree={x=8.061mm,y=5.732mm}
+     [{\shortstack{\textit{ani}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.061mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{VP-PRD}}, before drawing tree={x=23.569mm,y=22.138mm}
+   [{\shortstack{\textsf{SYN\_}\\\textsf{VB}\\\textsf{-PRD}}}, before drawing tree={x=23.569mm,y=13.771mm}
+    [{\textsf{BN}}, before drawing tree={x=23.569mm,y=5.405mm}
+     [{\shortstack{\textit{savur}\\{\scriptsize 2}}}, text=black, before drawing tree={x=23.569mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{SBAR-COMP}}, before drawing tree={x=94.026mm,y=39.303mm}
+   [{\shortstack{\textsf{SYN\_}\\\textsf{COM}\\\textsf{-COMPLMN}}}, before drawing tree={x=40.997mm,y=14.134mm}
+    [{\textsf{REL}}, before drawing tree={x=40.997mm,y=5.768mm}
+     [{\shortstack{\textit{she}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.997mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{S-CCOMP}}, before drawing tree={x=104.008mm,y=34.351mm}
+    [{\textsf{NP-SUBJ}}, before drawing tree={x=59.039mm,y=19.495mm}
+     [{\shortstack{\textsf{SYN\_}\\\textsf{PRP}}}, before drawing tree={x=59.039mm,y=12.631mm}
+      [{\textsf{PRP}}, before drawing tree={x=59.039mm,y=5.768mm}
+       [{\shortstack{\textit{hem}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.039mm,y=0mm}]
+      ]
+     ]
+    ]
+    [{\textsf{VP-PRD}}, before drawing tree={x=74.547mm,y=22.501mm}
+     [{\shortstack{\textsf{SYN\_}\\\textsf{VB}\\\textsf{-PRD}}}, before drawing tree={x=74.547mm,y=14.134mm}
+      [{\textsf{BN}}, before drawing tree={x=74.547mm,y=5.768mm}
+       [{\shortstack{\textit{nehenim}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.547mm,y=0mm}]
+      ]
+     ]
+    ]
+    [{\textsf{PP-COMP}}, before drawing tree={x=119.515mm,y=29.399mm}
+     [{\shortstack{\textsf{SYN\_}\\\textsf{IN}\\\textsf{-PREP}}}, before drawing tree={x=90.886mm,y=17.105mm}
+      [{\shortstack{\textsf{PRE}\\\textsf{POSITION}}}, before drawing tree={x=90.886mm,y=7.236mm}
+       [{\shortstack{\textit{mi}\\{\scriptsize 6}}}, text=black, before drawing tree={x=90.886mm,y=0mm}]
+      ]
+     ]
+     [{\textsf{NP-POBJ}}, before drawing tree={x=128.409mm,y=24.447mm}
+      [{\textsf{NP}}, before drawing tree={x=106.986mm,y=19.495mm}
+       [{\shortstack{\textsf{SYN\_}\\\textsf{NN}}}, before drawing tree={x=106.986mm,y=12.631mm}
+        [{\textsf{NN}}, before drawing tree={x=106.986mm,y=5.768mm}
+         [{\shortstack{\textit{hizdahut}\\{\scriptsize 7}}}, text=black, before drawing tree={x=106.986mm,y=0mm}]
+        ]
+       ]
+      ]
+      [{\textsf{ADJP-AMOD}}, before drawing tree={x=124.904mm,y=19.495mm}
+       [{\shortstack{\textsf{SYN\_}\\\textsf{JJ}}}, before drawing tree={x=124.904mm,y=12.631mm}
+        [{\textsf{JJ}}, before drawing tree={x=124.904mm,y=5.768mm}
+         [{\shortstack{\textit{maamadit}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.904mm,y=0mm}]
+        ]
+       ]
+      ]
+      [{\textsf{ADJP-AMOD}}, before drawing tree={x=146.327mm,y=19.459mm}
+       [{\shortstack{\textsf{SYN\_}\\\textsf{JJ}}}, before drawing tree={x=146.327mm,y=12.596mm}
+        [{\textsf{JJ}}, before drawing tree={x=146.327mm,y=5.732mm}
+         [{\shortstack{\textit{amitit}\\{\scriptsize 9}}}, text=black, before drawing tree={x=146.327mm,y=0mm}]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\shortstack{\textsf{SYN\_}\\\textsf{yyDOT}\\\textsf{-PUNCT}}}, before drawing tree={x=164.543mm,y=14.142mm}
+   [{\textsf{yyDOT}}, before drawing tree={x=164.543mm,y=5.229mm}
+    [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=164.543mm,y=0mm}]
+   ]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.814}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=86.024mm,y=40.432mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=86.024mm,y=35.480mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=8.061mm,y=10.685mm}
+   [{\textsf{PRP}}, before drawing tree={x=8.061mm,y=5.732mm}
+    [{\shortstack{\textit{ani}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.061mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VP-PRD}}, before drawing tree={x=23.569mm,y=10.357mm}
+   [{\textsf{BN}}, before drawing tree={x=23.569mm,y=5.405mm}
+    [{\shortstack{\textit{savur}\\{\scriptsize 2}}}, text=black, before drawing tree={x=23.569mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{SBAR-COMP}}, before drawing tree={x=94.026mm,y=30.528mm}
+   [{\textsf{REL}}, before drawing tree={x=40.997mm,y=5.768mm}
+    [{\shortstack{\textit{she}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.997mm,y=0mm}]
+   ]
+   [{\textsf{S-COMP}}, before drawing tree={x=104.008mm,y=25.576mm}
+    [{\textsf{NP-SBJ}}, before drawing tree={x=59.039mm,y=10.720mm}
+     [{\textsf{PRP}}, before drawing tree={x=59.039mm,y=5.768mm}
+      [{\shortstack{\textit{hem}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.039mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VP-PRD}}, before drawing tree={x=74.547mm,y=10.720mm}
+     [{\textsf{BN}}, before drawing tree={x=74.547mm,y=5.768mm}
+      [{\shortstack{\textit{nehenim}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.547mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{PP-COMP}}, before drawing tree={x=119.515mm,y=20.624mm}
+     [{\shortstack{\textsf{PRE}\\\textsf{POSITION}}}, before drawing tree={x=90.886mm,y=7.236mm}
+      [{\shortstack{\textit{mi}\\{\scriptsize 6}}}, text=black, before drawing tree={x=90.886mm,y=0mm}]
+     ]
+     [{\textsf{NP-OBL}}, before drawing tree={x=128.409mm,y=15.672mm}
+      [{\textsf{NP}}, before drawing tree={x=106.986mm,y=10.720mm}
+       [{\textsf{NN}}, before drawing tree={x=106.986mm,y=5.768mm}
+        [{\shortstack{\textit{hizdahut}\\{\scriptsize 7}}}, text=black, before drawing tree={x=106.986mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{ADJP-MOD}}, before drawing tree={x=124.904mm,y=10.720mm}
+       [{\textsf{JJ}}, before drawing tree={x=124.904mm,y=5.768mm}
+        [{\shortstack{\textit{maamadit}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.904mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{ADJP-MOD}}, before drawing tree={x=146.327mm,y=10.685mm}
+       [{\textsf{JJ}}, before drawing tree={x=146.327mm,y=5.732mm}
+        [{\shortstack{\textit{amitit}\\{\scriptsize 9}}}, text=black, before drawing tree={x=146.327mm,y=0mm}]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{yyDOT}}, before drawing tree={x=164.543mm,y=5.229mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=164.543mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.814}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=86.024mm,y=50.336mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=86.024mm,y=45.384mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=8.061mm,y=10.685mm}
+   [{\textsf{PRP}}, before drawing tree={x=8.061mm,y=5.732mm}
+    [{\shortstack{\textit{ani}\\{\scriptsize 1}}}, text=black, before drawing tree={x=8.061mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=86.580mm,y=40.432mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{BN}}, before drawing tree={x=23.569mm,y=5.405mm}
+    [{\shortstack{\textit{savur}\\{\scriptsize 2}}}, text=black, before drawing tree={x=23.569mm,y=0mm}]
+   ]
+   [{\textsf{SBAR-COMP}}, before drawing tree={x=94.026mm,y=35.480mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{REL}}, before drawing tree={x=40.997mm,y=5.768mm}
+     [{\shortstack{\textit{she}\\{\scriptsize 3}}}, text=black, before drawing tree={x=40.997mm,y=0mm}]
+    ]
+    [{\textsf{S-COMP}}, before drawing tree={x=104.008mm,y=30.528mm}
+     [{\textsf{NP-SBJ}}, before drawing tree={x=59.039mm,y=10.720mm}
+      [{\textsf{PRP}}, before drawing tree={x=59.039mm,y=5.768mm}
+       [{\shortstack{\textit{hem}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.039mm,y=0mm}]
+      ]
+     ]
+     [{\textbf{\textsf{VP}}}, before drawing tree={x=112.069mm,y=25.576mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+      [{\textsf{BN}}, before drawing tree={x=74.547mm,y=5.768mm}
+       [{\shortstack{\textit{nehenim}\\{\scriptsize 5}}}, text=black, before drawing tree={x=74.547mm,y=0mm}]
+      ]
+      [{\textsf{PP-COMP}}, before drawing tree={x=119.515mm,y=20.624mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+       [{\shortstack{\textsf{PRE}\\\textsf{POSITION}}}, before drawing tree={x=90.886mm,y=7.236mm}
+        [{\shortstack{\textit{mi}\\{\scriptsize 6}}}, text=black, before drawing tree={x=90.886mm,y=0mm}]
+       ]
+       [{\textsf{NP-OBL}}, before drawing tree={x=128.409mm,y=15.672mm}
+        [{\textsf{NP}}, before drawing tree={x=106.986mm,y=10.720mm}
+         [{\textsf{NN}}, before drawing tree={x=106.986mm,y=5.768mm}
+          [{\shortstack{\textit{hizdahut}\\{\scriptsize 7}}}, text=black, before drawing tree={x=106.986mm,y=0mm}]
+         ]
+        ]
+        [{\textsf{ADJP-MOD}}, before drawing tree={x=124.904mm,y=10.720mm}
+         [{\textsf{JJ}}, before drawing tree={x=124.904mm,y=5.768mm}
+          [{\shortstack{\textit{maamadit}\\{\scriptsize 8}}}, text=black, before drawing tree={x=124.904mm,y=0mm}]
+         ]
+        ]
+        [{\textsf{ADJP-MOD}}, before drawing tree={x=146.327mm,y=10.685mm}
+         [{\textsf{JJ}}, before drawing tree={x=146.327mm,y=5.732mm}
+          [{\shortstack{\textit{amitit}\\{\scriptsize 9}}}, text=black, before drawing tree={x=146.327mm,y=0mm}]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{yyDOT}}, before drawing tree={x=164.543mm,y=5.229mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=164.543mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Hebrew, dev sentence 421. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-hebrew}
+\end{figure}
+% END THREE-WAY CONTRAST hebrew
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -3999,6 +4746,195 @@ Missing functions on eligible existing phrases can be supplemented from exactly 
 Supplementation applies only to an existing, undecorated NP, PP, S, or SBAR after exact terminal correspondence has been established. The phrase must contain exactly one lexical token whose dependency head lies outside its span. That token's native incoming relation supplies the candidate function. A nested NP immediately dominated by NP is skipped so that the same lexical relation is not copied indiscriminately through every nominal layer. The documented VAN/ELL composite relation is interpreted by its surviving daughter relation without adding a deleted node. PRD is not assigned to an entire S or SBAR through this supplementation. An NP containing lexical A can nevertheless receive PRD, preserving its source phrase category.
 
 
+% BEGIN THREE-WAY CONTRAST hungarian
+\subsection{Structural contrast with alt v2}
+
+\textbf{Preverbal oblique and postverbal object enter the predicate domain}. The original verbal projection and the alt v2 VP cover \textit{kifejleszti} at terminal 6. The Penn-style VP spans terminals 3--10 and contains the preceding NP-OBL, the verb and the following NP-OBJ. The subject at 1--2 remains outside. Function assignment identifies the admitted dependents; the wider VP is the separate structural operation that groups them.
+
+Promotion of V0 and category correspondences are distinct from the SBJ/OBL/OBJ functions supplied by the structural profile's admitted aligned dependency evidence. Nominal internal groupings and the oblique--verb--object order are preserved.
+
+The three panels show the same complete dev sentence 1031 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:hungarian-1031} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.985}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{ROOT}}, before drawing tree={x=71.088mm,y=25.850mm}, no edge
+ [{\textsf{CP}}, before drawing tree={x=71.088mm,y=20.897mm}
+  [{\textsf{NP-NOM:V}}, before drawing tree={x=11.921mm,y=10.993mm}
+   [{\textsf{T}}, before drawing tree={x=4.000mm,y=5.768mm}
+    [{\shortstack{\textit{A}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.000mm,y=0mm}]
+   ]
+   [{\textsf{N}}, before drawing tree={x=15.921mm,y=6.041mm}
+    [{\shortstack{\textit{Microsoft}\\{\scriptsize 2}}}, text=black, before drawing tree={x=15.921mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{NP-SUB:V}}, before drawing tree={x=42.174mm,y=15.672mm}
+   [{\textsf{NP}}, before drawing tree={x=32.651mm,y=10.720mm}
+    [{\textsf{T}}, before drawing tree={x=27.843mm,y=5.405mm}
+     [{\shortstack{\textit{az}\\{\scriptsize 3}}}, text=black, before drawing tree={x=27.843mm,y=0mm}]
+    ]
+    [{\textsf{N}}, before drawing tree={x=36.651mm,y=5.768mm}
+     [{\shortstack{\textit{IBM}\\{\scriptsize 4}}}, text=black, before drawing tree={x=36.651mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{N}}, before drawing tree={x=50.982mm,y=6.041mm}
+    [{\shortstack{\textit{megbízására}\\{\scriptsize 5}}}, text=black, before drawing tree={x=50.982mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{V}}, before drawing tree={x=68.293mm,y=15.945mm}
+   [{\textsf{V0}}, before drawing tree={x=68.293mm,y=10.993mm}
+    [{\textsf{V}}, before drawing tree={x=68.293mm,y=6.041mm}
+     [{\shortstack{\textit{kifejleszti}\\{\scriptsize 6}}}, text=black, before drawing tree={x=68.293mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{NP-ACC:V}}, before drawing tree={x=103.141mm,y=15.910mm}
+   [{\textsf{T}}, before drawing tree={x=80.081mm,y=5.405mm}
+    [{\shortstack{\textit{az}\\{\scriptsize 7}}}, text=black, before drawing tree={x=80.081mm,y=0mm}]
+   ]
+   [{\textsf{NP}}, before drawing tree={x=91.725mm,y=10.720mm}
+    [{\textsf{N}}, before drawing tree={x=91.725mm,y=5.768mm}
+     [{\shortstack{\textit{MS-DOS}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.725mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{ADJP}}, before drawing tree={x=107.116mm,y=10.958mm}
+    [{\textsf{A}}, before drawing tree={x=107.116mm,y=6.006mm}
+     [{\shortstack{\textit{operációs}\\{\scriptsize 9}}}, text=black, before drawing tree={x=107.116mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{N}}, before drawing tree={x=122.532mm,y=5.768mm}
+    [{\shortstack{\textit{rendszert}\\{\scriptsize 10}}}, text=black, before drawing tree={x=122.532mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{PUNC}}, before drawing tree={x=136.189mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=136.189mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.985}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=71.088mm,y=25.814mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=71.088mm,y=20.862mm}
+  [{\textsf{NP}}, before drawing tree={x=11.921mm,y=10.993mm}
+   [{\textsf{T}}, before drawing tree={x=4.000mm,y=5.768mm}
+    [{\shortstack{\textit{A}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.000mm,y=0mm}]
+   ]
+   [{\textsf{N}}, before drawing tree={x=15.921mm,y=6.041mm}
+    [{\shortstack{\textit{Microsoft}\\{\scriptsize 2}}}, text=black, before drawing tree={x=15.921mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{NP}}, before drawing tree={x=42.174mm,y=15.672mm}
+   [{\textsf{NP}}, before drawing tree={x=32.651mm,y=10.720mm}
+    [{\textsf{T}}, before drawing tree={x=27.843mm,y=5.405mm}
+     [{\shortstack{\textit{az}\\{\scriptsize 3}}}, text=black, before drawing tree={x=27.843mm,y=0mm}]
+    ]
+    [{\textsf{N}}, before drawing tree={x=36.651mm,y=5.768mm}
+     [{\shortstack{\textit{IBM}\\{\scriptsize 4}}}, text=black, before drawing tree={x=36.651mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{N}}, before drawing tree={x=50.982mm,y=6.041mm}
+    [{\shortstack{\textit{megbízására}\\{\scriptsize 5}}}, text=black, before drawing tree={x=50.982mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VP}}, before drawing tree={x=68.293mm,y=10.993mm}
+   [{\textsf{V}}, before drawing tree={x=68.293mm,y=6.041mm}
+    [{\shortstack{\textit{kifejleszti}\\{\scriptsize 6}}}, text=black, before drawing tree={x=68.293mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{NP}}, before drawing tree={x=103.141mm,y=15.910mm}
+   [{\textsf{T}}, before drawing tree={x=80.081mm,y=5.405mm}
+    [{\shortstack{\textit{az}\\{\scriptsize 7}}}, text=black, before drawing tree={x=80.081mm,y=0mm}]
+   ]
+   [{\textsf{NP}}, before drawing tree={x=91.725mm,y=10.720mm}
+    [{\textsf{N}}, before drawing tree={x=91.725mm,y=5.768mm}
+     [{\shortstack{\textit{MS-DOS}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.725mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{ADJP}}, before drawing tree={x=107.116mm,y=10.958mm}
+    [{\textsf{A}}, before drawing tree={x=107.116mm,y=6.006mm}
+     [{\shortstack{\textit{operációs}\\{\scriptsize 9}}}, text=black, before drawing tree={x=107.116mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{N}}, before drawing tree={x=122.532mm,y=5.768mm}
+    [{\shortstack{\textit{rendszert}\\{\scriptsize 10}}}, text=black, before drawing tree={x=122.532mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{PUNC}}, before drawing tree={x=136.189mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=136.189mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.985}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=71.088mm,y=30.766mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=71.088mm,y=25.814mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=11.921mm,y=10.993mm}
+   [{\textsf{T}}, before drawing tree={x=4.000mm,y=5.768mm}
+    [{\shortstack{\textit{A}\\{\scriptsize 1}}}, text=black, before drawing tree={x=4.000mm,y=0mm}]
+   ]
+   [{\textsf{N}}, before drawing tree={x=15.921mm,y=6.041mm}
+    [{\shortstack{\textit{Microsoft}\\{\scriptsize 2}}}, text=black, before drawing tree={x=15.921mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=77.022mm,y=20.862mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{NP-OBL}}, before drawing tree={x=42.174mm,y=15.672mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{NP}}, before drawing tree={x=32.651mm,y=10.720mm}
+     [{\textsf{T}}, before drawing tree={x=27.843mm,y=5.405mm}
+      [{\shortstack{\textit{az}\\{\scriptsize 3}}}, text=black, before drawing tree={x=27.843mm,y=0mm}]
+     ]
+     [{\textsf{N}}, before drawing tree={x=36.651mm,y=5.768mm}
+      [{\shortstack{\textit{IBM}\\{\scriptsize 4}}}, text=black, before drawing tree={x=36.651mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{N}}, before drawing tree={x=50.982mm,y=6.041mm}
+     [{\shortstack{\textit{megbízására}\\{\scriptsize 5}}}, text=black, before drawing tree={x=50.982mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{V}}, before drawing tree={x=68.293mm,y=6.041mm}
+    [{\shortstack{\textit{kifejleszti}\\{\scriptsize 6}}}, text=black, before drawing tree={x=68.293mm,y=0mm}]
+   ]
+   [{\textsf{NP-OBJ}}, before drawing tree={x=103.141mm,y=15.910mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{T}}, before drawing tree={x=80.081mm,y=5.405mm}
+     [{\shortstack{\textit{az}\\{\scriptsize 7}}}, text=black, before drawing tree={x=80.081mm,y=0mm}]
+    ]
+    [{\textsf{NP}}, before drawing tree={x=91.725mm,y=10.720mm}
+     [{\textsf{N}}, before drawing tree={x=91.725mm,y=5.768mm}
+      [{\shortstack{\textit{MS-DOS}\\{\scriptsize 8}}}, text=black, before drawing tree={x=91.725mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADJP}}, before drawing tree={x=107.116mm,y=10.958mm}
+     [{\textsf{A}}, before drawing tree={x=107.116mm,y=6.006mm}
+      [{\shortstack{\textit{operációs}\\{\scriptsize 9}}}, text=black, before drawing tree={x=107.116mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{N}}, before drawing tree={x=122.532mm,y=5.768mm}
+     [{\shortstack{\textit{rendszert}\\{\scriptsize 10}}}, text=black, before drawing tree={x=122.532mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{PUNC}}, before drawing tree={x=136.189mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=136.189mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Hungarian, dev sentence 1031. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-hungarian}
+\end{figure}
+% END THREE-WAY CONTRAST hungarian
+
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -4705,6 +5641,228 @@ A nominalisation receives the additional internal S and VP only when NP has one 
 For a preceding S to enter the selecting VP as a quotative complement, its final non-punctuation terminal must end in \textit{-dago}, \textit{-rago}, \textit{-nyago}, or \textit{-jago}, optionally followed by one of the registered particles/endings \textit{neun}, \textit{do}, \textit{man}, or \textit{yo}. The causal sequence \textit{-neurago} is explicitly excluded. The following selector's first native lemma component must occur in Table~\ref{tab:korean-selectors}, and the smallest original KAIST domain covering both the candidate clause and selector must itself be VP. Thus an ending and a plausible English translation are insufficient evidence for conversion.
 
 Single-terminal \textit{geureotago} or \textit{geureondago} can have a concessive/discourse reading. These cases require the narrower registered selectors corresponding to thinking, certainty, belief, assertion, or saying. Other selectors retain the clause's existing scope. No clause is absorbed solely because it is adjacent to a verb. The resulting restrictions encode an explicit selection policy while preserving uncertain readings for inspection.
+
+% BEGIN THREE-WAY CONTRAST korean
+\subsection{Structural contrast with alt v2}
+
+\textbf{The overt subject attaches to S outside the verbal domain}. The original and alt v2 outer VP contain the overt subject \textit{jaebeori} at terminal 2 as well as the following predicate expression. In the Penn-style tree, NP-SBJ at 2 is a daughter of S and the VP begins at terminal 3 and ends at 9. The subject's incoming attachment therefore changes even though its word span is unchanged. Punctuation placement does not account for this contrast. Within the remaining predicate expression, an added S projection spans the cash-giving expression at terminals 4--6.
+
+IP/AUXP correspondences and the SBJ/OBJ functions are distinguished from subject reattachment; the recipient with jca and the focused nominal with jxc remain unmarked NPs. The recipient and focused nominal keep their word order, and eojeol segmentation and composite XPOS are unchanged.
+
+The three panels show the same complete dev sentence 1731 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:korean-dev-1731} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.881}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=79.139mm,y=45.535mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=79.139mm,y=40.583mm}
+  [{\textsf{IP}}, before drawing tree={x=5.982mm,y=11.507mm}
+   [{\textsf{maj}}, before drawing tree={x=5.982mm,y=6.298mm}
+    [{\shortstack{\textit{jeuk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=5.982mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VP}}, before drawing tree={x=85.121mm,y=35.631mm}
+   [{\textsf{NP}}, before drawing tree={x=19.376mm,y=11.507mm}
+    [{\textsf{ncn+jcs}}, before drawing tree={x=19.376mm,y=6.298mm}
+     [{\shortstack{\textit{jaebeori}\\{\scriptsize 2}}}, text=black, before drawing tree={x=19.376mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{VP}}, before drawing tree={x=92.533mm,y=30.679mm}
+    [{\textsf{NP}}, before drawing tree={x=37.784mm,y=11.507mm}
+     [{\textsf{ncn+jca}}, before drawing tree={x=37.784mm,y=6.298mm}
+      [{\shortstack{\textit{jungsogieobege}\\{\scriptsize 3}}}, text=black, before drawing tree={x=37.784mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VP}}, before drawing tree={x=103.530mm,y=25.727mm}
+     [{\textsf{VP}}, before drawing tree={x=72.920mm,y=20.095mm}
+      [{\textsf{NP}}, before drawing tree={x=59.579mm,y=11.507mm}
+       [{\textsf{ncn+jco}}, before drawing tree={x=59.579mm,y=6.298mm}
+        [{\shortstack{\textit{hyeongeumeul}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.579mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{VP}}, before drawing tree={x=83.719mm,y=15.143mm}
+       [{\textsf{ADVP}}, before drawing tree={x=76.360mm,y=10.191mm}
+        [{\textsf{mag}}, before drawing tree={x=76.360mm,y=5.322mm}
+         [{\shortstack{\textit{an}\\{\scriptsize 5}}}, text=black, before drawing tree={x=76.360mm,y=0mm}]
+        ]
+       ]
+       [{\textsf{pvg+ecc}}, before drawing tree={x=89.701mm,y=6.152mm}
+        [{\shortstack{\textit{jugo}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.701mm,y=0mm}]
+       ]
+      ]
+     ]
+     [{\textsf{VP}}, before drawing tree={x=127.669mm,y=20.775mm}
+      [{\textsf{VP}}, before drawing tree={x=114.640mm,y=15.822mm}
+       [{\textsf{NP}}, before drawing tree={x=105.676mm,y=10.870mm}
+        [{\textsf{ncn+jxc}}, before drawing tree={x=105.676mm,y=5.662mm}
+         [{\shortstack{\textit{eoeumman}\\{\scriptsize 7}}}, text=black, before drawing tree={x=105.676mm,y=0mm}]
+        ]
+       ]
+       [{\shortstack{\textsf{pvg+ecx}\\\textsf{+px+etm}}}, before drawing tree={x=123.257mm,y=7.837mm}
+        [{\shortstack{\textit{kkeuneojun}\\{\scriptsize 8}}}, text=black, before drawing tree={x=123.257mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{AUXP}}, before drawing tree={x=145.250mm,y=11.589mm}
+       [{\textsf{nbn+jp+ef}}, before drawing tree={x=141.250mm,y=6.339mm}
+        [{\shortstack{\textit{geosida}\\{\scriptsize 9}}}, text=black, before drawing tree={x=141.250mm,y=0mm}]
+       ]
+       [{\textsf{sf}}, before drawing tree={x=154.279mm,y=4.980mm}
+        [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=154.279mm,y=0mm}]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.881}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=79.139mm,y=45.535mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=79.139mm,y=40.583mm}
+  [{\textsf{ADVP}}, before drawing tree={x=5.982mm,y=11.507mm}
+   [{\textsf{maj}}, before drawing tree={x=5.982mm,y=6.298mm}
+    [{\shortstack{\textit{jeuk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=5.982mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{VP}}, before drawing tree={x=85.121mm,y=35.631mm}
+   [{\textsf{NP}}, before drawing tree={x=19.376mm,y=11.507mm}
+    [{\textsf{ncn+jcs}}, before drawing tree={x=19.376mm,y=6.298mm}
+     [{\shortstack{\textit{jaebeori}\\{\scriptsize 2}}}, text=black, before drawing tree={x=19.376mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{VP}}, before drawing tree={x=92.533mm,y=30.679mm}
+    [{\textsf{NP}}, before drawing tree={x=37.784mm,y=11.507mm}
+     [{\textsf{ncn+jca}}, before drawing tree={x=37.784mm,y=6.298mm}
+      [{\shortstack{\textit{jungsogieobege}\\{\scriptsize 3}}}, text=black, before drawing tree={x=37.784mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VP}}, before drawing tree={x=103.530mm,y=25.727mm}
+     [{\textsf{VP}}, before drawing tree={x=72.920mm,y=20.095mm}
+      [{\textsf{NP}}, before drawing tree={x=59.579mm,y=11.507mm}
+       [{\textsf{ncn+jco}}, before drawing tree={x=59.579mm,y=6.298mm}
+        [{\shortstack{\textit{hyeongeumeul}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.579mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{VP}}, before drawing tree={x=83.719mm,y=15.143mm}
+       [{\textsf{ADVP}}, before drawing tree={x=76.360mm,y=10.191mm}
+        [{\textsf{mag}}, before drawing tree={x=76.360mm,y=5.322mm}
+         [{\shortstack{\textit{an}\\{\scriptsize 5}}}, text=black, before drawing tree={x=76.360mm,y=0mm}]
+        ]
+       ]
+       [{\textsf{pvg+ecc}}, before drawing tree={x=89.701mm,y=6.152mm}
+        [{\shortstack{\textit{jugo}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.701mm,y=0mm}]
+       ]
+      ]
+     ]
+     [{\textsf{VP}}, before drawing tree={x=127.669mm,y=20.775mm}
+      [{\textsf{VP}}, before drawing tree={x=114.640mm,y=15.822mm}
+       [{\textsf{NP}}, before drawing tree={x=105.676mm,y=10.870mm}
+        [{\textsf{ncn+jxc}}, before drawing tree={x=105.676mm,y=5.662mm}
+         [{\shortstack{\textit{eoeumman}\\{\scriptsize 7}}}, text=black, before drawing tree={x=105.676mm,y=0mm}]
+        ]
+       ]
+       [{\shortstack{\textsf{pvg+ecx}\\\textsf{+px+etm}}}, before drawing tree={x=123.257mm,y=7.837mm}
+        [{\shortstack{\textit{kkeuneojun}\\{\scriptsize 8}}}, text=black, before drawing tree={x=123.257mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{VP}}, before drawing tree={x=145.250mm,y=11.589mm}
+       [{\textsf{nbn+jp+ef}}, before drawing tree={x=141.250mm,y=6.339mm}
+        [{\shortstack{\textit{geosida}\\{\scriptsize 9}}}, text=black, before drawing tree={x=141.250mm,y=0mm}]
+       ]
+       [{\textsf{sf}}, before drawing tree={x=154.279mm,y=4.980mm}
+        [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=154.279mm,y=0mm}]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.881}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=79.139mm,y=49.807mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=79.139mm,y=44.855mm}
+  [{\textsf{ADVP}}, before drawing tree={x=5.982mm,y=11.507mm}
+   [{\textsf{maj}}, before drawing tree={x=5.982mm,y=6.298mm}
+    [{\shortstack{\textit{jeuk}\\{\scriptsize 1}}}, text=black, before drawing tree={x=5.982mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{NP-SBJ}}}, before drawing tree={x=19.376mm,y=11.507mm}, draw=orange!60!black,fill=orange!6,densely dashed,line width=.8pt,text=orange!60!black,inner sep=1.6pt, edge={orange!60!black,densely dashed,line width=.85pt}
+   [{\textsf{ncn+jcs}}, before drawing tree={x=19.376mm,y=6.298mm}
+    [{\shortstack{\textit{jaebeori}\\{\scriptsize 2}}}, text=black, before drawing tree={x=19.376mm,y=0mm}]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=88.533mm,y=39.903mm}, draw=orange!60!black,fill=orange!6,densely dashed,line width=.8pt,text=orange!60!black,inner sep=1.6pt, edge={orange!60!black,densely dashed,line width=.85pt}
+   [{\textsf{VP}}, before drawing tree={x=88.533mm,y=34.951mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{NP}}, before drawing tree={x=37.784mm,y=11.507mm}
+     [{\textsf{ncn+jca}}, before drawing tree={x=37.784mm,y=6.298mm}
+      [{\shortstack{\textit{jungsogieobege}\\{\scriptsize 3}}}, text=black, before drawing tree={x=37.784mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{VP}}, before drawing tree={x=99.530mm,y=29.999mm}
+     [{\textbf{\textsf{S}}}, before drawing tree={x=72.920mm,y=25.047mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+      [{\textsf{VP}}, before drawing tree={x=72.920mm,y=20.095mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+       [{\textsf{NP-OBJ}}, before drawing tree={x=59.579mm,y=11.507mm}
+        [{\textsf{ncn+jco}}, before drawing tree={x=59.579mm,y=6.298mm}
+         [{\shortstack{\textit{hyeongeumeul}\\{\scriptsize 4}}}, text=black, before drawing tree={x=59.579mm,y=0mm}]
+        ]
+       ]
+       [{\textsf{VP}}, before drawing tree={x=83.719mm,y=15.143mm}
+        [{\textsf{ADVP}}, before drawing tree={x=76.360mm,y=10.191mm}
+         [{\textsf{mag}}, before drawing tree={x=76.360mm,y=5.322mm}
+          [{\shortstack{\textit{an}\\{\scriptsize 5}}}, text=black, before drawing tree={x=76.360mm,y=0mm}]
+         ]
+        ]
+        [{\textsf{pvg+ecc}}, before drawing tree={x=89.701mm,y=6.152mm}
+         [{\shortstack{\textit{jugo}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.701mm,y=0mm}]
+        ]
+       ]
+      ]
+     ]
+     [{\textsf{VP}}, before drawing tree={x=123.669mm,y=20.775mm}
+      [{\textsf{VP}}, before drawing tree={x=114.640mm,y=15.822mm}
+       [{\textsf{NP}}, before drawing tree={x=105.676mm,y=10.870mm}
+        [{\textsf{ncn+jxc}}, before drawing tree={x=105.676mm,y=5.662mm}
+         [{\shortstack{\textit{eoeumman}\\{\scriptsize 7}}}, text=black, before drawing tree={x=105.676mm,y=0mm}]
+        ]
+       ]
+       [{\shortstack{\textsf{pvg+ecx}\\\textsf{+px+etm}}}, before drawing tree={x=123.257mm,y=7.837mm}
+        [{\shortstack{\textit{kkeuneojun}\\{\scriptsize 8}}}, text=black, before drawing tree={x=123.257mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{VP}}, before drawing tree={x=141.250mm,y=11.589mm}
+       [{\textsf{nbn+jp+ef}}, before drawing tree={x=141.250mm,y=6.339mm}
+        [{\shortstack{\textit{geosida}\\{\scriptsize 9}}}, text=black, before drawing tree={x=141.250mm,y=0mm}]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{sf}}, before drawing tree={x=154.279mm,y=4.980mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 10}}}, text=black, before drawing tree={x=154.279mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Korean, dev sentence 1731. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-korean}
+\end{figure}
+% END THREE-WAY CONTRAST korean
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
@@ -5574,6 +6732,259 @@ Exact native dependency correspondence can supply SBJ, OBJ, and IOBJ to eligible
 The dependency supplement operates on exactly aligned, undecorated NP, PP, S, and SBAR phrases with one external lexical head. The admitted native relations are subj, obj, and iobj. Nested NP-under-NP cases are excluded from repeated supplementation. The existence of a dative form or a valency-layer wrapper alone does not satisfy this condition. When a function is established on an existing phrase, the predicate-domain rule can use it to group a contiguous dependent; it does not regenerate the original valency grammar or create a new argument phrase from a case description. This distinction explains why a semantically identifiable recipient may remain an unmarked NP in a worked example.
 
 
+% BEGIN THREE-WAY CONTRAST polish
+\subsection{Structural contrast with alt v2}
+
+\textbf{The preverbal object joins the impersonal predicate in VP}. The original and alt v2 analyses place the object at terminals 1--3, the predicate \textit{założono} at 4 and the temporal PP at 5--10 in separate clause-level groups. The Penn-style VP spans 1--10 and includes the object, the impersonal verb and that existing temporal expression. The PP keeps its category and internal grouping; inclusion in this wider VP does not label it a selected argument.
+
+Removal of syntactic-form and valency layers and the object's OBJ function are separate from replacing the narrow verbal projection with the wider predicate grouping. The predicate remains impersonal, and no subject is inserted.
+
+The three panels show the same complete dev sentence 517 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:polish-517} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.739}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{wypowiedzenie}}, before drawing tree={x=94.741mm,y=53.806mm}, no edge
+ [{\textsf{zdanie}}, before drawing tree={x=86.287mm,y=48.532mm}
+  [{\textsf{fw}}, before drawing tree={x=27.344mm,y=27.436mm}
+   [{\textsf{fno}}, before drawing tree={x=27.344mm,y=22.435mm}
+    [{\textsf{fpt}}, before drawing tree={x=9.337mm,y=17.161mm}
+     [{\textsf{formaprzym}}, before drawing tree={x=9.337mm,y=11.613mm}
+      [{\textsf{adj}}, before drawing tree={x=9.337mm,y=6.066mm}
+       [{\shortstack{\textit{Pierwsze}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.337mm,y=0mm}]
+      ]
+     ]
+    ]
+    [{\textsf{fpt}}, before drawing tree={x=28.012mm,y=17.161mm}
+     [{\textsf{formaprzym}}, before drawing tree={x=28.012mm,y=11.613mm}
+      [{\textsf{adj}}, before drawing tree={x=28.012mm,y=6.066mm}
+       [{\shortstack{\textit{trwałe}\\{\scriptsize 2}}}, text=black, before drawing tree={x=28.012mm,y=0mm}]
+      ]
+     ]
+    ]
+    [{\textsf{fno}}, before drawing tree={x=46.018mm,y=16.067mm}
+     [{\textsf{formarzecz}}, before drawing tree={x=46.018mm,y=11.066mm}
+      [{\textsf{subst}}, before drawing tree={x=46.018mm,y=6.066mm}
+       [{\shortstack{\textit{osady}\\{\scriptsize 3}}}, text=black, before drawing tree={x=46.018mm,y=0mm}]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{ff}}, before drawing tree={x=62.864mm,y=21.260mm}
+   [{\textsf{fwe}}, before drawing tree={x=62.864mm,y=16.259mm}
+    [{\textsf{formaczas}}, before drawing tree={x=62.864mm,y=11.258mm}
+     [{\textsf{imps}}, before drawing tree={x=62.864mm,y=6.025mm}
+      [{\shortstack{\textit{założono}\\{\scriptsize 4}}}, text=black, before drawing tree={x=62.864mm,y=0mm}]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{fl}}, before drawing tree={x=121.808mm,y=43.531mm}
+   [{\textsf{fpm}}, before drawing tree={x=121.808mm,y=38.257mm}
+    [{\textsf{modpart}}, before drawing tree={x=78.283mm,y=11.886mm}
+     [{\textsf{qub}}, before drawing tree={x=78.283mm,y=6.339mm}
+      [{\shortstack{\textit{dopiero}\\{\scriptsize 5}}}, text=black, before drawing tree={x=78.283mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{fpm}}, before drawing tree={x=129.049mm,y=32.710mm}
+     [{\textsf{przyimek}}, before drawing tree={x=93.037mm,y=10.489mm}
+      [{\textsf{prep}}, before drawing tree={x=93.037mm,y=5.322mm}
+       [{\shortstack{\textit{w}\\{\scriptsize 6}}}, text=black, before drawing tree={x=93.037mm,y=0mm}]
+      ]
+     ]
+     [{\textsf{fno}}, before drawing tree={x=136.561mm,y=27.436mm}
+      [{\textsf{fpt}}, before drawing tree={x=109.886mm,y=17.434mm}
+       [{\textsf{formaprzym}}, before drawing tree={x=109.886mm,y=11.886mm}
+        [{\textsf{adj}}, before drawing tree={x=109.886mm,y=6.339mm}
+         [{\shortstack{\textit{drugiej}\\{\scriptsize 7}}}, text=black, before drawing tree={x=109.886mm,y=0mm}]
+        ]
+       ]
+      ]
+      [{\textsf{fno}}, before drawing tree={x=127.892mm,y=16.067mm}
+       [{\textsf{formarzecz}}, before drawing tree={x=127.892mm,y=11.066mm}
+        [{\textsf{subst}}, before drawing tree={x=127.892mm,y=6.066mm}
+         [{\shortstack{\textit{połowie}\\{\scriptsize 8}}}, text=black, before drawing tree={x=127.892mm,y=0mm}]
+        ]
+       ]
+      ]
+      [{\textsf{fno}}, before drawing tree={x=154.567mm,y=22.435mm}
+       [{\textsf{fpt}}, before drawing tree={x=145.898mm,y=17.161mm}
+        [{\textsf{formaprzym}}, before drawing tree={x=145.898mm,y=11.613mm}
+         [{\textsf{adj}}, before drawing tree={x=145.898mm,y=6.066mm}
+          [{\shortstack{\textit{XIX}\\{\scriptsize 9}}}, text=black, before drawing tree={x=145.898mm,y=0mm}]
+         ]
+        ]
+       ]
+       [{\textsf{fno}}, before drawing tree={x=163.905mm,y=15.794mm}
+        [{\textsf{formarzecz}}, before drawing tree={x=163.905mm,y=10.793mm}
+         [{\textsf{subst}}, before drawing tree={x=163.905mm,y=5.792mm}
+          [{\shortstack{\textit{wieku}\\{\scriptsize 10}}}, text=black, before drawing tree={x=163.905mm,y=0mm}]
+         ]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+ ]
+ [{\textsf{znakkonca}}, before drawing tree={x=181.027mm,y=10.446mm}
+  [{\textsf{interp}}, before drawing tree={x=181.027mm,y=5.213mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=181.027mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.739}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=94.741mm,y=45.980mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=94.741mm,y=41.028mm}
+  [{\textsf{S}}, before drawing tree={x=86.287mm,y=36.076mm}
+   [{\textsf{NP}}, before drawing tree={x=27.344mm,y=16.267mm}
+    [{\textsf{ADJP}}, before drawing tree={x=9.337mm,y=11.315mm}
+     [{\textsf{adj}}, before drawing tree={x=9.337mm,y=6.066mm}
+      [{\shortstack{\textit{Pierwsze}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.337mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADJP}}, before drawing tree={x=28.012mm,y=11.315mm}
+     [{\textsf{adj}}, before drawing tree={x=28.012mm,y=6.066mm}
+      [{\shortstack{\textit{trwałe}\\{\scriptsize 2}}}, text=black, before drawing tree={x=28.012mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{NP}}, before drawing tree={x=46.018mm,y=11.042mm}
+     [{\textsf{subst}}, before drawing tree={x=46.018mm,y=6.066mm}
+      [{\shortstack{\textit{osady}\\{\scriptsize 3}}}, text=black, before drawing tree={x=46.018mm,y=0mm}]
+     ]
+    ]
+   ]
+   [{\textsf{VP}}, before drawing tree={x=62.864mm,y=11.233mm}
+    [{\textsf{imps}}, before drawing tree={x=62.864mm,y=6.025mm}
+     [{\shortstack{\textit{założono}\\{\scriptsize 4}}}, text=black, before drawing tree={x=62.864mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{PP}}, before drawing tree={x=121.808mm,y=31.124mm}
+    [{\textsf{qub}}, before drawing tree={x=78.283mm,y=6.339mm}
+     [{\shortstack{\textit{dopiero}\\{\scriptsize 5}}}, text=black, before drawing tree={x=78.283mm,y=0mm}]
+    ]
+    [{\textsf{PP}}, before drawing tree={x=129.049mm,y=26.172mm}
+     [{\textsf{prep}}, before drawing tree={x=93.037mm,y=5.322mm}
+      [{\shortstack{\textit{w}\\{\scriptsize 6}}}, text=black, before drawing tree={x=93.037mm,y=0mm}]
+     ]
+     [{\textsf{NP}}, before drawing tree={x=136.561mm,y=21.220mm}
+      [{\textsf{ADJP}}, before drawing tree={x=109.886mm,y=11.589mm}
+       [{\textsf{adj}}, before drawing tree={x=109.886mm,y=6.339mm}
+        [{\shortstack{\textit{drugiej}\\{\scriptsize 7}}}, text=black, before drawing tree={x=109.886mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{NP}}, before drawing tree={x=127.892mm,y=11.042mm}
+       [{\textsf{subst}}, before drawing tree={x=127.892mm,y=6.066mm}
+        [{\shortstack{\textit{połowie}\\{\scriptsize 8}}}, text=black, before drawing tree={x=127.892mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{NP}}, before drawing tree={x=154.567mm,y=16.267mm}
+       [{\textsf{ADJP}}, before drawing tree={x=145.898mm,y=11.315mm}
+        [{\textsf{adj}}, before drawing tree={x=145.898mm,y=6.066mm}
+         [{\shortstack{\textit{XIX}\\{\scriptsize 9}}}, text=black, before drawing tree={x=145.898mm,y=0mm}]
+        ]
+       ]
+       [{\textsf{NP}}, before drawing tree={x=163.905mm,y=10.769mm}
+        [{\textsf{subst}}, before drawing tree={x=163.905mm,y=5.792mm}
+         [{\shortstack{\textit{wieku}\\{\scriptsize 10}}}, text=black, before drawing tree={x=163.905mm,y=0mm}]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{interp}}, before drawing tree={x=181.027mm,y=5.213mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=181.027mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.739}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=94.741mm,y=45.980mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=94.741mm,y=41.028mm}
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=86.287mm,y=36.076mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{NP-OBJ}}, before drawing tree={x=27.344mm,y=16.267mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{ADJP}}, before drawing tree={x=9.337mm,y=11.315mm}
+     [{\textsf{adj}}, before drawing tree={x=9.337mm,y=6.066mm}
+      [{\shortstack{\textit{Pierwsze}\\{\scriptsize 1}}}, text=black, before drawing tree={x=9.337mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADJP}}, before drawing tree={x=28.012mm,y=11.315mm}
+     [{\textsf{adj}}, before drawing tree={x=28.012mm,y=6.066mm}
+      [{\shortstack{\textit{trwałe}\\{\scriptsize 2}}}, text=black, before drawing tree={x=28.012mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{NP}}, before drawing tree={x=46.018mm,y=11.042mm}
+     [{\textsf{subst}}, before drawing tree={x=46.018mm,y=6.066mm}
+      [{\shortstack{\textit{osady}\\{\scriptsize 3}}}, text=black, before drawing tree={x=46.018mm,y=0mm}]
+     ]
+    ]
+   ]
+   [{\textsf{imps}}, before drawing tree={x=62.864mm,y=6.025mm}
+    [{\shortstack{\textit{założono}\\{\scriptsize 4}}}, text=black, before drawing tree={x=62.864mm,y=0mm}]
+   ]
+   [{\textsf{PP}}, before drawing tree={x=121.808mm,y=31.124mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{qub}}, before drawing tree={x=78.283mm,y=6.339mm}
+     [{\shortstack{\textit{dopiero}\\{\scriptsize 5}}}, text=black, before drawing tree={x=78.283mm,y=0mm}]
+    ]
+    [{\textsf{PP}}, before drawing tree={x=129.049mm,y=26.172mm}
+     [{\textsf{prep}}, before drawing tree={x=93.037mm,y=5.322mm}
+      [{\shortstack{\textit{w}\\{\scriptsize 6}}}, text=black, before drawing tree={x=93.037mm,y=0mm}]
+     ]
+     [{\textsf{NP}}, before drawing tree={x=136.561mm,y=21.220mm}
+      [{\textsf{ADJP}}, before drawing tree={x=109.886mm,y=11.589mm}
+       [{\textsf{adj}}, before drawing tree={x=109.886mm,y=6.339mm}
+        [{\shortstack{\textit{drugiej}\\{\scriptsize 7}}}, text=black, before drawing tree={x=109.886mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{NP}}, before drawing tree={x=127.892mm,y=11.042mm}
+       [{\textsf{subst}}, before drawing tree={x=127.892mm,y=6.066mm}
+        [{\shortstack{\textit{połowie}\\{\scriptsize 8}}}, text=black, before drawing tree={x=127.892mm,y=0mm}]
+       ]
+      ]
+      [{\textsf{NP}}, before drawing tree={x=154.567mm,y=16.267mm}
+       [{\textsf{ADJP}}, before drawing tree={x=145.898mm,y=11.315mm}
+        [{\textsf{adj}}, before drawing tree={x=145.898mm,y=6.066mm}
+         [{\shortstack{\textit{XIX}\\{\scriptsize 9}}}, text=black, before drawing tree={x=145.898mm,y=0mm}]
+        ]
+       ]
+       [{\textsf{NP}}, before drawing tree={x=163.905mm,y=10.769mm}
+        [{\textsf{subst}}, before drawing tree={x=163.905mm,y=5.792mm}
+         [{\shortstack{\textit{wieku}\\{\scriptsize 10}}}, text=black, before drawing tree={x=163.905mm,y=0mm}]
+        ]
+       ]
+      ]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{interp}}, before drawing tree={x=181.027mm,y=5.213mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=181.027mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Polish, dev sentence 517. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-polish}
+\end{figure}
+% END THREE-WAY CONTRAST polish
+
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize
 \setlength{\tabcolsep}{4pt}
@@ -6311,6 +7722,195 @@ The supplied phrase structures are part of the Talbanken annotation tradition, i
 An overt copula can combine with a source-supported predicative phrase within VP. A modal and an infinitive can retain nested verbal projections, and a clausal object remains distinct from a nominal one. The interrogative adverb in such a clause retains its source analysis; the conversion does not infer a complete English WHNP/SBARQ system. An inverted subject remains in its overt position. If it separates the finite predicate from an object, the target retains a minimal local VP and the object at clause level rather than moving the subject or introducing a discontinuous node.
 
 
+
+% BEGIN THREE-WAY CONTRAST swedish
+\subsection{Structural contrast with alt v2}
+
+\textbf{The copula and adjectival predicate form a verbal domain}. The original and alt v2 trees place \textit{är} at terminal 5, the adjectival predicate at 6 and PP-MOD at 7--10 as separate daughters of S. The Penn-style tree introduces a VP spanning 5--10 that contains all three. The adjective remains ADJP-PRD, and the PP retains MOD rather than becoming an object or being newly declared a selected complement.
+
+SS/SP/AA and AP receive the shared SBJ/PRD/MOD functions and ADJP category independently of the new VP mother. The subject's internal PP and the overt copula--adjective--PP order are preserved.
+
+The three panels show the same complete dev sentence 126 in the same orientation. Word numbers identify the same terminals in every panel. Example~\ref{ex:swedish-126} supplies the full interlinear gloss and translation.
+
+\begin{figure}[!htbp]
+\centering\singlespacing\footnotesize
+\textbf{(a) Original SPMRL}\par
+\scalebox{0.843}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=83.041mm,y=30.802mm}, no edge
+ [{\textsf{S-MS}}, before drawing tree={x=83.041mm,y=25.850mm}
+  [{\textsf{NP-SS}}, before drawing tree={x=33.565mm,y=20.897mm}
+   [{\textsf{DT-DT}}, before drawing tree={x=6.695mm,y=5.768mm}
+    [{\shortstack{\textit{En}\\{\scriptsize 1}}}, text=black, before drawing tree={x=6.695mm,y=0mm}]
+   ]
+   [{\textsf{NN-HD}}, before drawing tree={x=25.676mm,y=6.006mm}
+    [{\shortstack{\textit{avromantisering}\\{\scriptsize 2}}}, text=black, before drawing tree={x=25.676mm,y=0mm}]
+   ]
+   [{\textsf{PP-ET}}, before drawing tree={x=52.547mm,y=15.945mm}
+    [{\textsf{P-PR}}, before drawing tree={x=43.335mm,y=5.405mm}
+     [{\shortstack{\textit{av}\\{\scriptsize 3}}}, text=black, before drawing tree={x=43.335mm,y=0mm}]
+    ]
+    [{\textsf{NP-PA}}, before drawing tree={x=57.919mm,y=10.993mm}
+     [{\textsf{NN-HD}}, before drawing tree={x=57.919mm,y=6.041mm}
+      [{\shortstack{\textit{äktenskapet}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.919mm,y=0mm}]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{VB-FV}}, before drawing tree={x=73.489mm,y=5.702mm}
+   [{\shortstack{\textit{är}\\{\scriptsize 5}}}, text=black, before drawing tree={x=73.489mm,y=0mm}]
+  ]
+  [{\textsf{AP-SP}}, before drawing tree={x=89.079mm,y=10.993mm}
+   [{\textsf{JJ-HD}}, before drawing tree={x=89.079mm,y=6.041mm}
+    [{\shortstack{\textit{nödvändigt}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.079mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{PP-AA}}, before drawing tree={x=124.952mm,y=15.945mm}
+   [{\textsf{XP-PR}}, before drawing tree={x=104.677mm,y=10.993mm}
+    [{\textsf{P-HD}}, before drawing tree={x=104.677mm,y=6.041mm}
+     [{\shortstack{\textit{för}\\{\scriptsize 7}}}, text=black, before drawing tree={x=104.677mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{AP-PA}}, before drawing tree={x=124.581mm,y=10.720mm}
+    [{\textsf{NN-DT}}, before drawing tree={x=118.540mm,y=5.768mm}
+     [{\shortstack{\textit{kvinnans}\\{\scriptsize 8}}}, text=black, before drawing tree={x=118.540mm,y=0mm}]
+    ]
+    [{\textsf{JJ-HD}}, before drawing tree={x=132.077mm,y=5.678mm}
+     [{\shortstack{\textit{egen}\\{\scriptsize 9}}}, text=black, before drawing tree={x=132.077mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{NN-HD}}, before drawing tree={x=144.856mm,y=5.768mm}
+    [{\shortstack{\textit{skull}\\{\scriptsize 10}}}, text=black, before drawing tree={x=144.856mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{MAD-IP}}, before drawing tree={x=158.839mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=158.839mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(b) Alt v2}\par
+\scalebox{0.843}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=83.041mm,y=30.802mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=83.041mm,y=25.850mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=33.565mm,y=20.897mm}
+   [{\textsf{DT}}, before drawing tree={x=6.695mm,y=5.768mm}
+    [{\shortstack{\textit{En}\\{\scriptsize 1}}}, text=black, before drawing tree={x=6.695mm,y=0mm}]
+   ]
+   [{\textsf{NN}}, before drawing tree={x=25.676mm,y=6.006mm}
+    [{\shortstack{\textit{avromantisering}\\{\scriptsize 2}}}, text=black, before drawing tree={x=25.676mm,y=0mm}]
+   ]
+   [{\textsf{PP}}, before drawing tree={x=52.547mm,y=15.945mm}
+    [{\textsf{P}}, before drawing tree={x=43.335mm,y=5.405mm}
+     [{\shortstack{\textit{av}\\{\scriptsize 3}}}, text=black, before drawing tree={x=43.335mm,y=0mm}]
+    ]
+    [{\textsf{NP}}, before drawing tree={x=57.919mm,y=10.993mm}
+     [{\textsf{NN}}, before drawing tree={x=57.919mm,y=6.041mm}
+      [{\shortstack{\textit{äktenskapet}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.919mm,y=0mm}]
+     ]
+    ]
+   ]
+  ]
+  [{\textsf{VB}}, before drawing tree={x=73.489mm,y=5.702mm}
+   [{\shortstack{\textit{är}\\{\scriptsize 5}}}, text=black, before drawing tree={x=73.489mm,y=0mm}]
+  ]
+  [{\textsf{ADJP-PRD}}, before drawing tree={x=89.079mm,y=10.993mm}
+   [{\textsf{JJ}}, before drawing tree={x=89.079mm,y=6.041mm}
+    [{\shortstack{\textit{nödvändigt}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.079mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{PP-MOD}}, before drawing tree={x=124.952mm,y=15.945mm}
+   [{\textsf{X}}, before drawing tree={x=104.677mm,y=10.993mm}
+    [{\textsf{P}}, before drawing tree={x=104.677mm,y=6.041mm}
+     [{\shortstack{\textit{för}\\{\scriptsize 7}}}, text=black, before drawing tree={x=104.677mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{ADJP}}, before drawing tree={x=124.581mm,y=10.720mm}
+    [{\textsf{NN}}, before drawing tree={x=118.540mm,y=5.768mm}
+     [{\shortstack{\textit{kvinnans}\\{\scriptsize 8}}}, text=black, before drawing tree={x=118.540mm,y=0mm}]
+    ]
+    [{\textsf{JJ}}, before drawing tree={x=132.077mm,y=5.678mm}
+     [{\shortstack{\textit{egen}\\{\scriptsize 9}}}, text=black, before drawing tree={x=132.077mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{NN}}, before drawing tree={x=144.856mm,y=5.768mm}
+    [{\shortstack{\textit{skull}\\{\scriptsize 10}}}, text=black, before drawing tree={x=144.856mm,y=0mm}]
+   ]
+  ]
+  [{\textsf{MAD}}, before drawing tree={x=158.839mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=158.839mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\textbf{(c) Penn-style structural harmonisation}\par
+\scalebox{0.843}{%
+\begin{forest}
+for tree={font=\footnotesize,align=center,anchor=center,inner sep=1pt,outer sep=0pt,parent anchor=south,child anchor=north,text=black!75,edge={black!45,line width=.35pt},edge path={\noexpand\path[\forestoption{edge}] (!u.parent anchor) -- +(0,-.4mm) -| (.child anchor)\forestoption{edge label};}},
+[{\textsf{TOP}}, before drawing tree={x=83.041mm,y=30.802mm}, no edge
+ [{\textsf{S}}, before drawing tree={x=83.041mm,y=25.850mm}
+  [{\textsf{NP-SBJ}}, before drawing tree={x=33.565mm,y=20.897mm}
+   [{\textsf{DT}}, before drawing tree={x=6.695mm,y=5.768mm}
+    [{\shortstack{\textit{En}\\{\scriptsize 1}}}, text=black, before drawing tree={x=6.695mm,y=0mm}]
+   ]
+   [{\textsf{NN}}, before drawing tree={x=25.676mm,y=6.006mm}
+    [{\shortstack{\textit{avromantisering}\\{\scriptsize 2}}}, text=black, before drawing tree={x=25.676mm,y=0mm}]
+   ]
+   [{\textsf{PP}}, before drawing tree={x=52.547mm,y=15.945mm}
+    [{\textsf{P}}, before drawing tree={x=43.335mm,y=5.405mm}
+     [{\shortstack{\textit{av}\\{\scriptsize 3}}}, text=black, before drawing tree={x=43.335mm,y=0mm}]
+    ]
+    [{\textsf{NP}}, before drawing tree={x=57.919mm,y=10.993mm}
+     [{\textsf{NN}}, before drawing tree={x=57.919mm,y=6.041mm}
+      [{\shortstack{\textit{äktenskapet}\\{\scriptsize 4}}}, text=black, before drawing tree={x=57.919mm,y=0mm}]
+     ]
+    ]
+   ]
+  ]
+  [{\textbf{\textsf{VP}}}, before drawing tree={x=109.363mm,y=20.897mm}, draw=teal!80!black,fill=teal!8,rounded corners=1pt,line width=.8pt,text=teal!80!black,inner sep=1.6pt
+   [{\textsf{VB}}, before drawing tree={x=73.489mm,y=5.702mm}
+    [{\shortstack{\textit{är}\\{\scriptsize 5}}}, text=black, before drawing tree={x=73.489mm,y=0mm}]
+   ]
+   [{\textsf{ADJP-PRD}}, before drawing tree={x=89.079mm,y=10.993mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{JJ}}, before drawing tree={x=89.079mm,y=6.041mm}
+     [{\shortstack{\textit{nödvändigt}\\{\scriptsize 6}}}, text=black, before drawing tree={x=89.079mm,y=0mm}]
+    ]
+   ]
+   [{\textsf{PP-MOD}}, before drawing tree={x=124.952mm,y=15.945mm}, edge={orange!60!black,densely dashed,line width=.85pt}
+    [{\textsf{X}}, before drawing tree={x=104.677mm,y=10.993mm}
+     [{\textsf{P}}, before drawing tree={x=104.677mm,y=6.041mm}
+      [{\shortstack{\textit{för}\\{\scriptsize 7}}}, text=black, before drawing tree={x=104.677mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{ADJP}}, before drawing tree={x=124.581mm,y=10.720mm}
+     [{\textsf{NN}}, before drawing tree={x=118.540mm,y=5.768mm}
+      [{\shortstack{\textit{kvinnans}\\{\scriptsize 8}}}, text=black, before drawing tree={x=118.540mm,y=0mm}]
+     ]
+     [{\textsf{JJ}}, before drawing tree={x=132.077mm,y=5.678mm}
+      [{\shortstack{\textit{egen}\\{\scriptsize 9}}}, text=black, before drawing tree={x=132.077mm,y=0mm}]
+     ]
+    ]
+    [{\textsf{NN}}, before drawing tree={x=144.856mm,y=5.768mm}
+     [{\shortstack{\textit{skull}\\{\scriptsize 10}}}, text=black, before drawing tree={x=144.856mm,y=0mm}]
+    ]
+   ]
+  ]
+  [{\textsf{MAD}}, before drawing tree={x=158.839mm,y=4.956mm}
+   [{\shortstack{\textit{.}\\{\scriptsize 11}}}, text=black, before drawing tree={x=158.839mm,y=0mm}]
+  ]
+ ]
+]
+\end{forest}}
+\par\smallskip
+\caption{Swedish, dev sentence 126. Original, alt v2 and Penn-style trees. Teal boxes mark new or regrouped projections; dashed amber edges and outlines mark changed incoming attachment relative to alt v2. Grey context is retained. These marks are explanatory, not additional tree labels. Inline features are omitted only from the display.}
+\label{fig:contrast-swedish}
+\end{figure}
+% END THREE-WAY CONTRAST swedish
 
 \begin{table}[!htbp]
 \centering\singlespacing\footnotesize

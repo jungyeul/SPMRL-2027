@@ -19,7 +19,9 @@ The harmonisation preserves overt terminals, word order, punctuation, and native
 
 ## Reading the guidelines
 
-The guide contains **30 complete sentence pairs** and **86 tables** covering label mappings, observed argument configurations, and applied or retained structural decisions. Each paired diagram places the harmonised tree above the original, with corresponding terminals aligned. Examples include glosses and English translations; Hebrew and Korean tree diagrams use romanisation.
+Each language chapter begins with a direct **original → alt v2 → Penn-style** comparison. Boxed projections and dashed attachment edges make the structural changes visible.
+
+The guide also contains **30 complete sentence pairs** and **86 tables** covering label mappings, observed argument configurations, and applied or retained structural decisions. Each paired diagram places the harmonised tree above the original, with corresponding terminals aligned. Examples include glosses and English translations; Hebrew and Korean tree diagrams use romanisation.
 
 The website provides searchable construction entries, scalable tree diagrams, downloadable SVGs, and bracket transcriptions.
 
