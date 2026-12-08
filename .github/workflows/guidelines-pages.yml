@@ -2,7 +2,7 @@ name: Publish harmonisation guidelines
 on:
   push:
     branches: [main]
-    paths: ['docs/**', 'scripts/*guideline*.py', '.github/workflows/guidelines-pages.yml']
+    paths: ['docs/**', '*.html', '.nojekyll', 'scripts/*guideline*.py', '.github/workflows/guidelines-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,10 +22,12 @@ jobs:
           python-version: '3.12'
       - run: python scripts/build_guidelines.py --check
       - run: python scripts/check_guidelines.py
+      - name: Assemble the static guidelines
+        run: python scripts/build_guidelines.py --export "${{ runner.temp }}/spmrl-guidelines-site"
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: docs
+          path: ${{ runner.temp }}/spmrl-guidelines-site
   deploy:
     needs: build
     runs-on: ubuntu-latest

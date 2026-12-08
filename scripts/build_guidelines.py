@@ -12,6 +12,7 @@ from pathlib import Path
 import argparse
 import json
 import re
+import shutil
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -96,6 +97,26 @@ class Plain(HTMLParser):
     def handle_data(self, s): self.parts.append(s)
     @property
     def text(self): return ''.join(self.parts)
+
+
+def root_entry(filename):
+    """Support root URLs when Pages serves the repository rather than docs/."""
+    target = 'docs/' if filename == 'index.html' else 'docs/' + filename
+    title = TITLE if filename == 'index.html' else filename[:-5].capitalize() + ' guidelines'
+    return f'''<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>location.replace({json.dumps(target)} + location.search + location.hash);</script>
+<meta http-equiv="refresh" content="0; url={target}">
+<title>{escape(title)}</title>
+</head>
+<body>
+<p><a href="{target}">Read the {escape(title)}.</a></p>
+</body>
+</html>
+'''
 
 
 class Builder:
@@ -318,6 +339,8 @@ class Builder:
         self.references()
         manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search)}
         self.outputs[SITE/'guidelines-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2)+'\n'
+        for filename in manifest['pages']:
+            self.outputs[ROOT/filename] = root_entry(filename)
         return self.outputs
 
     def references(self):
@@ -343,14 +366,31 @@ class Builder:
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__); ap.add_argument('--check',action='store_true'); args = ap.parse_args()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--check', action='store_true')
+    ap.add_argument('--export', type=Path, help='Export only the static guidelines, preserving root and docs/ URLs')
+    args = ap.parse_args()
     outputs = Builder().build()
     differences = []
     for p,text in outputs.items():
-        if args.check:
+        if args.check or args.export:
             if not p.exists() or p.read_text() != text: differences.append(str(p.relative_to(ROOT)))
         else: p.write_text(text)
     if differences: raise SystemExit('Rebuild guidelines: '+', '.join(differences))
-    print(('Checked' if args.check else 'Built')+' 10 HTML pages, 30 Forest figures, 86 tables and 49 construction entries.')
+    if args.export:
+        destination = args.export.resolve()
+        if destination.is_relative_to(ROOT.resolve()) or ROOT.resolve().is_relative_to(destination):
+            raise SystemExit('Export the generated site outside the repository.')
+        destination.mkdir(parents=True, exist_ok=True)
+        for path, text in outputs.items():
+            target = destination/path.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text)
+        for folder in ['assets', 'source']:
+            shutil.copytree(SITE/folder, destination/'docs'/folder, dirs_exist_ok=True)
+        for marker in [destination/'.nojekyll', destination/'docs/.nojekyll']:
+            marker.write_text('')
+        print('Exported the static guidelines with both root and docs/ URLs.')
+    print(('Checked' if args.check or args.export else 'Built')+' 10 guideline pages and 10 root URL entries, 30 Forest figures, 86 tables and 49 construction entries.')
 
 if __name__ == '__main__': main()

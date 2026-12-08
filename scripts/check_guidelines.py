@@ -8,7 +8,7 @@ from urllib.parse import unquote, urlsplit
 import json
 import re
 import xml.etree.ElementTree as ET
-from build_guidelines import SITE, SOURCE, LANGUAGES, source_body, environments, figure_key, forest_content
+from build_guidelines import SITE, SOURCE, LANGUAGES, source_body, environments, figure_key, forest_content, root_entry
 
 class Document(HTMLParser):
     def __init__(self, text):
@@ -30,6 +30,12 @@ def main():
     assert 'http-equiv="refresh" content="0; url=docs/"' in root_index
     assert 'README' not in root_index and (SITE.parent/'.nojekyll').is_file()
     manifest=json.loads((SITE/'guidelines-manifest.json').read_text())
+    for filename in manifest['pages']:
+        assert (SITE.parent/filename).read_text() == root_entry(filename), ('Root URL entry',filename)
+        target = 'docs/' if filename == 'index.html' else 'docs/' + filename
+        entry = Document(root_entry(filename))
+        assert target in entry.links
+        assert 'location.search + location.hash' in root_entry(filename)
     assert manifest['source_sha256']==sha256(SOURCE.read_bytes()).hexdigest()
     assert manifest['languages']==LANGUAGES
     documents={name:Document((SITE/name).read_text()) for name in manifest['pages']}
@@ -71,6 +77,6 @@ def main():
                 if key.endswith('href'):assert value.startswith('#'), ('External SVG dependency',value)
     assert len(list((SITE/'assets/trees').glob('*.svg')))==30
     assert all(len(v['display_brackets'])==2 for v in manifest['figures'].values())
-    print(f'Checked 10 pages; all internal links and anchors; {counts["table"]} tables; 30 sentence pairs and outlined Forest SVGs. Source SHA256: {manifest["source_sha256"]}')
+    print(f'Checked 10 guideline pages and all 10 root URL entries; all internal links and anchors; {counts["table"]} tables; 30 sentence pairs and outlined Forest SVGs. Source SHA256: {manifest["source_sha256"]}')
 
 if __name__=='__main__':main()
