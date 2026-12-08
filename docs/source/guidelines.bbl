@@ -1,0 +1,42 @@
+\begin{thebibliography}{6}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Abeillé et~al.(2003)Abeillé, Clément, and Toussenel]{abeille-clement-toussenel:2003}
+Anne Abeillé, Lionel Clément, and François Toussenel.
+\newblock \emph{Building a Treebank for French}, pages 165--188.
+\newblock Kluwer, 2003.
+
+\bibitem[Bies et~al.(1995)Bies, Ferguson, Katz, and MacIntyre]{bies-EtAl:1995}
+Ann Bies, Mark Ferguson, Karen Katz, and Robert MacIntyre.
+\newblock Bracketing guidelines for treebank ii style penn treebank project.
+\newblock Technical report, The Institute for Research in Cognitive Science (IRCS), University of Pennsylvania, 1995.
+
+\bibitem[Marcus et~al.(1993)Marcus, Marcinkiewicz, and Santorini]{marcus-etal-1993-building}
+Mitchell~P. Marcus, Mary~Ann Marcinkiewicz, and Beatrice Santorini.
+\newblock Building a large annotated corpus of english: The penn treebank.
+\newblock \emph{Computational linguistics}, 19:\penalty0 313--330, 1993.
+\newblock URL \url{https://aclanthology.org/J93-2004}.
+
+\bibitem[Seddah et~al.(2013)Seddah, Tsarfaty, Kübler, Candito, Choi, Farkas, Foster, Goenaga, Galletebeitia, Goldberg, Green, Habash, Kuhlmann, Maier, Nivre, Przepiórkowski, Roth, Seeker, Versley, Vincze, Woliński, Wróblewska, and de~la Clergerie]{seddah-etal-2013-SPMRL}
+Djamé Seddah, Reut Tsarfaty, Sandra Kübler, Marie Candito, Jinho~D. Choi, Richárd Farkas, Jennifer Foster, Iakes Goenaga, Koldo~Gojenola Galletebeitia, Yoav Goldberg, Spence Green, Nizar Habash, Marco Kuhlmann, Wolfgang Maier, Joakim Nivre, Adam Przepiórkowski, Ryan Roth, Wolfgang Seeker, Yannick Versley, Veronika Vincze, Marcin Woliński, Alina Wróblewska, and Eric~Villemonte de~la Clergerie.
+\newblock Overview of the spmrl 2013 shared task: A cross-framework evaluation of parsing morphologically rich languages.
+\newblock In \emph{Proceedings of the Fourth Workshop on Statistical Parsing of Morphologically-Rich Languages}, pages 146--182. Association for Computational Linguistics, 10 2013.
+\newblock URL \url{http://www.aclweb.org/anthology/W13-4917}.
+
+\bibitem[Seddah et~al.(2014)Seddah, Kübler, and Tsarfaty]{seddah-etal-2014-SPMRL}
+Djamé Seddah, Sandra Kübler, and Reut Tsarfaty.
+\newblock Introducing the spmrl 2014 shared task on parsing morphologically-rich languages.
+\newblock In \emph{Proceedings of the First Joint Workshop on Statistical Parsing of Morphologically Rich Languages and Syntactic Analysis of Non-Canonical Languages}, pages 103--109. Dublin City University, 8 2014.
+\newblock URL \url{https://www.aclweb.org/anthology/W14-6111}.
+
+\bibitem[Vadas and Curran(2007)]{vadas-curran-2007-adding}
+David Vadas and James~R. Curran.
+\newblock Adding noun phrase structure to the penn treebank.
+\newblock In Annie Zaenen and Antal van~den Bosch, editors, \emph{Proceedings of the 45th Annual Meeting of the Association of Computational Linguistics}, pages 240--247. Association for Computational Linguistics, 6 2007.
+\newblock URL \url{https://aclanthology.org/P07-1031}.
+
+\end{thebibliography}
