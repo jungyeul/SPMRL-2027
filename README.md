@@ -1,63 +1,27 @@
-# Harmonised Penn-style SPMRL
+# Harmonised Penn-style SPMRL guidelines
 
-**[Read the harmonisation guidelines](https://jungyeul.github.io/SPMRL-2027/)** · **[Get the data patches](https://jungyeul.github.io/SPMRL-2027/data-patches.html)**
+**[Read the complete harmonisation guidelines](index.html)** · **[Get the reconstruction patches](data-patches.html)**
 
-This repository provides eight-language harmonisation guidelines, structural patches for independently obtained SPMRL data, and code for the static bottom-up parsing baseline and JP evaluation. Full treebanks, model weights, complete predictions and machine-specific experiment records stay outside Git.
+This static review package contains all eight language chapters, 30 paired examples, eight three-way structural comparisons, 86 tables, 54 tree figures, the complete LaTeX guideline and its references. All guideline, figure and patch download links are relative to this package. The HTML pages can be opened locally through `index.html` or served by a static web host.
+
+The language chapters distinguish original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation. Scientific references and their exact citation keys are retained.
 
 ## Reconstruct the data
 
-Obtain the original SPMRL release under its applicable terms, then run:
+Obtain the original SPMRL release separately under its applicable terms. From this package root, run:
 
 ```sh
-python3 docs/data-patches/apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl
+python3 data-patches/apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl
 ```
 
-Python 3.10 or later is sufficient. The patches reconstruct all 24 largest train/development/test files for Basque, French, German, Hebrew, Hungarian, Korean, Polish and Swedish: 136,644 sentences. Hebrew and Swedish use their largest supplied 5,000-sentence training files. Native XPOS, including Korean composite tags, and overt terminal order are retained under one `TOP` root.
+Python 3.10 or later is sufficient. Add `--language korean`, for example, for one language. The script verifies source and output hashes and refuses to overwrite different files. The [patch instructions](data-patches/README.md) document all eight largest train/development/test conditions, totalling 136,644 sentences. The [patch-only ZIP](data-patches.zip) is a convenient alternative download.
 
-Words come exclusively from the user's original files. The script checks source and output hashes and refuses to overwrite different files. The [patch instructions](docs/data-patches/README.md) describe single-language application and the exact scope. The current Korean patch includes the newer aligned KAIST structures. These are `.mrg` tree patches; they do not supply joint dependency/morphology files or models.
+The eight annotation patches contain labels, topology, lexical placeholders and serialization codes. They contain no sentence strings or lexical terminals; words are recovered from the user's original files. Full datasets, trained models, complete predictions and parser source are not included. The selected example sentences in the guidelines are part of the explanatory documentation.
 
-## Language guidelines
+## Version scope
 
-- [Basque](https://jungyeul.github.io/SPMRL-2027/basque.html)
-- [French](https://jungyeul.github.io/SPMRL-2027/french.html)
-- [German](https://jungyeul.github.io/SPMRL-2027/german.html)
-- [Hebrew](https://jungyeul.github.io/SPMRL-2027/hebrew.html)
-- [Hungarian](https://jungyeul.github.io/SPMRL-2027/hungarian.html)
-- [Korean](https://jungyeul.github.io/SPMRL-2027/korean.html)
-- [Polish](https://jungyeul.github.io/SPMRL-2027/polish.html)
-- [Swedish](https://jungyeul.github.io/SPMRL-2027/swedish.html)
+The guideline preserves the documented structural v0.4 examples and construction counts. The Korean patch includes newer aligned KAIST structures with native composite XPOS; the other seven patches retain the documented structural v0.4 targets. The [version notes](data-patches.html#versions) and exact output hashes distinguish these targets. This package does not reconstruct the separate structure-preserving comparison, and it does not change previously measured results.
 
-Each chapter compares original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation. The preserved v0.4 guideline contains eight three-way comparisons, 30 complete sentence pairs and 86 tables. [Version and reconstruction notes](https://jungyeul.github.io/SPMRL-2027/data-patches.html) distinguish that guideline snapshot from the newer Korean patch. Source analyses retain their own linguistic motivations.
+## Integrity and rights
 
-## Baseline and results
-
-[Baseline instructions](docs/baseline.md) document the separate Stanza POS tagger, word/predicted-POS-pair static non-binary BU parser, pretrained resources, seed 1111, ten full passes, and `jp-preprocessing`/`jp-evalb` evaluation. [Structure-preserving preparation and evaluation](docs/shared-phrase-labels.md) document the comparison target.
-
-| Record | Annotation target |
-| --- | --- |
-| [Full baseline results](results/full.json) and [table](results/full-table.tex) | Historical v0.3 target identified in the result record |
-| [Structure-preserving results](results/alt-v2.json) and [table](results/alt-v2-table.tex) | Shared-label, source-structure comparison; all eight languages complete |
-| [Current data patches](docs/data-patches/README.md) | Penn-style target, including the revised KAIST Korean structures |
-
-Patches do not update previously measured scores. A checkpoint and its evaluation remain tied to the exact recorded tree hashes. [Baseline preparation](docs/baseline.md#convert-and-prepare) retains its historical v0.3 input checks; the new patch outputs must not be passed off as that earlier release.
-
-## Repository contents
-
-| Location | Purpose |
-| --- | --- |
-| `docs/` | Static guidelines, outlined tree figures and the single patch download payload |
-| `harmonise_ptb.py`, `predicate_domains.py`, `harmonise_phrase_labels.py` | Versioned conversion methods |
-| `baseline/`, `revisions/` | Reproducible preparation, parser training and evaluation |
-| `evaluation/`, `vendor/stanza/` | Pinned JP evaluators and task-specific Stanza source |
-| `configs/`, `results/`, `tests/` | Exact settings, recorded scores and checks |
-| `scripts/` | Static-site generation and validation |
-
-## Rights and anonymous review
-
-Original SPMRL data must be obtained separately. Patches contain derived structural annotations; omitting words does not automatically clear annotation-redistribution rights. See [licensing and attribution](LICENSING.md) and the [patch-specific terms note](docs/data-patches/LICENSING.md).
-
-This public repository and its website are not anonymous. For anonymous review, share a separate export of `docs/data-patches/` without Git metadata through an anonymous channel. Required source attribution and licence notices must remain intact.
-
-## Maintain the website
-
-[Website instructions](docs/github-pages.md) explain the existing GitHub Pages deployment. The homepage, all eight language URLs, their `/docs/` counterparts and the data-patches page are preserved. No training runs during site deployment.
+`CHECKSUMS.sha256` records this package's files. `data-patches/CHECKSUMS.sha256` independently records its patch payload. The [rights note](data-patches/LICENSING.md) is retained. No additional rights in the source corpora are granted by this review copy.
