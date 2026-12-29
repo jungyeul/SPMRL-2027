@@ -1,29 +1,34 @@
-# Penn-style SPMRL structural patches
+# Harmonised Penn-style SPMRL
 
-This review package reconstructs the Penn-style constituency trees from the user's existing original SPMRL release. It contains eight compressed annotation patches, a standard-library Python application script, and checksums. Sentence text, lexical terminal strings, corpus files, trained models, Git history, and author-linked URLs are not included.
+**[Read the complete harmonisation guidelines](https://jungyeul.github.io/SPMRL-2027/docs/)**
 
-## Apply
+These guidelines describe the Penn-style harmonisation of eight SPMRL constituency treebanks. They explain phrase categories, grammatical functions, predicate–argument structures, and language-specific conversion decisions through original and harmonised sentence examples.
 
-Python 3.10 or later is sufficient. The original directory must contain the language folders such as `BASQUE_SPMRL`, `FRENCH_SPMRL`, and `KOREAN_SPMRL`, with their released `gold/ptb` paths intact.
+The harmonisation preserves overt terminals, word order, punctuation, and native XPOS preterminals, including Korean composite tags. Source analyses are described in their own linguistic terms, alongside the motivation for the Penn-style correspondences.
 
-```sh
-python3 apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl
-```
+## Language guidelines
 
-To reconstruct one language, add `--language korean`, for example. All three largest train/development/test files are reconstructed for each language. Hebrew and Swedish use the supplied 5,000-sentence training files as their largest training conditions. Outputs are written as `LANGUAGE/train.mrg`, `LANGUAGE/dev.mrg`, and `LANGUAGE/test.mrg`.
+- [Basque](https://jungyeul.github.io/SPMRL-2027/docs/basque.html)
+- [French](https://jungyeul.github.io/SPMRL-2027/docs/french.html)
+- [German](https://jungyeul.github.io/SPMRL-2027/docs/german.html)
+- [Hebrew](https://jungyeul.github.io/SPMRL-2027/docs/hebrew.html)
+- [Hungarian](https://jungyeul.github.io/SPMRL-2027/docs/hungarian.html)
+- [Korean](https://jungyeul.github.io/SPMRL-2027/docs/korean.html)
+- [Polish](https://jungyeul.github.io/SPMRL-2027/docs/polish.html)
+- [Swedish](https://jungyeul.github.io/SPMRL-2027/docs/swedish.html)
 
-The script verifies the exact original file hashes before applying a patch and verifies the final output hashes. It never overwrites original files or an existing different output. The original SPMRL files must be obtained separately under their applicable access and licence terms.
+## Reading the guidelines
 
-## Annotation content
+Each language chapter begins with a direct **original SPMRL → structure-preserving SPMRL → Penn-style structural harmonisation** comparison. Boxed projections and dashed attachment edges make the structural changes visible.
 
-Each patch records phrase/preterminal labels, ordered tree topology, sentence order, source and target checksums, and a small surface-serialization code for each source terminal. Its lexical positions are placeholders. At application, the words are taken exclusively from the supplied original file. The serialization codes handle documented PTB bracket aliases and Unicode normalization; they do not supply new words.
+**Structure-preserving label harmonisation** produces **structure-preserving SPMRL**: it maps retained phrase categories to shared labels while preserving source phrasal attachments after declared annotation-layer projection and compatible redundant-unary normalisation. Penn-style structural harmonisation additionally changes selected predicate and clause domains, as shown in the three-way comparisons.
 
-The target uses one outer `TOP`, retains overt terminal order and native XPOS preterminals, and includes the current aligned KAIST Korean phrase analyses with composite native XPOS. This package reconstructs the primary Penn-style target, not the structure-preserving comparison. It reconstructs the `.mrg` tree view; it does not supply the joint dependency, morphology, tokenizer-training files, or model weights.
+The guide also contains **30 complete sentence pairs** and **86 tables** covering label mappings, observed argument configurations, and applied or retained structural decisions. Each paired diagram places the harmonised tree above the original, with corresponding terminals aligned. Examples include glosses and English translations; Hebrew and Korean tree diagrams use romanisation.
 
-All 24 reconstructed files were checked byte-for-byte against the corresponding target files: 136,644 sentences across the eight languages. Checksum identities distinguish these targets from earlier reported experiment versions. Results from older tree versions should retain their original dataset identities until new evaluations complete.
+The website provides searchable construction entries, scalable tree diagrams, downloadable SVGs, and bracket transcriptions.
 
-## Review and rights
+## Source document and references
 
-This is a history-free review snapshot. Its application script and patch metadata contain no explicit author names, local machine paths, or author-linked repositories. Publicly available related material can still make a research project recognizable; file format alone does not guarantee anonymity. Required source attribution and licence obligations must not be removed to conceal identities.
-
-Patches contain derived structural annotations. Omitting sentence text reduces source-text redistribution but does not automatically clear rights in the annotations. See `LICENSING.md`. Original data and generated outputs remain outside any source-code repository.
+- [Complete single-file LaTeX guidelines](docs/source/guidelines.tex)
+- [References](https://jungyeul.github.io/SPMRL-2027/docs/references.html)
+- [BibTeX bibliography](docs/source/references.bib)

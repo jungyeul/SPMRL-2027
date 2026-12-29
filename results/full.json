@@ -1,0 +1,1070 @@
+{
+  "dataset_version": "0.3-paper-aligned-review-candidate",
+  "training_condition": "full pretrained word/POS-pair BU only",
+  "seed": 1111,
+  "complete_passes": 10,
+  "evaluation": {
+    "sentence": "jp-preprocessing",
+    "token": "jp-preprocessing",
+    "pos": "jp-evalb aligned micro-F1",
+    "constituency": "jp-evalb labeled aligned spans; function suffixes omitted; punctuation included"
+  },
+  "languages": {
+    "basque": {
+      "percent": {
+        "raw_sentence": 100.0,
+        "raw_token": 100.0,
+        "raw_pos": 96.82290302871607,
+        "raw_constituency": 88.38582677165354,
+        "gold_boundary_pos": 96.82290302871607,
+        "gold_boundary_constituency": 88.38582677165354,
+        "gold_pos_constituency": 90.11812812358019
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11093,
+            "precision": 0.9682290302871607,
+            "recall": 0.9682290302871607,
+            "f1": 0.9682290302871607,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13276,
+            "matched": 11674,
+            "precision": 0.8793311238324797,
+            "recall": 0.8884322678843227,
+            "f1": 0.8838582677165354,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11093,
+            "precision": 0.9682290302871607,
+            "recall": 0.9682290302871607,
+            "f1": 0.9682290302871607,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13276,
+            "matched": 11674,
+            "precision": 0.8793311238324797,
+            "recall": 0.8884322678843227,
+            "f1": 0.8838582677165354,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13272,
+            "matched": 11901,
+            "precision": 0.8966998191681737,
+            "recall": 0.9057077625570776,
+            "f1": 0.9011812812358019,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "750596dd5cccdec1ecf5aaac629bb6cb45df7155686cf637e7edf93a39ed571e",
+        "pos": "04364c26d1d49e44040e7bc41e924511db996d29349e6354764e25af1127f15f",
+        "tokenizer": "21194b59b665ca54d1d7de9160ebf9ffb6819f0a6a2b8831f6dececf9021c737"
+      }
+    },
+    "french": {
+      "percent": {
+        "raw_sentence": 93.69261477045909,
+        "raw_token": 99.92554676593764,
+        "raw_pos": 98.25167852157149,
+        "raw_constituency": 86.45027436837105,
+        "gold_boundary_pos": 98.29025739204424,
+        "gold_boundary_constituency": 86.9010141712758,
+        "gold_pos_constituency": 87.06796342219467
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2469,
+            "matched": 2347,
+            "precision": 0.9505872823005266,
+            "recall": 0.9236521054702873,
+            "f1": 0.9369261477045908,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75214,
+            "matched": 75159,
+            "precision": 0.9992687531576568,
+            "recall": 0.9992421825143587,
+            "f1": 0.9992554676593765,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75214,
+            "matched": 73900,
+            "precision": 0.9825298481665647,
+            "recall": 0.9825037226122102,
+            "f1": 0.982516785215715,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 51765,
+            "system": 51381,
+            "matched": 44585,
+            "precision": 0.8677332087736712,
+            "recall": 0.861296242634985,
+            "f1": 0.8645027436837105,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2541,
+            "matched": 2541,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 73930,
+            "precision": 0.9829025739204424,
+            "recall": 0.9829025739204424,
+            "f1": 0.9829025739204424,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 51765,
+            "system": 51472,
+            "matched": 44857,
+            "precision": 0.8714835250233136,
+            "recall": 0.8665507582343283,
+            "f1": 0.869010141712758,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2541,
+            "matched": 2541,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 51765,
+            "system": 51467,
+            "matched": 44941,
+            "precision": 0.8732003031068452,
+            "recall": 0.8681734762870665,
+            "f1": 0.8706796342219467,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "722c79ab9e33be385baf0446479c786ac97a044053c34d502e83845950d86340",
+        "pos": "497c1adfa1c1f8ede4321cb4acd4338a8766529a471efb0b2e4acc0ab18fc5e1",
+        "tokenizer": "0a817030e29282683f94fd0c81d70ccb26d18104ad2b6997c77020f935b42a60"
+      }
+    },
+    "german": {
+      "percent": {
+        "raw_sentence": 89.16221393285613,
+        "raw_token": 99.97065472567603,
+        "raw_pos": 98.7544561342492,
+        "raw_constituency": 91.97430165347512,
+        "gold_boundary_pos": 98.7848354419373,
+        "gold_boundary_constituency": 92.88218935149732,
+        "gold_pos_constituency": 93.00137030469128
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 5000,
+            "system": 4919,
+            "matched": 4422,
+            "precision": 0.8989632039032324,
+            "recall": 0.8844,
+            "f1": 0.8916221393285614,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92012,
+            "matched": 91981,
+            "precision": 0.9996630874233795,
+            "recall": 0.9997500108690927,
+            "f1": 0.9997065472567603,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92012,
+            "matched": 90862,
+            "precision": 0.987501630222145,
+            "recall": 0.9875874961958175,
+            "f1": 0.9875445613424919,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49669,
+            "system": 49637,
+            "matched": 45668,
+            "precision": 0.9200394866732478,
+            "recall": 0.9194467374015985,
+            "f1": 0.9197430165347512,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 5000,
+            "system": 5000,
+            "matched": 5000,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 90886,
+            "precision": 0.987848354419373,
+            "recall": 0.987848354419373,
+            "f1": 0.987848354419373,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49669,
+            "system": 49575,
+            "matched": 46090,
+            "precision": 0.92970247100353,
+            "recall": 0.9279429825444442,
+            "f1": 0.9288218935149732,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 5000,
+            "system": 5000,
+            "matched": 5000,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49669,
+            "system": 49579,
+            "matched": 46151,
+            "precision": 0.9308578228685532,
+            "recall": 0.9291711127665143,
+            "f1": 0.9300137030469128,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "1dbdb4addeb157c24f2e5fda3b110b62de6b44945a73c3fae20669479cd7028f",
+        "pos": "13a0c1741eb0fb2a2b75e2114d5a7edce84536d870602cccac4050a61181b37b",
+        "tokenizer": "03204814078531019fe6b388635fc02705c4a11d3b0bf6d2eff76adf6055fbc6"
+      }
+    },
+    "hebrew": {
+      "percent": {
+        "raw_sentence": 99.09407665505226,
+        "raw_token": 99.94412257741963,
+        "raw_pos": 97.30906096520894,
+        "raw_constituency": 89.89052693037513,
+        "gold_boundary_pos": 97.37027885633603,
+        "gold_boundary_constituency": 89.98978251350168,
+        "gold_pos_constituency": 90.51568066343515
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 716,
+            "system": 719,
+            "matched": 711,
+            "precision": 0.9888734353268428,
+            "recall": 0.9930167597765364,
+            "f1": 0.9909407665505227,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 17005,
+            "matched": 16992,
+            "precision": 0.9992355189650103,
+            "recall": 0.9996470172961525,
+            "f1": 0.9994412257741964,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 17005,
+            "matched": 16544,
+            "precision": 0.9728903263745957,
+            "recall": 0.9732909754088717,
+            "f1": 0.9730906096520895,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17030,
+            "system": 17225,
+            "matched": 15396,
+            "precision": 0.8938171262699565,
+            "recall": 0.9040516735173224,
+            "f1": 0.8989052693037513,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 716,
+            "system": 716,
+            "matched": 716,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16551,
+            "precision": 0.9737027885633603,
+            "recall": 0.9737027885633603,
+            "f1": 0.9737027885633603,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17030,
+            "system": 17225,
+            "matched": 15413,
+            "precision": 0.8948040638606677,
+            "recall": 0.905049911920141,
+            "f1": 0.8998978251350168,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 716,
+            "system": 716,
+            "matched": 716,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17030,
+            "system": 17216,
+            "matched": 15499,
+            "precision": 0.9002671933085502,
+            "recall": 0.9100998238402819,
+            "f1": 0.9051568066343515,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "00f2e484a6da98ae2da008ee42b945676af396367a72a0b20d1807847fa9d388",
+        "pos": "fb36cf65b5bcac2eb327e93cf682224f92923a4eeb157611e3f68710fb8a2452",
+        "tokenizer": "8a4426b9f22402a46689d36ca2dd2dea366a7fb7d5decddeec66d57eb27bed3b"
+      }
+    },
+    "hungarian": {
+      "percent": {
+        "raw_sentence": 98.06451612903226,
+        "raw_token": 99.93219317411285,
+        "raw_pos": 98.13907933398629,
+        "raw_constituency": 91.83855929497413,
+        "gold_boundary_pos": 98.20675105485233,
+        "gold_boundary_constituency": 92.00408736747988,
+        "gold_pos_constituency": 92.69679067539518
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1006,
+            "matched": 988,
+            "precision": 0.9821073558648111,
+            "recall": 0.979187314172448,
+            "f1": 0.9806451612903225,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19911,
+            "matched": 19896,
+            "precision": 0.9992466475817388,
+            "recall": 0.9993972272453285,
+            "f1": 0.9993219317411286,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19911,
+            "matched": 19539,
+            "precision": 0.9813168600271207,
+            "recall": 0.9814647377938517,
+            "f1": 0.9813907933398629,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15613,
+            "matched": 14381,
+            "precision": 0.9210913981938128,
+            "recall": 0.9156956383317415,
+            "f1": 0.9183855929497413,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1009,
+            "matched": 1009,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19551,
+            "precision": 0.9820675105485233,
+            "recall": 0.9820675105485233,
+            "f1": 0.9820675105485233,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15611,
+            "matched": 14406,
+            "precision": 0.9228108385113061,
+            "recall": 0.917287488061127,
+            "f1": 0.9200408736747988,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1009,
+            "matched": 1009,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15610,
+            "matched": 14514,
+            "precision": 0.9297885970531711,
+            "recall": 0.9241642788920726,
+            "f1": 0.9269679067539518,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "fa8fddf425b0bad01abc7537bad930aaffe322f67bb2d92f8f563dc6091793ee",
+        "pos": "0a0cc3889ca387808639180e30322b5f7a167a004bcc83b37ce338a75b637767",
+        "tokenizer": "2807416ecd4da1e1169b70e7cb0b2389a141c069ee1bfaa89995139891d29dc7"
+      }
+    },
+    "korean": {
+      "percent": {
+        "raw_sentence": 99.93439755084191,
+        "raw_token": 99.925952045134,
+        "raw_pos": 83.41678420310296,
+        "raw_constituency": 86.29870871900354,
+        "gold_boundary_pos": 83.47317210745258,
+        "gold_boundary_constituency": 86.31500764165632,
+        "gold_pos_constituency": 87.11586289700122
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2286,
+            "matched": 2285,
+            "precision": 0.9995625546806649,
+            "recall": 0.9991254919108001,
+            "f1": 0.999343975508419,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28354,
+            "matched": 28339,
+            "precision": 0.9994709741129999,
+            "recall": 0.9990481562433899,
+            "f1": 0.9992595204513399,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28354,
+            "matched": 23657,
+            "precision": 0.8343443605840446,
+            "recall": 0.833991398152718,
+            "f1": 0.8341678420310297,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 34895,
+            "system": 35113,
+            "matched": 30208,
+            "precision": 0.8603081479793808,
+            "recall": 0.8656827625734346,
+            "f1": 0.8629870871900355,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2287,
+            "matched": 2287,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 23678,
+            "precision": 0.8347317210745259,
+            "recall": 0.8347317210745259,
+            "f1": 0.8347317210745259,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 34895,
+            "system": 35116,
+            "matched": 30215,
+            "precision": 0.8604339902038957,
+            "recall": 0.8658833643788508,
+            "f1": 0.8631500764165632,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2287,
+            "matched": 2287,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 34895,
+            "system": 35067,
+            "matched": 30474,
+            "precision": 0.8690221575840534,
+            "recall": 0.8733056311792521,
+            "f1": 0.8711586289700123,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "2e21a90c73ca1d289e4e1671471b7121293281de9949da1f24406f4532c812d0",
+        "pos": "6e8a672e6281bdf748f81bf44465675cda58984fdeaf70d77c8c2bab266ff1ec",
+        "tokenizer": "70caeb030ba4e20ebd8fb28b1535d4fd0c122ce82cf15a36415cfe9ee084d594"
+      }
+    },
+    "polish": {
+      "percent": {
+        "raw_sentence": 98.41656516443362,
+        "raw_token": 99.9759961593855,
+        "raw_pos": 98.70379260681709,
+        "raw_constituency": 96.01490528930753,
+        "gold_boundary_pos": 98.72764374024727,
+        "gold_boundary_constituency": 96.27673346797162,
+        "gold_pos_constituency": 96.46924829157174
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 822,
+            "system": 820,
+            "matched": 808,
+            "precision": 0.9853658536585366,
+            "recall": 0.9829683698296837,
+            "f1": 0.9841656516443362,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8333,
+            "matched": 8330,
+            "precision": 0.999639985599424,
+            "recall": 0.9998799663905894,
+            "f1": 0.999759961593855,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8333,
+            "matched": 8224,
+            "precision": 0.9869194767790712,
+            "recall": 0.987156403793062,
+            "f1": 0.9870379260681709,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9663,
+            "matched": 9276,
+            "precision": 0.9599503259857187,
+            "recall": 0.9603478620975257,
+            "f1": 0.9601490528930753,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 822,
+            "system": 822,
+            "matched": 822,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8225,
+            "precision": 0.9872764374024727,
+            "recall": 0.9872764374024727,
+            "f1": 0.9872764374024727,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9652,
+            "matched": 9296,
+            "precision": 0.9631164525486946,
+            "recall": 0.9624184698208924,
+            "f1": 0.9627673346797162,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 822,
+            "system": 822,
+            "matched": 822,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9657,
+            "matched": 9317,
+            "precision": 0.9647923785854821,
+            "recall": 0.9645926079304276,
+            "f1": 0.9646924829157175,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "ebd9241acd77e3ddaf88876ba0ed76a38f27e3650cb21663c651dd8b21261e2a",
+        "pos": "80f8ae49f4c9d5f85890df05bd94152bdd427f6b29ce691fce53c330d3d1da80",
+        "tokenizer": "cda8ec1846548d6b4826e64776a895ce0da6e5a5a3d7275582569e4eb7d1d52f"
+      }
+    },
+    "swedish": {
+      "percent": {
+        "raw_sentence": 96.67673716012085,
+        "raw_token": 100.0,
+        "raw_pos": 98.92271662763467,
+        "raw_constituency": 89.85239852398524,
+        "gold_boundary_pos": 98.91334894613583,
+        "gold_boundary_constituency": 90.12655633550239,
+        "gold_pos_constituency": 90.3166308023363
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 666,
+            "system": 658,
+            "matched": 640,
+            "precision": 0.9726443768996961,
+            "recall": 0.960960960960961,
+            "f1": 0.9667673716012085,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10560,
+            "precision": 0.9892271662763467,
+            "recall": 0.9892271662763467,
+            "f1": 0.9892271662763467,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9730,
+            "matched": 8766,
+            "precision": 0.9009249743062693,
+            "recall": 0.8961357595583725,
+            "f1": 0.8985239852398524,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 666,
+            "system": 666,
+            "matched": 666,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10559,
+            "precision": 0.9891334894613583,
+            "recall": 0.9891334894613583,
+            "f1": 0.9891334894613583,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9735,
+            "matched": 8795,
+            "precision": 0.9034411915767848,
+            "recall": 0.8991003884686158,
+            "f1": 0.9012655633550238,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 666,
+            "system": 666,
+            "matched": 666,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9736,
+            "matched": 8814,
+            "precision": 0.9052999178307313,
+            "recall": 0.9010427315477407,
+            "f1": 0.9031663080233631,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "parser": "6efbd091357e6961ccf21f63fbfa1cca303d40975fe7bc872409fdeee4592da4",
+        "pos": "7ee1dcb3a41d328f191d8ef5a28a00fa3621ff7729b3b6c19caa5c3b1089a671",
+        "tokenizer": "585f9f2e5a980d3827b6d5bf79a6eeba74956de8f0fbcd9a1e9d2c869be0ef29"
+      }
+    }
+  }
+}

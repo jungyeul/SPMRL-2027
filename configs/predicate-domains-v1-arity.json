@@ -1,0 +1,42 @@
+{
+  "basque": {
+    "train_sentences": 7577,
+    "max_arity": 23,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "french": {
+    "train_sentences": 14759,
+    "max_arity": 34,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "german": {
+    "train_sentences": 40472,
+    "max_arity": 54,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "hebrew": {
+    "train_sentences": 5000,
+    "max_arity": 48,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "hungarian": {
+    "train_sentences": 8146,
+    "max_arity": 45,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "korean": {
+    "train_sentences": 23010,
+    "max_arity": 23,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "polish": {
+    "train_sentences": 6578,
+    "max_arity": 13,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  },
+  "swedish": {
+    "train_sentences": 5000,
+    "max_arity": 31,
+    "selection": "All observed label/arity actions from training; no arbitrary arity truncation"
+  }
+}

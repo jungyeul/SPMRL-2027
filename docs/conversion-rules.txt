@@ -1,0 +1,118 @@
+Penn-style harmonisation rules, version 0.3
+
+COMMON REPRESENTATION
+
+Use one TOP root, surface order, one native lexical XPOS preterminal per overt
+terminal, and shared phrase categories with source-supported function suffixes.
+Keep Korean composite POS strings atomic. Strip inline lexical metadata and
+incoming function decorations from preterminals; retain the native lexical tag.
+Do not infer UPOS, split eojeol, add copulas, add traces, or reorder arguments.
+Prune only -NONE- terminals and ancestors left with no overt descendants.
+
+CATEGORY AND FUNCTION
+
+NP, VP, ADJP, ADVP, PP and clausal labels denote phrases; SBJ, OBJ, IOBJ, PRD,
+OBL, MOD, LOC, TMP, TPC and the other documented suffixes denote functions.
+Neither case nor lexical POS is a universal phrase/function lookup. Preserve
+unsettled source categories as X and retain the decision in the sentence audit.
+All label tables are in conversion-policy.json; inspect them together with the
+constructional rules below, not as an independent string-replacement scheme.
+
+COORDINATION (REVISED)
+
+Basque COORD containing only LOT and associated PUNT/BEREIZ markers is an
+operator group. Map it to CONJP, leaving surrounding conjuncts and shared
+material in place. It is not unlike-phrase coordination and is never assigned
+UCP merely because its source label is COORD. Unsupported operator groups stay X.
+
+French COORD is a tail and may omit the first conjunct. Resolve it only when it
+has one categorised, overt conjunct and an overt coordinator or punctuation
+marker. Identify the immediately preceding complete constituent, skipping only
+punctuation. Join like categories. Join unlike known categories only when those
+two explicitly delimited constituents exhaust the containing expression. This
+prevents a final argument or subordinate complement from being misidentified as
+the entire first clause. Reuse a mother already covering exactly the group.
+
+An isolated lexical first conjunct may receive the containing phrase category
+when the category and source lexical analysis are compatible (e.g. ADJ in AP).
+This is restricted to the identified coordination construction. A flat sequence
+with a potentially shared determiner or modifier is not turned into a first
+conjunct by wrapping all earlier siblings. Missing/unclear scope remains X.
+
+Move compatible incoming functions to the coordination mother and remove that
+external function from the daughters. Retain native CONJ correspondences.
+Conflicting functions are not resolved by guessing. Keep overt conjuncts in
+order; do not duplicate shared dependents or insert gapped predicates.
+
+German CNP/CVP/CAP/etc. retain their explicitly supported NP/VP/ADJP/etc.
+correspondences. For generic CO, assign a common category only when all overt
+conjuncts are identifiable phrasal units. Use UCP only when at least two known
+phrasal categories differ. Single remnants and unknown categories stay X.
+Coordinated adpositional or complementizer heads (CAC/CCP) without complete
+phrasal conjuncts stay X; do not invent a complement for each coordinated head.
+
+The output invariant checks every UCP node against this unlike-category rule.
+
+VERBAL DOMAINS (REVISED)
+
+Project an otherwise bare overt finite predicate as VP. Wider VP packing requires
+a unique predicate group and an eligible contiguous following domain. Do not
+cross a following SBJ constituent, including a clausal subject, or an unresolved
+coordination/operator boundary. If wider packing is blocked, retain the minimal
+VP; do not put a subject inside it or reorder the sequence. Preserve existing
+VP complements. German finite modals/auxiliaries can select an overt non-finite
+VP under the declared contiguous-suffix rule. No empty subject is introduced.
+
+LANGUAGE POLICIES RETAINED FROM THE PAPER
+
+Basque: SN -> NP, GRUP.NOM -> NML, GV -> VP, SA -> ADJP, SADV -> ADVP;
+source SUJ/CD/CI/ATR -> SBJ/OBJ/IOBJ/PRD. SP -> NP remains a flagged candidate;
+independent adpositions and unresolved case/grouping distinctions need review.
+
+French: SENT/Sint -> S, Ssub/Srel -> SBAR, VN/VPinf/VPpart -> VP, AP -> ADJP;
+functions come from the native inventory. Expanded nominal MWEs can retain NML;
+unsupported MWE categories retain X. A verbless SENT is not automatically FRAG.
+
+German: preserve the continuous SPMRL adaptation. AP/AVP -> ADJP/ADVP;
+SB/OA/DA/PD -> SBJ/OBJ/IOBJ/PRD. AG is GEN, not agent; MNR is MOD, not an
+inferred manner reading. No original discontinuity or trace is reconstructed.
+
+Hebrew: remove unary SYN_* POS-correspondence layers and retain lexical POS.
+A unary PREDP-PRD over NP/ADJP/PP/ADVP transfers PRD to that phrase. No copula
+is inserted. Non-unary syntactic POS groups retain explicit rules or X/review.
+
+Hungarian: preserve phrase category separately from lexical class and case.
+CP -> S remains marked for S/SBAR review. Use explicit native dependency roles,
+including documented VAN/ELL composite daughter roles, to supplement existing
+phrases only with exact token alignment and a unique incoming head. Do not put
+PRD on the entire clause or equate nominative with SBJ. NP containing lexical A
+can remain NP-PRD rather than being changed to ADJP from the lexical tag alone.
+
+Korean: retain one composite native XPOS per eojeol. Conjunctive/adverbial IP
+with maj/mag becomes ADVP. Particle-based SBJ/OBJ/TPC candidates are explicit
+review policies; topic is not automatically subject. Retain source nominal
+scope and adnominal structure unless an identified conversion rule applies.
+
+Polish: remove declared unary lexical-form/function-sensitive grammar layers;
+retain phrasal and clausal groupings. Non-unary lexical forms are not discarded.
+Supplement existing phrases with explicit paired native dependency functions
+only when tokens and a unique incoming head align. Never discard a sentence
+solely because the dependency counterpart does not align.
+
+Swedish: retain native XPOS and convert SS/SP to SBJ/PRD in their declared uses.
+An overt copula can head VP with ADJP-PRD. Unknown XP remains X. The continuous
+SPMRL adaptation does not justify recovery of discarded discontinuities.
+
+ALL LANGUAGES
+
+Retain source nominal detail, bare-modifier projections, and disputed clause
+classification under the paper's stated review policies. There is no global
+unary deletion rule. Attach external punctuation inside a unique outer clause
+or fragment. Raise a final .?! at the right edge to that outer node without
+changing terminal order; do not globally delete or reattach internal punctuation.
+
+REVIEW AND REPRODUCIBILITY
+
+The final trees, per-sentence source/output hashes, named operations, and review
+reasons form one versioned release. Formal validity and textual preservation
+are verified automatically. Linguistic adjudication remains a separate stage.

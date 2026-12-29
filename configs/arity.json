@@ -1,0 +1,13 @@
+{
+  "policy": "Only training-observed label/arity reductions; no development or test action expansion",
+  "maximum_training_arity": {
+    "basque": 23,
+    "french": 34,
+    "german": 54,
+    "hebrew": 48,
+    "hungarian": 45,
+    "korean": 23,
+    "polish": 13,
+    "swedish": 31
+  }
+}

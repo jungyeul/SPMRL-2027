@@ -1,0 +1,18 @@
+{
+  "status": "passed",
+  "languages": 8,
+  "conditions": [
+    "raw",
+    "reference",
+    "goldpos"
+  ],
+  "all_seven_reported_measures_are_jp_f1": true,
+  "raw_sentence_token_pos_match_original_frozen_pipeline": true,
+  "gold_boundary_scores_reproduced": true,
+  "all_model_hashes_unchanged": true,
+  "one_selected_checkpoint_per_language": true,
+  "no_5k_or_bare_word_experiments": true,
+  "table_sha256": "b791a644bcc24ab6f5740b7592db85dfadcbb1acd1b1defaaa0f8e13e04d660d",
+  "latex_compile_passed": true,
+  "no_overfull_boxes": true
+}

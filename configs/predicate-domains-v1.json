@@ -1,0 +1,161 @@
+{
+  "version": "0.4-predicate-domains-v1",
+  "bundle_version": "spmrl-harmonised-full-eight-languages-predicate-v1-20261204",
+  "parent_bundle": "spmrl-harmonised-full-eight-languages-20261204",
+  "revision_code_sha256": "0f4bc14476949b30202d65fd3d6afe7e0344ae74ed7a7fdbcfcb3f2993a2cd38",
+  "root": "TOP",
+  "native_XPOS_preserved": true,
+  "files": {
+    "basque/train": {
+      "sentences": 7577,
+      "sha256": "af66649951d43c87c77e16fca9b7d4fb286ceda227f7fee04875bb57ad9ab03c",
+      "parent_sha256": "2be8b629155b6c38743dbaf98beecb3250351853f150ea4803df759cfedd8cc5",
+      "changed_sentences": 4870
+    },
+    "basque/dev": {
+      "sentences": 948,
+      "sha256": "005b54c0b7adbcc56ad9e45d3588f0858406d62c66c31761431dbf608ccb6589",
+      "parent_sha256": "62d797573c1437c6e37eded28b2c10a7a0ed2711ec4d96d6666ff7a13b491f71",
+      "changed_sentences": 694
+    },
+    "basque/test": {
+      "sentences": 946,
+      "sha256": "cd1db13cef5b7f675aee25aceaa6be6ba4daaa463d60d72c8c8d94feb9093222",
+      "parent_sha256": "82902fc8eb76a6d73686c8d7823695637df034082bccb3290f0c037796b1e49c",
+      "changed_sentences": 656
+    },
+    "french/train": {
+      "sentences": 14759,
+      "sha256": "87c288473d98e07b807db8ead4e85d1bee7ac0520d76f87f15a42884b8d0e669",
+      "parent_sha256": "510853e90382f4858764d96ede35564398d38b4eea19f98b9e00efade1ed4578",
+      "changed_sentences": 7370
+    },
+    "french/dev": {
+      "sentences": 1235,
+      "sha256": "be3c8b09d833f81045e5665de5d7248284ef17213662af205f3e13bf724b8bc2",
+      "parent_sha256": "c185e212391d24a6137aa73ffef34421ba38538cba7eb8a503d50fbab8ecf35f",
+      "changed_sentences": 630
+    },
+    "french/test": {
+      "sentences": 2541,
+      "sha256": "2aab5fa3b75eb5babb9d62a1f7bb7af232815f3e6b6ac4c22829df2229642dd7",
+      "parent_sha256": "e7a407ccabbebf2c42952c3e7d96b23025d73dbe8365771465cba63a1cc2e003",
+      "changed_sentences": 1283
+    },
+    "german/train": {
+      "sentences": 40472,
+      "sha256": "c24d8179165973899223a1200d5c06f592806791d881aef816b46be0a2edd902",
+      "parent_sha256": "f7711c0b1165d06934cfd268edaceb7cff996a47dcb111ead7f18c27452cb3ed",
+      "changed_sentences": 10582
+    },
+    "german/dev": {
+      "sentences": 5000,
+      "sha256": "bf24952e7f9010c41c70e1e793acb6f9d7572fc3a71ed099b06ca317408a600c",
+      "parent_sha256": "8b5a430ed8d83f09cb27c60ca752cb917320f152c7eb31fadf8481e68926351d",
+      "changed_sentences": 1079
+    },
+    "german/test": {
+      "sentences": 5000,
+      "sha256": "f942cafce39f14758bf6797256d10cfef74c91fc3a4edf26cad6cf5620a2526c",
+      "parent_sha256": "bb49d4b7f23f3b0c0073e5baca601dc990e1988ab69122f5d50bfd7c08f4423c",
+      "changed_sentences": 1299
+    },
+    "hebrew/train": {
+      "sentences": 5000,
+      "sha256": "40549b8dfde615e02b06388b28ff51eb4d846f94864963527a02f83df0555147",
+      "parent_sha256": "2c83500ec603fcab4722d0506c7798e91b4d178df5c431c97de022c490cb3860",
+      "changed_sentences": 1304
+    },
+    "hebrew/dev": {
+      "sentences": 500,
+      "sha256": "606910c62b2c29708fb494aefde625da4b7c5e6e464e97b0bab18038332488cf",
+      "parent_sha256": "f5ec5709a2c2ea42233c126818fd5e2732db845d140c387b7c52f3de4483fa4e",
+      "changed_sentences": 121
+    },
+    "hebrew/test": {
+      "sentences": 716,
+      "sha256": "f1a4b0944e580ff580fda3f67468115d7653c8fd399ab4018007aae5421c5fee",
+      "parent_sha256": "3ed67f59be14d24f9b8923fd44f8e5fe8c46dbe03a0098c4a4557e08c6404cd5",
+      "changed_sentences": 136
+    },
+    "hungarian/train": {
+      "sentences": 8146,
+      "sha256": "467db5a49be7510f876d59dd85f2c2aa45a021661a36c10a73e6e735dbc107cf",
+      "parent_sha256": "c526eb317dd60c23c015f733805c1c4186a6ff2c577978e48465a658066369b4",
+      "changed_sentences": 4608
+    },
+    "hungarian/dev": {
+      "sentences": 1051,
+      "sha256": "490423e6c16b4d711e21aeb4fa38ac7528a78c13c69c3bcae96f93e558218de5",
+      "parent_sha256": "3d780b944bde1982221b93d72a81edb2b797198abc5b83bb51af70fabc7f82b0",
+      "changed_sentences": 707
+    },
+    "hungarian/test": {
+      "sentences": 1009,
+      "sha256": "5c6b095593dbc140f77880ff4e0873faeb4dee590b8e795202c80eef95a663fc",
+      "parent_sha256": "6a84f91f90d24bc2b1b44a4c251327e9cb6976cfefdc0461b6238136a4dbdd29",
+      "changed_sentences": 591
+    },
+    "korean/train": {
+      "sentences": 23010,
+      "sha256": "7afd5e703a8220614577fa736bf2bb6afb55fcc7161162e3b54e82a6cb8540ac",
+      "parent_sha256": "51582b70a4e72515d6a860bc506f573d726bcdcf7e37cacec1f509c7db86d652",
+      "changed_sentences": 1215
+    },
+    "korean/dev": {
+      "sentences": 2066,
+      "sha256": "b1f725c8ac95a380c91e959608e6348c7a09deb0d16718b199f8a9b7b20a6d17",
+      "parent_sha256": "63fb0211a12c40da4b36e1c1d8d3e39abb5a8853bb1227f8fd0030b16c829a72",
+      "changed_sentences": 109
+    },
+    "korean/test": {
+      "sentences": 2287,
+      "sha256": "0d65ab85ca85736fac7975ae99c14c8ef065249d3b2b4b54abb0d386caac95e1",
+      "parent_sha256": "e605c8cdef1a6f3dea6bcf33dc492ddbd72a1797c36747fd99b9c367b21a031a",
+      "changed_sentences": 123
+    },
+    "polish/train": {
+      "sentences": 6578,
+      "sha256": "f8e627250cb255d2fa24708b16d1198b83015ddc8061dc84543f91ca260218e4",
+      "parent_sha256": "de7ca100e045d2ad8dbb59c8443bef7e2230a8f74e31f7c0ba365a95bc624cae",
+      "changed_sentences": 495
+    },
+    "polish/dev": {
+      "sentences": 821,
+      "sha256": "de733227e854347dd31e19b4011715e955e03cbf614d5e74f5f1f39f8dade035",
+      "parent_sha256": "5e0a1b9b2853cef6a6e33d422ff30b3fa770d9dd585711c271dbf8e621617425",
+      "changed_sentences": 54
+    },
+    "polish/test": {
+      "sentences": 822,
+      "sha256": "f5c6ebbae586bb7f7f45c3a9814ad9b71ec1230800c70778c7fcec0bc03c4c6c",
+      "parent_sha256": "26bd5218f9ee0bc48776a8fa008bb68ddeb50ac7a1b611abbd038106c26b8ade",
+      "changed_sentences": 60
+    },
+    "swedish/train": {
+      "sentences": 5000,
+      "sha256": "f11d71047254ccebe20901bb79854e364b104f1e4ad12146f5677241145b7180",
+      "parent_sha256": "ac35b8c7b597a7da70571340db181fd5c4c64c04f9ee1770357b395ee790408e",
+      "changed_sentences": 203
+    },
+    "swedish/dev": {
+      "sentences": 494,
+      "sha256": "5c20b0371dafacf80dbbedee5c808ca8469523e37489c9021264af4d5ed89eb2",
+      "parent_sha256": "f8c6e1e3ffb499b341ef99ac50181ee2215438d5ff2122e77253aa4a6149f0d1",
+      "changed_sentences": 22
+    },
+    "swedish/test": {
+      "sentences": 666,
+      "sha256": "2b0833265efceb364380f68f990ef7fde7cd3361c7b35b0d27ed3847f2fb5e86",
+      "parent_sha256": "41b60cb01c24b1204c3a48549413b464348c6903ddd0cfe1e27d887bef435d94",
+      "changed_sentences": 24
+    }
+  },
+  "rule_counts": {
+    "predicate_complements_grouped": 43535,
+    "subordinate_clause_domain_projected": 5675,
+    "leading_subject_lifted_to_clause": 5940,
+    "overt_verbal_projection": 688,
+    "nominalised_or_quoted_verbal_clause_projected": 1133
+  }
+}
