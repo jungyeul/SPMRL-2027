@@ -10,6 +10,7 @@ from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
 import argparse
+import gzip
 import json
 import re
 import shutil
@@ -102,7 +103,7 @@ class Plain(HTMLParser):
 def root_entry(filename):
     """Support root URLs when Pages serves the repository rather than docs/."""
     target = 'docs/' if filename == 'index.html' else 'docs/' + filename
-    title = TITLE if filename == 'index.html' else filename[:-5].capitalize() + ' guidelines'
+    title = TITLE if filename == 'index.html' else 'Data patches' if filename == 'data-patches.html' else filename[:-5].capitalize() + ' guidelines'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -366,9 +367,9 @@ class Builder:
         canonical = URL + ('' if filename == 'index.html' else filename)
         html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | SPMRL-2027</title><meta name="description" content="Penn-style SPMRL harmonisation guidelines, structural release v0.4. Original and harmonised analyses, label mappings, predicate–argument structures and sentence examples."><meta name="color-scheme" content="light"><link rel="canonical" href="{canonical}"><link rel="stylesheet" href="assets/guidelines.css"><script src="assets/guidelines.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="shell" aria-label="Main navigation"><a class="brand" href="index.html">SPMRL-2027</a><div class="nav-links"><a href="index.html#languages">Languages</a><a href="index.html#principles">Conversion principles</a><a href="index.html#search">Find a construction</a><a href="references.html">References</a><a href="{REPO}">GitHub</a></div></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="shell" aria-label="Main navigation"><a class="brand" href="index.html">SPMRL-2027</a><div class="nav-links"><a href="index.html#languages">Languages</a><a href="index.html#principles">Conversion principles</a><a href="index.html#search">Find a construction</a><a href="data-patches.html">Data patches</a><a href="references.html">References</a><a href="{REPO}">GitHub</a></div></nav></header>
 <div class="shell layout">{sidebar}<main id="main">{content}</main></div>
-<footer><div class="shell"><p>{TITLE} · Structural release v0.4</p><nav aria-label="Language guidelines">{language_nav}</nav><div class="footer-links"><a href="source/guidelines.tex" download>LaTeX source</a><a href="source/references.bib" download>BibTeX</a><a href="https://jungyeul.github.io/korean-treebanks/">Korean treebanks</a><a href="{REPO}">Code and reproduction</a></div></div></footer></body></html>'''
+<footer><div class="shell"><p>{TITLE} · Structural release v0.4</p><nav aria-label="Language guidelines">{language_nav}</nav><div class="footer-links"><a href="source/guidelines.tex" download>LaTeX source</a><a href="source/references.bib" download>BibTeX</a><a href="data-patches.html">Reconstruct the data</a><a href="https://jungyeul.github.io/korean-treebanks/">Korean treebanks</a><a href="{REPO}">Code and reproduction</a></div></div></footer></body></html>'''
         self.outputs[SITE/filename] = html
 
     def build(self):
@@ -392,23 +393,58 @@ class Builder:
             prev = LANGUAGES[n-2] if n > 1 else None
             nxt = LANGUAGES[n] if n < 8 else None
             neighbors = ''.join(f'<a href="{l.lower()}.html"><small>{direction}</small>{l}</a>' for l,direction in [(prev,'Previous language'),(nxt,'Next language')] if l)
+            if slug == 'korean':
+                content = '<aside class="release-note"><h2>Version scope</h2><p>The examples and counts below document structural release v0.4. The current Korean data patch adopts the newer aligned KAIST analysis, retaining native composite XPOS. Its verbal nominalisations can be S-OBJ over VP with NP-OBJ and a verbal head, rather than an automatic NP wrapper. See <a href="data-patches.html#versions">the patch version notes</a> before choosing a data or result version.</p></aside>' + content
             self.page(slug+'.html', lang+' conversion guidelines', f'<div class="entry-title"><p class="eyebrow">Language {n} / 8 · v0.4</p><h1>{lang}</h1><p class="subtitle">Original analyses and Penn-style conversion</p><p class="contrast-jump"><a href="#fig:contrast-{slug}">Compare original, structure-preserving SPMRL and Penn-style structure</a></p></div><article class="guideline">{content}</article><nav class="neighbors" aria-label="Other languages">{neighbors}</nav>', sidebar)
         cards = []
         for n,l in enumerate(LANGUAGES,1):
             count = sum(1 for f in self.figures if figure_key(f.group()).startswith(l.lower()+'-'))
             cards.append(f'<li><a href="{l.lower()}.html"><span class="language-number">0{n}</span><h3>{l}</h3><span>{count} complete paired examples<br>+ a three-way structural comparison</span></a></li>')
         items = ''.join(f'<li data-search="{escape(t["language"]+" "+t["title"]+" "+t["text"],quote=True)}"><a href="{t["url"]}"><span>{t["language"]} · {t["number"]}</span><strong>{escape(t["title"])}</strong></a></li>' for t in self.search)
-        home = f'''<section class="hero"><p class="eyebrow">Eight languages · Penn-style constituency harmonisation</p><h1>{TITLE}</h1><p class="lead">How source-specific phrase structures become a shared Penn-style representation, explained through their categories, grammatical functions and predicate–argument relations.</p><p class="release">Structural release <code>0.4-predicate-domains-v1</code></p><div class="hero-links"><a href="#languages">Read the language guidelines</a><a href="source/guidelines.tex" download>Download the LaTeX source</a></div></section>
+        home = f'''<section class="hero"><p class="eyebrow">Eight languages · Penn-style constituency harmonisation</p><h1>{TITLE}</h1><p class="lead">How source-specific phrase structures become a shared Penn-style representation, explained through their categories, grammatical functions and predicate–argument relations.</p><p class="release">Structural release <code>0.4-predicate-domains-v1</code></p><div class="hero-links"><a href="#languages">Read the language guidelines</a><a href="data-patches.html">Reconstruct the data</a><a href="source/guidelines.tex" download>Download the LaTeX source</a></div></section>
 <section class="home-section" id="languages"><h2>Language guidelines</h2><p>Each chapter compares original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation, with changed domains and attachments highlighted, followed by label mappings, full sentence examples and construction inventories.</p><ul class="language-grid">{''.join(cards)}</ul></section>
 <section class="home-section" id="principles"><h2>Scope and conversion principles</h2>{intro}</section>
 <section class="home-section" id="search"><h2>Find a construction</h2><form role="search"><label for="search-input">Search languages, phrase labels, constructions or examples</label><div class="search-field"><input id="search-input" type="search" name="q" placeholder="For example, NP-OBJ, copula, nominalisation" autocomplete="off"><button type="reset">Clear</button></div></form><p id="search-count" class="metadata" aria-live="polite">{len(self.search)} construction and inventory entries</p><p id="no-results" hidden>No matching entry. Try another phrase label or construction.</p><ul class="search-results">{items}</ul></section>'''
         self.page('index.html', TITLE, home)
         self.references()
-        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
+        self.data_patches()
+        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html','data-patches.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
         self.outputs[SITE/'guidelines-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2)+'\n'
         for filename in manifest['pages']:
             self.outputs[ROOT/filename] = root_entry(filename)
         return self.outputs
+
+    def data_patches(self):
+        payload = SITE/'data-patches'
+        checksums = {}
+        for line in (payload/'CHECKSUMS.sha256').read_text().splitlines():
+            checksum, relative = line.split('  ', 1)
+            path = (payload/relative).resolve()
+            assert path.is_relative_to(payload.resolve()) and path.is_file(), relative
+            assert sha256(path.read_bytes()).hexdigest() == checksum, relative
+            checksums[relative] = checksum
+        expected = {'README.md','LICENSING.md','apply_patches.py'} | {'patches/'+language.lower()+'.json.gz' for language in LANGUAGES}
+        assert set(checksums) == expected, 'Unexpected patch payload'
+        rows = []
+        total = 0
+        for language in LANGUAGES:
+            relative = 'patches/'+language.lower()+'.json.gz'
+            path = payload/relative
+            with gzip.open(path, 'rt', encoding='utf-8') as stream:
+                patch = json.load(stream)
+            assert patch['format'] == 'spmrl-structure-patch-1' and patch['language'] == language.lower()
+            assert [split['split'] for split in patch['splits']] == ['train','dev','test']
+            counts = [split['sentences'] for split in patch['splits']]
+            assert all(split['sentences'] == len(split['annotations']) for split in patch['splits'])
+            total += sum(counts)
+            rows.append('<tr><th scope="row">'+language+'</th>'+''.join('<td>'+format(value, ',')+'</td>' for value in counts)+'<td>'+format(path.stat().st_size/1_000_000, '.2f')+' MB</td><td><a href="data-patches/'+relative+'" download>Download patch</a></td></tr>')
+        assert total == 136644
+        body = f'''<div class="entry-title"><p class="eyebrow">Reconstruct from your existing SPMRL release</p><h1>Data patches</h1><p class="subtitle">Eight languages, 24 largest train/development/test files, 136,644 sentences</p></div>
+<section><h2>Apply the patches</h2><p>Obtain the original SPMRL release under its applicable terms. The patches take words exclusively from those original files and supply the revised phrase structure and native XPOS preterminals. Full corpus files and trained models are not distributed here.</p><p><a href="{REPO}/archive/refs/heads/main.zip">Download the repository ZIP</a> or clone the repository, then run from its root:</p><pre><code>python3 docs/data-patches/apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl</code></pre><p>Python 3.10 or later is sufficient. Add <code>--language korean</code>, for example, to apply one language. Original files are never overwritten. Source and reconstructed output hashes are checked.</p><p><a href="data-patches/README.md">Full application instructions</a> · <a href="data-patches/apply_patches.py" download>Application script</a> · <a href="data-patches/CHECKSUMS.sha256" download>Checksums</a></p></section>
+<section><h2>Language patches</h2><p>Hebrew and Swedish use their largest supplied 5,000-sentence training files. Each compressed patch contains labels, topology, placeholders and surface-serialization codes, without sentence strings or lexical terminals.</p><div class="table-frame" tabindex="0" role="region" aria-label="Patch downloads"><table><thead><tr><th>Language</th><th>Train</th><th>Dev</th><th>Test</th><th>Download size</th><th>Patch</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div></section>
+<section id="versions"><h2>Version scope</h2><p>The primary Penn-style target retains one outer TOP, overt terminal order and native XPOS. The Korean patch includes the newer aligned KAIST phrase analyses with composite XPOS. The other seven languages retain their structural v0.4 targets. These patches do not reconstruct the separate structure-preserving comparison.</p><p>The language guidelines preserve their documented v0.4 examples and construction counts. The newer Korean patch is identified by its exact target checksums; its full guideline examples and counts must be read with that version distinction. The patches reconstruct MRG tree files and do not supply joint dependency/morphology records or tokenizer-training files.</p><p>Previously measured results remain tied to their recorded tree hashes. Applying a patch does not update a trained model or establish a new score.</p></section>
+<section><h2>Rights and review copies</h2><p>Users must obtain the original corpora separately. Patches contain derived annotations; omitting words does not automatically settle redistribution rights. Read the <a href="data-patches/LICENSING.md">source-data terms note</a>.</p><p>This website and its GitHub repository identify their owner. For anonymous review, export the <code>docs/data-patches/</code> directory without Git metadata and share it through an anonymous channel. Retain required source attribution and licence notices.</p></section>'''
+        self.page('data-patches.html', 'Data patches', body)
 
     def references(self):
         bib = (SITE/'source/references.bib').read_text()
@@ -435,7 +471,7 @@ class Builder:
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--check', action='store_true')
-    ap.add_argument('--export', type=Path, help='Export only the static guidelines, preserving root and docs/ URLs')
+    ap.add_argument('--export', type=Path, help='Export the static guidelines and patch payload, preserving root and docs/ URLs')
     args = ap.parse_args()
     outputs = Builder().build()
     differences = []
@@ -453,11 +489,11 @@ def main():
             target = destination/path.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text)
-        for folder in ['assets', 'source']:
+        for folder in ['assets', 'source', 'data-patches']:
             shutil.copytree(SITE/folder, destination/'docs'/folder, dirs_exist_ok=True)
         for marker in [destination/'.nojekyll', destination/'docs/.nojekyll']:
             marker.write_text('')
-        print('Exported the static guidelines with both root and docs/ URLs.')
+        print('Exported static guidelines and data patches with both root and docs/ URLs.')
     manifest = json.loads(outputs[SITE/'guidelines-manifest.json'])
     print(('Checked' if args.check or args.export else 'Built')+f" {len(manifest['pages'])} guideline pages and root entries, {manifest['paired_figures']} paired figures, {manifest['comparison_figures']} three-way comparisons, {manifest['tables']} tables and {manifest['construction_entries']} construction entries.")
 

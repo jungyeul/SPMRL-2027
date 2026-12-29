@@ -2,7 +2,7 @@ name: Publish harmonisation guidelines
 on:
   push:
     branches: [main]
-    paths: ['docs/**', '*.html', '.nojekyll', 'scripts/*guideline*.py', '.github/workflows/guidelines-pages.yml']
+    paths: ['docs/**', '*.html', '.nojekyll', 'scripts/*guideline*.py', 'scripts/check_patch_release.py', '.github/workflows/guidelines-pages.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -20,6 +20,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - run: python scripts/check_patch_release.py
       - run: python scripts/build_guidelines.py --check
       - run: python scripts/check_guidelines.py
       - name: Assemble the static guidelines

@@ -22,7 +22,8 @@
     "korean.html",
     "polish.html",
     "swedish.html",
-    "references.html"
+    "references.html",
+    "data-patches.html"
   ],
   "figures": {
     "contrast-basque": {

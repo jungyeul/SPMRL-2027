@@ -28,6 +28,7 @@ spmrl-original/
 harmonised-ptb*/
 *.conllx
 *.conll09
+*.conll9
 *.xml
 *.jsonl
 *.toklabels
@@ -37,3 +38,14 @@ harmonised-ptb*/
 *.npz
 *.pkl
 .pytest_cache/
+
+# Generated guideline build products; preserve .tex, .bib and SVG sources.
+docs/source/*.aux
+docs/source/*.bbl
+docs/source/*.blg
+docs/source/*.fdb_latexmk
+docs/source/*.fls
+docs/source/*.out
+docs/source/*.pdf
+docs/source/*.synctex.gz
+docs/source/*.toc

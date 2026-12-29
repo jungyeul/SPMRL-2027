@@ -39,7 +39,7 @@ def main():
     assert manifest['source_sha256']==sha256(SOURCE.read_bytes()).hexdigest()
     assert manifest['languages']==LANGUAGES
     documents={name:Document((SITE/name).read_text()) for name in manifest['pages']}
-    assert len(documents)==10
+    assert len(documents)==11
     assert manifest['paired_figures']==30 and manifest['comparison_figures']==8 and manifest['comparison_images']==24
     assert len(manifest['figures'])==38
     for name, doc in documents.items():
@@ -60,7 +60,7 @@ def main():
             assert img.get('alt') and float(img['width'])>0 and float(img['height'])>0
     counts=Counter()
     for name,doc in documents.items():
-        if name not in {'index.html','references.html'}:
+        if name in {language.lower()+'.html' for language in LANGUAGES}:
             for tag in ['figure','table','img']:counts[tag]+=doc.tags[tag]
             counts['examples']+=sum(i.startswith('ex:') for i in doc.ids)
             counts['three_way']+=doc.classes['structural-contrast']
@@ -119,6 +119,6 @@ def main():
     assert len(expected_assets)==54
     assert len(list((SITE/'assets/trees').glob('*.svg')))==30
     assert len(list((SITE/'assets/contrasts').glob('*.svg')))==24
-    print(f'Checked 10 guideline pages and root entries; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
+    print(f'Checked 11 pages and root entries, including data patches; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
 
 if __name__=='__main__':main()
