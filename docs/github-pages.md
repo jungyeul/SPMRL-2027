@@ -14,7 +14,7 @@ These commands use only the standard library and do not train models. The source
 
 ## Preview
 
-From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/`. The root entry opens `docs/`. All root language URLs and their `docs/` counterparts are supported.
+From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/`. The root entry opens `docs/`. The [baseline page](baseline.html) is generated from `baseline.md`, with HTML navigation for both root and `docs/` URLs. The Markdown file remains available as a source download. All root language URLs and their `docs/` counterparts are supported.
 
 ## Anonymous website
 

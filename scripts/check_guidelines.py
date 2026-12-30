@@ -13,13 +13,14 @@ from build_guidelines import SITE, SOURCE, LANGUAGES, source_body, environments,
 class Document(HTMLParser):
     def __init__(self, text):
         super().__init__(convert_charrefs=True)
-        self.ids=[]; self.links=[]; self.images=[]; self.tags=Counter(); self.classes=Counter(); self.text=[]; self.rows=0; self.feed(text)
+        self.ids=[]; self.links=[]; self.images=[]; self.tags=Counter(); self.classes=Counter(); self.text=[]; self.rows=0; self.downloads=set(); self.feed(text)
     def handle_starttag(self, tag, attrs):
         a=dict(attrs); self.tags[tag]+=1; self.classes.update(a.get('class','').split())
         if 'id' in a:self.ids.append(a['id'])
         if tag in {'a','link','script','img'}:
             url=a.get('href',a.get('src'))
             if url:self.links.append(url)
+            if url and "download" in a:self.downloads.add(url)
         if tag=='img':self.images.append(a)
         assert not any(k.startswith('on') for k in a), 'Inline event handler'
     def handle_data(self, data): self.text.append(data)
@@ -39,7 +40,7 @@ def main():
     assert manifest['source_sha256']==sha256(SOURCE.read_bytes()).hexdigest()
     assert manifest['languages']==LANGUAGES
     documents={name:Document((SITE/name).read_text()) for name in manifest['pages']}
-    assert len(documents)==11
+    assert len(documents)==12
     assert manifest['paired_figures']==30 and manifest['comparison_figures']==8 and manifest['comparison_images']==24
     assert len(manifest['figures'])==38
     for name, doc in documents.items():
@@ -51,13 +52,27 @@ def main():
             if url.scheme or url.netloc:continue
             path=SITE / unquote(url.path or name)
             assert path.is_file(), ('Missing file',name,link)
-            assert path.resolve().is_relative_to(SITE.resolve()), ('Site escape',name,link)
+            boundary = SITE.parent if name == 'baseline.html' else SITE
+            assert path.resolve().is_relative_to(boundary.resolve()), ('Site escape',name,link)
             if url.fragment:
                 assert path.suffix=='.html'
                 target=documents[path.name]
                 assert unquote(url.fragment) in target.ids, ('Missing anchor',name,link)
         for img in doc.images:
             assert img.get('alt') and float(img['width'])>0 and float(img['height'])>0
+    baseline = documents['baseline.html']
+    source = (SITE/'baseline.md').read_text()
+    assert manifest['baseline_source_sha256'] == sha256(source.encode()).hexdigest()
+    assert baseline.tags['pre'] == source.count('```') // 2
+    assert baseline.tags['table'] == len(re.findall(r'^\|(?:[ :\-]+\|)+\s*$', source, re.M))
+    for title in re.findall(r'^## (.+)$', source, re.M):
+        ident = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')
+        assert ident in baseline.ids and title in baseline.text
+    for name,doc in documents.items():
+        assert 'baseline.html' in doc.links, ('Baseline navigation',name)
+        for link in doc.links:
+            if urlsplit(link).path == 'baseline.md':
+                assert name == 'baseline.html' and link in doc.downloads, ('Markdown navigation',name,link)
     counts=Counter()
     for name,doc in documents.items():
         if name in {language.lower()+'.html' for language in LANGUAGES}:
@@ -119,6 +134,6 @@ def main():
     assert len(expected_assets)==54
     assert len(list((SITE/'assets/trees').glob('*.svg')))==30
     assert len(list((SITE/'assets/contrasts').glob('*.svg')))==24
-    print(f'Checked 11 pages and root entries, including data patches; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
+    print(f'Checked 12 pages and root entries, including HTML baseline and data patches; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
 
 if __name__=='__main__':main()

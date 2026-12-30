@@ -23,8 +23,10 @@
     "polish.html",
     "swedish.html",
     "references.html",
-    "data-patches.html"
+    "data-patches.html",
+    "baseline.html"
   ],
+  "baseline_source_sha256": "b13cda3b7a4ae5458d4a4d4f7680a55d702156553efc26fa3b3a5aa86db25ae7",
   "figures": {
     "contrast-basque": {
       "kind": "three-way",

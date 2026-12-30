@@ -15,12 +15,13 @@ import json
 import re
 import shutil
 import xml.etree.ElementTree as ET
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / 'docs'
 SOURCE = SITE / 'source/guidelines.tex'
 TITLE = 'Harmonised Penn-style SPMRL'
-REPO = 'baseline.md'
+REPO = 'baseline.html'
 LANGUAGES = ['Basque', 'French', 'German', 'Hebrew', 'Hungarian', 'Korean', 'Polish', 'Swedish']
 CITATIONS = {
  'seddah-etal-2013-SPMRL': ('Seddah et al.', '2013'),
@@ -102,7 +103,7 @@ class Plain(HTMLParser):
 def root_entry(filename):
     """Support root URLs when Pages serves the repository rather than docs/."""
     target = 'docs/' if filename == 'index.html' else 'docs/' + filename
-    title = TITLE if filename == 'index.html' else 'Data patches' if filename == 'data-patches.html' else filename[:-5].capitalize() + ' guidelines'
+    title = TITLE if filename == 'index.html' else 'Data patches' if filename == 'data-patches.html' else 'Baseline and reproduction' if filename == 'baseline.html' else filename[:-5].capitalize() + ' guidelines'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -117,6 +118,84 @@ def root_entry(filename):
 </body>
 </html>
 '''
+
+
+def markdown_inline(text):
+    """Render the code and links used by the baseline's Markdown source."""
+    parts, last = [], 0
+    for token in re.finditer(r'`([^`]+)`|\[([^\]]+)\]\(([^)]+)\)', text):
+        parts.append(escape(text[last:token.start()]))
+        if token[1] is not None:
+            parts.append('<code>'+escape(token[1])+'</code>')
+        else:
+            parts.append('<a href="'+escape(token[3], quote=True)+'">'+escape(token[2])+'</a>')
+        last = token.end()
+    return ''.join(parts)+escape(text[last:])
+
+
+def baseline_content():
+    """Build static HTML from the existing baseline text without extra packages."""
+    lines = (SITE/'baseline.md').read_text().splitlines()
+    assert lines[0] == '# Baseline and reproduction'
+    parts, headings, index, section = [], [], 1, 'Baseline'
+    def cells(line):
+        return [cell.strip() for cell in line.strip().strip('|').split('|')]
+    while index < len(lines):
+        line = lines[index]
+        if not line.strip():
+            index += 1
+            continue
+        if line.startswith('```'):
+            language = line[3:].strip()
+            assert re.fullmatch(r'[a-z0-9_-]*', language)
+            index += 1
+            code = []
+            while index < len(lines) and lines[index] != '```':
+                code.append(lines[index]); index += 1
+            assert index < len(lines), 'Unclosed baseline code fence'
+            parts.append('<pre><code'+(' class="language-'+language+'"' if language else '')+'>'+escape('\n'.join(code)+'\n')+'</code></pre>')
+            index += 1
+            continue
+        if line.startswith('## '):
+            section = line[3:].strip()
+            anchor = re.sub(r'[^a-z0-9]+', '-', section.lower()).strip('-')
+            assert anchor not in [ident for ident, title in headings]
+            headings.append((anchor, section))
+            parts.append('<h2 id="'+anchor+'">'+escape(section)+'</h2>')
+            index += 1
+            continue
+        if line.startswith('|'):
+            header = cells(line)
+            assert index+1 < len(lines)
+            separator = cells(lines[index+1])
+            assert len(separator) == len(header) and all(re.fullmatch(r':?-+:?', c) for c in separator)
+            index += 2
+            rows = []
+            while index < len(lines) and lines[index].startswith('|'):
+                row = cells(lines[index]); assert len(row) == len(header)
+                rows.append('<tr><th scope="row">'+markdown_inline(row[0])+'</th>'+''.join('<td>'+markdown_inline(c)+'</td>' for c in row[1:])+'</tr>')
+                index += 1
+            parts.append('<div class="table-frame" tabindex="0" role="region" aria-label="'+escape(section, quote=True)+'"><table><thead><tr>'+''.join('<th scope="col">'+markdown_inline(c)+'</th>' for c in header)+'</tr></thead><tbody>'+''.join(rows)+'</tbody></table></div>')
+            continue
+        paragraph = []
+        while index < len(lines) and lines[index].strip() and not lines[index].startswith(('## ', '```', '|')):
+            paragraph.append(lines[index]); index += 1
+        parts.append('<p>'+markdown_inline(' '.join(paragraph))+'</p>')
+    return '\n'.join(parts), headings
+
+
+def baseline_dependencies():
+    """Include the linked configuration records in a standalone site export."""
+    paths = {SITE/'baseline.md'}
+    for match in re.finditer(r'\[[^\]]+\]\(([^)]+)\)', (SITE/'baseline.md').read_text()):
+        url = urlsplit(match[1])
+        if url.scheme or url.netloc:
+            continue
+        path = (SITE/unquote(url.path)).resolve()
+        assert path.is_relative_to(ROOT.resolve()) and path.is_file(), match[1]
+        if not path.is_relative_to(SITE.resolve()):
+            paths.add(path)
+    return sorted(paths)
 
 
 class Builder:
@@ -404,11 +483,19 @@ class Builder:
         self.page('index.html', TITLE, home)
         self.references()
         self.data_patches()
-        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html','data-patches.html'],'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
+        self.baseline()
+        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html','data-patches.html','baseline.html'],'baseline_source_sha256':sha256((SITE/'baseline.md').read_bytes()).hexdigest(),'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
         self.outputs[SITE/'guidelines-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2)+'\n'
         for filename in manifest['pages']:
             self.outputs[ROOT/filename] = root_entry(filename)
         return self.outputs
+
+    def baseline(self):
+        content, headings = baseline_content()
+        toc = ''.join('<li><a href="#'+ident+'">'+escape(title)+'</a></li>' for ident,title in headings)
+        sidebar = '<aside class="contents"><nav aria-label="On this page"><p class="eyebrow">Reproduction</p><h2>On this page</h2><ol>'+toc+'</ol><a class="source-link" href="index.html">All eight languages</a></nav></aside>'
+        title = '<div class="entry-title"><p class="eyebrow">Parser, training and evaluation</p><h1>Baseline and reproduction</h1><p class="metadata"><a href="baseline.md" download>Download the Markdown source</a></p></div>'
+        self.page('baseline.html', 'Baseline and reproduction', title+'<article class="guideline">'+content+'</article>', sidebar)
 
     def data_patches(self):
         payload = SITE/'data-patches'
@@ -485,6 +572,10 @@ def main():
             target = destination/path.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text)
+        for path in baseline_dependencies():
+            target = destination/path.relative_to(ROOT)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(path, target)
         for folder in ['assets', 'source', 'data-patches']:
             shutil.copytree(SITE/folder, destination/'docs'/folder, dirs_exist_ok=True)
         for marker in [destination/'.nojekyll', destination/'docs/.nojekyll']:

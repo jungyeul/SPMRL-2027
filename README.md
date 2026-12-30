@@ -1,6 +1,6 @@
 # Harmonised Penn-style SPMRL
 
-**[Read the complete harmonisation guidelines](docs/index.html)** · **[Reconstruct the data](docs/data-patches.html)** · **[Run the baseline](docs/baseline.md)**
+**[Read the complete harmonisation guidelines](docs/index.html)** · **[Reconstruct the data](docs/data-patches.html)** · **[Run the baseline](docs/baseline.html)**
 
 This review repository contains the complete eight-language guidelines, 54 tree figures, word-free structural patches, conversion methods, a task-specific Stanza parser, the bundled evaluation framework, exact configurations and reported result records. Full treebanks, model weights, complete predictions and machine-specific experiment records are excluded.
 
@@ -20,7 +20,7 @@ The [guidelines](docs/index.html) and patches describe structural release v0.4 f
 
 ## Baseline and results
 
-The [baseline instructions](docs/baseline.md) document a separate frozen Stanza POS tagger followed by a word/predicted-POS-pair, static, arity-specific non-binary bottom-up parser. The ordinary parser budget is seed 1111 and ten complete passes. Sentence, token, POS and constituency scores use the bundled `jp-preprocessing` and `jp-evalb` evaluation framework with shared alignment and punctuation retained.
+The [baseline instructions](docs/baseline.html) document a separate frozen Stanza POS tagger followed by a word/predicted-POS-pair, static, arity-specific non-binary bottom-up parser. The ordinary parser budget is seed 1111 and ten complete passes. Sentence, token, POS and constituency scores use the bundled `jp-preprocessing` and `jp-evalb` evaluation framework with shared alignment and punctuation retained.
 
 | Record | Scope |
 | --- | --- |
