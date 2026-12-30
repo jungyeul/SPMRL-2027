@@ -1,27 +1,48 @@
-# Harmonised Penn-style SPMRL guidelines
+# Harmonised Penn-style SPMRL
 
-**[Read the complete harmonisation guidelines](index.html)** · **[Get the reconstruction patches](data-patches.html)**
+**[Read the complete harmonisation guidelines](docs/index.html)** · **[Reconstruct the data](docs/data-patches.html)** · **[Run the baseline](docs/baseline.md)**
 
-This static review package contains all eight language chapters, 30 paired examples, eight three-way structural comparisons, 86 tables, 54 tree figures, the complete LaTeX guideline and its references. All guideline, figure and patch download links are relative to this package. The HTML pages can be opened locally through `index.html` or served by a static web host.
-
-The language chapters distinguish original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation. Scientific references and their exact citation keys are retained.
+This review repository contains the complete eight-language guidelines, 54 tree figures, word-free structural patches, conversion methods, a task-specific Stanza parser, the bundled evaluation framework, exact configurations and reported result records. Full treebanks, model weights, complete predictions and machine-specific experiment records are excluded.
 
 ## Reconstruct the data
 
-Obtain the original SPMRL release separately under its applicable terms. From this package root, run:
+Obtain the original SPMRL release separately under its applicable terms, then run from this repository's root:
 
 ```sh
-python3 data-patches/apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl
+python3 docs/data-patches/apply_patches.py --original /path/to/original-spmrl --output /path/to/penn-style-spmrl
 ```
 
-Python 3.10 or later is sufficient. Add `--language korean`, for example, for one language. The script verifies source and output hashes and refuses to overwrite different files. The [patch instructions](data-patches/README.md) document all eight largest train/development/test conditions, totalling 136,644 sentences. The [patch-only ZIP](data-patches.zip) is a convenient alternative download.
+Python 3.10 or later is sufficient. Add `--language korean`, for example, for one language. The eight patches reconstruct 24 largest train/development/test files: 136,644 sentences. Hebrew and Swedish use their largest supplied 5,000-sentence training files. Each target has one TOP root and native XPOS preterminals, including Korean composite XPOS. Words come exclusively from the supplied original files. The script checks source and output hashes and refuses to overwrite different files. See the [patch instructions](docs/data-patches/README.md).
 
-The eight annotation patches contain labels, topology, lexical placeholders and serialization codes. They contain no sentence strings or lexical terminals; words are recovered from the user's original files. Full datasets, trained models, complete predictions and parser source are not included. The selected example sentences in the guidelines are part of the explanatory documentation.
+## Guidelines and annotation scope
 
-## Version scope
+The [guidelines](docs/index.html) and patches describe structural release v0.4 for all eight languages. The chapters compare original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation through eight direct three-way comparisons, 30 complete sentence pairs and 86 tables. The patch payload reconstructs the primary Penn-style target; it does not reconstruct the separate structure-preserving comparison. Selected example sentences remain in the explanatory documentation. Exact source and output hashes identify the datasets.
 
-The guideline preserves the documented structural v0.4 examples and construction counts. The Korean patch includes newer aligned KAIST structures with native composite XPOS; the other seven patches retain the documented structural v0.4 targets. The [version notes](data-patches.html#versions) and exact output hashes distinguish these targets. This package does not reconstruct the separate structure-preserving comparison, and it does not change previously measured results.
+## Baseline and results
 
-## Integrity and rights
+The [baseline instructions](docs/baseline.md) document a separate frozen Stanza POS tagger followed by a word/predicted-POS-pair, static, arity-specific non-binary bottom-up parser. The ordinary parser budget is seed 1111 and ten complete passes. Sentence, token, POS and constituency scores use the bundled `jp-preprocessing` and `jp-evalb` evaluation framework with shared alignment and punctuation retained.
 
-`CHECKSUMS.sha256` records this package's files. `data-patches/CHECKSUMS.sha256` independently records its patch payload. The [rights note](data-patches/LICENSING.md) is retained. No additional rights in the source corpora are granted by this review copy.
+| Record | Scope |
+| --- | --- |
+| [Full baseline results](results/full.json) and [table](results/full-table.tex) | Historical v0.3 target identified in the result record |
+| [Structure-preserving results](results/alt-v2.json) and [table](results/alt-v2-table.tex) | Shared-label, source-structure comparison |
+| [Current structural patches](docs/data-patches/README.md) | Documented v0.4 Penn-style target |
+
+Recorded results remain tied to their dataset and checkpoint hashes. Changing packaging or supplying a different dataset does not establish a new score. Reproduction commands preserve each recorded condition's input-hash checks.
+
+## Repository contents
+
+| Location | Purpose |
+| --- | --- |
+| `docs/` | Guidelines, source document, figures and the single patch payload |
+| `harmonise_ptb.py`, `predicate_domains.py`, `harmonise_phrase_labels.py` | Conversion methods |
+| `baseline/`, `revisions/` | Preparation, parser training and evaluation |
+| `evaluation/`, `vendor/stanza/` | Bundled evaluators and task-specific Stanza source |
+| `configs/`, `results/`, `tests/` | Exact settings, recorded scores and checks |
+| `scripts/` | Reproducible site generation and validation |
+
+## Website and rights
+
+The root `index.html` opens the static guidelines in `docs/`. All guideline and patch links are relative. [Website instructions](docs/github-pages.md) explain previewing, rebuilding and publishing through an anonymous mirror. The repository/file view and the rendered website have different service URLs.
+
+Scientific citations, exact bibliography keys and required third-party notices are retained. See [licensing and attribution](LICENSING.md) and the [patch terms note](docs/data-patches/LICENSING.md). The patches supply derived annotations and do not grant additional rights in the source corpora.

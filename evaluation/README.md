@@ -1,11 +1,11 @@
 # Shared JP evaluation
 
-The pipeline bundles the scoring source from these two upstream repositories.
+The pipeline bundles the scoring sources identified by the following revisions. Owner-linked source locations are withheld in this review copy; original revision identities, source hashes and integration changes are retained.
 
 | File | Upstream revision |
 | --- | --- |
-| [jp_preprocessing.py](jp_preprocessing.py) | [jungyeul/jp-preprocessing at 3ea1542](https://github.com/jungyeul/jp-preprocessing/tree/3ea15424787c5e174958fd4a858408b3212ebe9d) |
-| [jp_evalb.py](jp_evalb.py) | [jungyeul/alignment-based-PARSEVAL at f82c4fc](https://github.com/jungyeul/alignment-based-PARSEVAL/tree/f82c4fc0e08fc5f597f379aeedcaee377b57495e) |
+| [jp_preprocessing.py](jp_preprocessing.py) | `3ea15424787c5e174958fd4a858408b3212ebe9d` |
+| [jp_evalb.py](jp_evalb.py) | `f82c4fc0e08fc5f597f379aeedcaee377b57495e` |
 
 UPSTREAM.json records the source file paths, upstream SHA-256 hashes, and local changes. Evaluation reports also record the hashes of the bundled sources.
 

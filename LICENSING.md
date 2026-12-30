@@ -12,4 +12,4 @@ A project-wide licence for the original conversion/application code and document
 
 ## Anonymous review
 
-This is the public project repository. Review copies should omit Git history, local build records and author-linked project URLs while retaining legally required attribution and licence notices. Removing words from patches does not itself anonymise this repository.
+This review snapshot omits the original Git history, local build records and author-linked project URLs. Legally required third-party attribution and licence notices are retained. The data patches contain lexical placeholders; selected linguistic examples remain in the guidelines.

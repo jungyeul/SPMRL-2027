@@ -6,6 +6,6 @@ The bibliography in [references.bib](../references.bib) reuses the exact preserv
 - Penn annotation: [Marcus et al. 1993](https://aclanthology.org/J93-2004/) (`marcus-etal-1993-building`) and [Bies et al. 1995 guidelines](https://catalog.ldc.upenn.edu/docs/LDC99T42/prsguid1.pdf) (`bies-EtAl:1995`). The multilingual target makes selective, explicit extensions and preserves native XPOS.
 - Stanza constituency architecture: [Bauer and Manning 2025](https://aclanthology.org/2025.iwpt-1.4/) (`bauer-manning-2025-high`). The task-specific Stanza source and [upstream license](../vendor/stanza/LICENSE) are retained.
 - Non-binary bottom-up transition system: [Fernández-González and Gómez-Rodríguez 2019](https://doi.org/10.1016/j.artint.2019.07.006) (`gonzalez-rodriguez-2019-faster`). The bundled source supplies the static-oracle implementation used for these experiments.
-- JP evaluation: [jp-preprocessing](https://github.com/jungyeul/jp-preprocessing) and [alignment-based PARSEVAL / jp-evalb](https://github.com/jungyeul/alignment-based-PARSEVAL). [UPSTREAM.json](../evaluation/UPSTREAM.json) pins their revisions and records integration changes.
+- JP evaluation: [jp-preprocessing](../evaluation/jp_preprocessing.py) and [alignment-based PARSEVAL / jp-evalb](../evaluation/jp_evalb.py). [UPSTREAM.json](../evaluation/UPSTREAM.json) pins their revisions and records integration changes.
 
 The source treebanks and their authors retain their respective annotations and terms. No original or derived corpus files are distributed by this Git repository.

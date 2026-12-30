@@ -1,40 +1,23 @@
 # Web guidelines
 
-The HTML guideline is published at **https://jungyeul.github.io/SPMRL-2027/** once GitHub Pages is enabled and these changes are pushed. It follows the reading/navigation approach of [Korean treebanks](https://jungyeul.github.io/korean-treebanks/), with English pages for all eight SPMRL languages.
+The [guidelines](index.html) contain all eight language chapters, 30 paired examples, eight three-way comparisons, 86 tables and 54 tree figures. Both the guidelines and the reconstruction patches describe structural release v0.4. The complete [LaTeX source](source/guidelines.tex) and [references](source/references.bib) retain their scientific content and exact citation keys.
 
-The preserved source is [source/guidelines.tex](source/guidelines.tex). This is the supplied structural **v0.4-predicate-domains-v1** guide, with eight direct original/structure-preserving SPMRL/Penn-style comparisons, 30 complete original/harmonised sentence pairs, 86 mapping/inventory/decision tables and 57 construction or inventory sections. The website preserves those guideline examples and counts. Its data-patches page separately identifies the newer aligned Korean target; earlier results are not relabeled. The structure-preserving SPMRL condition remains separate. Its source phrasal attachments are retained after declared annotation-layer projection and compatible redundant-unary normalisation.
-
-## Update the website
-
-1. Revise `docs/source/guidelines.tex`, preserving its citation keys and native XPOS conventions.
-2. For the eight three-way comparisons, update `docs/source/structural-contrast-notes.json` and the pinned example excerpts in `docs/source/structural-contrasts.json`, then run `python3 scripts/prepare_structural_contrasts.py`. This regenerates the inline comparison figures and preserves the original template. If a Forest figure changes, run `python3 scripts/render_guideline_trees.py`. This uses `latex` and `dvisvgm`, with koTeX and Forest installed. SVGs contain outlined glyphs and need no web fonts. The original LaTeX template remains unchanged; only the separate rendering wrapper selects the SVG driver and resolves panel letters.
-3. Run `python3 scripts/check_patch_release.py`, `python3 scripts/build_guidelines.py` and `python3 scripts/check_guidelines.py`.
-4. Commit the source, generated HTML, SVGs and any relevant changes together.
-
-HTML generation and validation use Python's standard library only. TeX is required only when changing diagrams. Every figure is linked to its exact source Forest hash. Web bracket transcriptions follow the displayed diagrams, including their romanisation and omission of inline features. No complete treebank files or trained models are included.
-
-## Preview locally
-
-From the repository root:
+## Rebuild and check
 
 ```sh
-python3 -m http.server 8000 --directory docs
+python3 scripts/check_patch_release.py
+python3 scripts/build_guidelines.py
+python3 scripts/check_guidelines.py
 ```
 
-Open `http://localhost:8000/`. The site also works by opening `docs/index.html` directly. Search, scrolling, SVG downloads and fit-to-width controls run locally; there are no analytics, external scripts or browser-side API calls. Without JavaScript, the full text, tables, tree figures and navigation remain available.
+These commands use only the standard library and do not train models. The source generator uses relative navigation and no owner-linked canonical URLs. Tree SVGs are preserved byte-for-byte; changing their Forest source requires the existing `latex` and `dvisvgm` rendering workflow. Do not copy LaTeX logs or other local build records into a review release.
 
-## Enable GitHub Pages
+## Preview
 
-In the repository's **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. Push the changes to `main`, or run **Publish harmonisation guidelines** from the Actions tab. The workflow validates the committed pages before publishing a static guidelines package to the project URL. The package retains the guideline pages under `docs/` and the root entry pages, so both URL forms work. It includes the single `docs/data-patches/` payload and excludes the repository README, results, compiled LaTeX products and development documentation. It does not train parsers or access dataset folders.
+From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/`. The root entry opens `docs/`. All root language URLs and their `docs/` counterparts are supported.
 
-If the existing Pages setting uses **Deploy from a branch** instead, select `main` and `/docs`; the committed site is also directly usable in that configuration. The workflow and repository-root deployment now use the same root-entry and `docs/` URL layout.
+## Anonymous website
 
-## If the homepage shows the repository README
+Upload this snapshot's files to the source repository used for review. In its GitHub Pages settings, use **Deploy from a branch**, **main**, **/(root)**. In Anonymous 4open, select the same branch and enable **GitHub Pages** and **Display images**. Refresh the mirror after updating its source. The `/r/` URL is the repository view; the `/w/` URL is the rendered website. Use the generated anonymous website address in the submission.
 
-The guidelines are `docs/index.html`. Publishing the repository root through Jekyll without a homepage can display the README and its development or experiment summaries. Those summaries are not part of the supplied guidelines.
-
-Publish `docs/` using the workflow above, or select **Deploy from a branch → main → /docs** in Pages settings. For an existing `main → /(root)` configuration, the root `index.html` opens `docs/` directly and `.nojekyll` keeps the files static. This entry point does not change the repository README, conversion rules, results or history.
-
-All eight language URLs and the references page also have small root entry pages. For example, `korean.html` opens `docs/korean.html` when Pages serves the repository root. Query strings and section anchors are preserved. These entries are generated by `scripts/build_guidelines.py`; the full guideline pages and shared graphics remain under `docs/`.
-
-To assemble the same static guideline and patch package locally, run `python3 scripts/build_guidelines.py --export /path/outside/the/repository`. The exported folder contains the guideline pages, their root entry pages, graphics, source document and patch payload; it excludes parser code, results and maintenance notes.
+Published references and necessary third-party notices remain present. Before sharing an updated mirror, inspect its live HTML, source downloads and archives; the hostname alone does not anonymise identifying contents.

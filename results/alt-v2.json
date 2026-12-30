@@ -1178,7 +1178,7 @@
     "protocol": "jp-shared-v2",
     "sources": {
       "jp_preprocessing.py": {
-        "repository": "https://github.com/jungyeul/jp-preprocessing",
+        "repository": "bundled jp-preprocessing source",
         "revision": "3ea15424787c5e174958fd4a858408b3212ebe9d",
         "source_file": "src/jp_algorithm.py",
         "upstream_sha256": "53c782695af974412b659b8e869a51caab57e524cfbba034a9c592da4c517129",
@@ -1190,7 +1190,7 @@
         "bundled_sha256": "529ea95bbd71982dc17f3b2794dae1661a7b1b62c9c104df6670499f0ac3b08d"
       },
       "jp_evalb.py": {
-        "repository": "https://github.com/jungyeul/alignment-based-PARSEVAL",
+        "repository": "bundled jp-evalb source",
         "revision": "f82c4fc0e08fc5f597f379aeedcaee377b57495e",
         "source_file": "jp-evalb.py",
         "upstream_sha256": "839af0f23d90c0e71265ad6a1316df423a849ec4170afede5618f96d0eaaa748",

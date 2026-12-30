@@ -20,12 +20,12 @@ The script verifies the exact original file hashes before applying a patch and v
 
 Each patch records phrase/preterminal labels, ordered tree topology, sentence order, source and target checksums, and a small surface-serialization code for each source terminal. Its lexical positions are placeholders. At application, the words are taken exclusively from the supplied original file. The serialization codes handle documented PTB bracket aliases and Unicode normalization; they do not supply new words.
 
-The target uses one outer `TOP`, retains overt terminal order and native XPOS preterminals, and includes the current aligned KAIST Korean phrase analyses with composite native XPOS. This package reconstructs the primary Penn-style target, not the structure-preserving comparison. It reconstructs the `.mrg` tree view; it does not supply the joint dependency, morphology, tokenizer-training files, or model weights.
+The target uses one outer `TOP`, retains overt terminal order and native XPOS preterminals, and follows the documented structural v0.4 analyses for all eight languages. Korean retains native composite XPOS. This package reconstructs the primary Penn-style target, not the structure-preserving comparison. It reconstructs the `.mrg` tree view; it does not supply the joint dependency, morphology, tokenizer-training files, or model weights.
 
 All 24 reconstructed files were checked byte-for-byte against the corresponding target files: 136,644 sentences across the eight languages. Checksum identities distinguish these targets from earlier reported experiment versions. Results from older tree versions should retain their original dataset identities until new evaluations complete.
 
 ## Review and rights
 
-The patch payload contains no explicit author names, local machine paths, or author-linked repositories. The public repository and website identify their owner. For anonymous review, export this directory without Git metadata and share that copy through an anonymous channel. Publicly available related material can still make a research project recognizable; file format alone does not guarantee anonymity. Required source attribution and licence obligations must not be removed to conceal identities.
+The patch payload uses lexical placeholders and relative source paths. Required source attribution and licence obligations are retained in this review copy. Selected sentence examples remain in the explanatory guidelines; complete corpora are obtained separately.
 
 Patches contain derived structural annotations. Omitting sentence text reduces source-text redistribution but does not automatically clear rights in the annotations. See `LICENSING.md`. Original data and generated outputs remain outside any source-code repository.

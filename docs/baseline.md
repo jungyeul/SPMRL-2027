@@ -66,7 +66,7 @@ Conversion and its 32 synthetic regression tests need only the standard library.
 
 ## Convert and prepare
 
-The commands below reproduce the recorded v0.3 condition. [Current structural patches](data-patches.html) reconstruct a later target, including revised Korean, and are not interchangeable with that historical input. The source/data hash checks are intentional; do not bypass them or relabel old scores.
+The commands below reproduce the recorded v0.3 condition. [Current structural patches](data-patches.html) reconstruct the documented v0.4 target, and are not interchangeable with that historical input. The source/data hash checks are intentional; do not bypass them or relabel old scores.
 
 Keep the original treebanks, existing harmonised release, upstream bundle, work folder, and outputs outside Git. If the existing v0.3 conversion is available, start directly with preparation; do not regenerate or move it.
 
