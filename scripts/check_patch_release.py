@@ -25,6 +25,8 @@ def main():
     assert set(expected) == required
     assert {path.relative_to(PAYLOAD).as_posix() for path in PAYLOAD.rglob('*') if path.is_file()} == required | {'CHECKSUMS.sha256'}
     application = runpy.run_path(str(PAYLOAD/'apply_patches.py'), run_name='patch_release_check')
+    release = json.loads((ROOT/'configs/predicate-domains-v1.json').read_text())
+    assert release['version'] == '0.4-predicate-domains-v1'
     total_sentences = 0
     total_terminals = 0
     for language in LANGUAGES:
@@ -33,12 +35,16 @@ def main():
         with gzip.open(path, 'rt', encoding='utf-8') as stream:
             patch = json.load(stream)
         assert patch['format'] == 'spmrl-structure-patch-1' and patch['language'] == language
+        assert patch['dataset_version'] == release['version']
         assert patch['preterminals'] == 'native XPOS' and patch['root'] == 'TOP'
         assert [row['split'] for row in patch['splits']] == ['train','dev','test']
         for split in patch['splits']:
             assert split['sentences'] == len(split['annotations'])
             assert all(re.fullmatch('[0-9a-f]{64}', split[key]) for key in ['source_sha256','target_sha256'])
             assert split['target'] == language+'/'+split['split']+'.mrg'
+            retained = release['files'][language+'/'+split['split']]
+            assert split['target_sha256'] == retained['sha256'], ('Different annotation target',language,split['split'])
+            assert split['sentences'] == retained['sentences']
             assert not Path(split['source']).is_absolute() and '..' not in Path(split['source']).parts
             for shape, variants in split['annotations']:
                 tree = application['parse_tree'](shape)

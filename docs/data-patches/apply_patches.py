@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import unicodedata
 
+DATASET_VERSION = '0.4-predicate-domains-v1'
 LANGUAGES = ('basque', 'french', 'german', 'hebrew', 'hungarian', 'korean', 'polish', 'swedish')
 ALIASES = {'-LRB-':'(', '-RRB-':')', '-LSB-':'[', '-RSB-':']', '-LCB-':'{', '-RCB-':'}'}
 ESCAPES = {value:key for key,value in ALIASES.items()}
@@ -108,6 +109,8 @@ def apply_language(patch_path, original, output):
         patch = json.load(stream)
     if patch['format'] != 'spmrl-structure-patch-1' or patch['language'] not in LANGUAGES:
         raise ValueError('Unsupported patch format or language')
+    if patch.get('dataset_version') != DATASET_VERSION:
+        raise ValueError('Patch annotation version differs; use the complete Penn-style v0.4 patch package')
     report = []
     for split in patch['splits']:
         source = (original / split['source']).resolve()

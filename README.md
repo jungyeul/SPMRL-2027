@@ -16,7 +16,7 @@ Python 3.10 or later is sufficient. Add `--language korean`, for example, for on
 
 ## Guidelines and annotation scope
 
-The [guidelines](docs/index.html) and patches describe structural release v0.4 for all eight languages. The chapters compare original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation through eight direct three-way comparisons, 30 complete sentence pairs and 86 tables. The patch payload reconstructs the primary Penn-style target; it does not reconstruct the separate structure-preserving comparison. Selected example sentences remain in the explanatory documentation. Exact source and output hashes identify the datasets.
+The [guidelines](docs/index.html) and patches describe structural release v0.4 for all eight languages. Patch metadata is pinned to `0.4-predicate-domains-v1`, and the release checker verifies the exact output hashes against that retained release. The chapters compare original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation through eight direct three-way comparisons, 30 complete sentence pairs and 86 tables. The patch payload reconstructs the primary Penn-style target; it does not reconstruct the separate structure-preserving comparison. Selected example sentences remain in the explanatory documentation. Exact source and output hashes identify the datasets.
 
 ## Baseline and results
 

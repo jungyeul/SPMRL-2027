@@ -14,7 +14,7 @@ python3 apply_patches.py --original /path/to/original-spmrl --output /path/to/pe
 
 To reconstruct one language, add `--language korean`, for example. All three largest train/development/test files are reconstructed for each language. Hebrew and Swedish use the supplied 5,000-sentence training files as their largest training conditions. Outputs are written as `LANGUAGE/train.mrg`, `LANGUAGE/dev.mrg`, and `LANGUAGE/test.mrg`.
 
-The script verifies the exact original file hashes before applying a patch and verifies the final output hashes. It never overwrites original files or an existing different output. The original SPMRL files must be obtained separately under their applicable access and licence terms.
+The script verifies the exact original file hashes before applying a patch and verifies the final output hashes. Each patch is explicitly pinned to `0.4-predicate-domains-v1`; use the application script and patches from the same package. The release checker also compares all 24 output hashes with `configs/predicate-domains-v1.json`. It never overwrites original files or an existing different output. The original SPMRL files must be obtained separately under their applicable access and licence terms.
 
 ## Annotation content
 
