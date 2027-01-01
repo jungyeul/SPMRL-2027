@@ -3,6 +3,7 @@ from pathlib import Path
 from collections import defaultdict,Counter
 import argparse,shutil
 from baseline.paths import ROOT,outside_repository,read,assets,upstream_paths,verify_runtime_source
+from baseline.release import verify_release_inputs
 from pretrained_common import LANGUAGES,digest,write,predict_pos,runtime_versions
 
 def main():
@@ -13,8 +14,7 @@ def main():
  args=p.parse_args();data=args.data.expanduser().resolve();up=args.upstream.expanduser().resolve();work=outside_repository(args.work)
  if work.exists():p.error('Work directory already exists; choose a new external directory')
  if work.is_relative_to(data) or data.is_relative_to(work):p.error('Work and source data must be separate')
- verify_runtime_source();manifest=read(data/'manifest.json')
- if manifest['version']!='0.3-paper-aligned-review-candidate':p.error('Reported baseline requires harmonised release v0.3')
+ verify_runtime_source();manifest=verify_release_inputs(data,args.languages)
  import torch
  from stanza.models.constituency import tree_reader
  from stanza.models.constituency.transition_sequence import build_sequence
@@ -30,9 +30,9 @@ def main():
   d=dict(pos_checkpoint_sha256=digest(pos/'best.pt'),tokenizer_checkpoint_sha256=digest(tokenize),splits={})
   model=pretrain=None;a=assets(up,language)
   for split in ('train','dev','test'):
-   release_split=split if language+'/'+split in manifest['files'] else 'train5k'
-   r=manifest['files'][language+'/'+release_split];source=data/language/Path(r['target']).name
-   if digest(source)!=r['target_sha256']:raise ValueError('Changed release file: '+str(source))
+   release_split=split
+   r=manifest['files'][language+'/'+split];source=data/r['target']
+   if digest(source)!=r['sha256']:raise ValueError('Changed release file: '+str(source))
    gold=work/'data/full'/language/(split+'.mrg');gold.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source,gold)
    trees=tree_reader.read_tree_file(str(gold));cache=defaultdict(set)
    cachepath=up/'inputs/gold-boundaries'/language/(split+'.predicted.jsonl')
@@ -60,7 +60,7 @@ def main():
      for action in build_sequence(tagged,TransitionScheme.BOTTOM_UP):
       if isinstance(action,Reduce):actions[str(action)]+=1;maxarity=max(maxarity,action.arity)
      tokens+=len(tags);out.write(str(tagged)+'\n');rows.write(json.dumps(dict(id=f'{language}-{split}-{i:05d}',tokens=list(zip(tree.leaf_labels(),tags))),ensure_ascii=False)+'\n')
-   d['splits'][split]=dict(sentences=len(trees),tokens=tokens,gold_sha256=digest(gold),release_sha256=r['target_sha256'],source_release_split=release_split,cached_pos_reused_sentences=len(trees)-len(missing),new_frozen_pos_predictions=len(missing),predicted_mrg_sha256=digest(dest/(split+'.predicted.mrg')),predicted_jsonl_sha256=digest(dest/(split+'.predicted.jsonl')),max_arity=maxarity,unique_reduce_actions=len(actions))
+   d['splits'][split]=dict(sentences=len(trees),tokens=tokens,gold_sha256=digest(gold),release_sha256=r['sha256'],source_release_split=release_split,cached_pos_reused_sentences=len(trees)-len(missing),new_frozen_pos_predictions=len(missing),predicted_mrg_sha256=digest(dest/(split+'.predicted.mrg')),predicted_jsonl_sha256=digest(dest/(split+'.predicted.jsonl')),max_arity=maxarity,unique_reduce_actions=len(actions))
    print(language,split,len(trees),'sentences;',len(missing),'fresh frozen-POS predictions',flush=True)
   report['languages'][language]=d;write(work/'preparation.json',report)
   del model,pretrain

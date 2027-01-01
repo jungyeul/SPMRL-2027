@@ -25,6 +25,8 @@ jobs:
       - run: python scripts/check_guidelines.py
       - run: python scripts/check_structural_validation.py
       - run: python scripts/check_validation_pages.py
+      - run: python -m unittest discover -s tests -p test_results.py
+      - run: python -m unittest discover -s tests -p test_release_identity.py
       - name: Assemble the static guidelines
         run: python scripts/build_guidelines.py --export "${{ runner.temp }}/spmrl-guidelines-site"
       - uses: actions/configure-pages@v5

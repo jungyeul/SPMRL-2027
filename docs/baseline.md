@@ -66,17 +66,16 @@ Conversion and its 32 synthetic regression tests need only the standard library.
 
 ## Convert and prepare
 
-The commands below reproduce the recorded v0.3 condition. [Current structural patches](data-patches.html) reconstruct the documented v0.4 target, and are not interchangeable with that historical input. The source/data hash checks are intentional; do not bypass them or relabel old scores.
-
-Keep the original treebanks, existing harmonised release, upstream bundle, work folder, and outputs outside Git. If the existing v0.3 conversion is available, start directly with preparation; do not regenerate or move it.
+The commands below use the retained v0.4 target reconstructed by the [structural patches](data-patches.html). Keep the original data, reconstructed trees, declared frozen upstream models, work folder and outputs outside Git. Preparation checks every selected split against the exact release hashes before loading models.
 
 ```sh
-python harmonise_ptb.py --source /path/to/spmrl-original --output /path/to/new-harmonised-v0.3
-python -m baseline.prepare --data /path/to/existing-harmonised-v0.3 \
+python3 docs/data-patches/apply_patches.py \
+  --original /path/to/original-spmrl --output /outside-repository/penn-v04
+python -m baseline.prepare --data /outside-repository/penn-v04 \
   --upstream /path/to/shared-spmrl-upstream --work /path/to/new-experiment
 ```
 
-The converter refuses an existing destination. It expects the original SPMRL gold PTB folders and uses original gold CoNLL relations for selected Hungarian/Polish functions. Preparation verifies release hashes, selects the largest training split, reuses unambiguous cached POS predictions, and runs only frozen POS inference for additional sentences or ambiguous cache entries. No supplied gold POS enters that inference. The full sets include three Hungarian and one Swedish training sentences absent from the earlier aligned upstream training corpus.
+The patch application verifies original and target hashes and refuses to overwrite different files. Preparation verifies retained v0.4 release hashes, selects the largest training split, reuses unambiguous cached POS predictions, and runs only frozen POS inference for additional sentences or ambiguous cache entries. No supplied gold POS enters that inference. The full sets include three Hungarian and one Swedish training sentences absent from the earlier aligned upstream training corpus.
 
 ## Train and evaluate all eight languages
 
@@ -114,4 +113,4 @@ python -m unittest discover -s tests -v
 python -m baseline.check_sources
 ```
 
-The reported scores are in [full.json](../results/full.json). No training is launched by the checks.
+The main-paper scores are in [full-v04.json](../results/full-v04.json), with the [table](../results/full-v04-table.tex) and [verification record](../results/full-v04-verification.json). The manifest contains measured score counts and checkpoint identities for all eight languages. Recorded parser-input byte hashes and released file hashes are both preserved; their complete tree identities were verified under terminal NFC and PTB bracket-alias normalization without changing phrase labels, functions, POS or structure. No training is launched by the checks.

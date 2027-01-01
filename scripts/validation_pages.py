@@ -235,5 +235,6 @@ def validation_dependencies(root):
     paths.add(root/'validation/profiles.json')
     paths.update(p for p in (root/'validation/reports').glob('*') if p.is_file())
     manifest=json.loads((root/'validation/reports/manifest.json').read_text())
-    paths.update(root/p for p in manifest['existing_parsing_results_sha256'])
+    paths.update(root/p for p in manifest['existing_parsing_results_sha256'] if (root/p).is_file())
+    paths.update((root/'results').glob('full-v04*'))
     return sorted(paths)

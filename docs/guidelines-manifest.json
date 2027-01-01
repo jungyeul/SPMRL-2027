@@ -78,7 +78,7 @@
       "validation/reports/swedish.md": "9161aa468838521635ee569e4f8bd8741f37c6a30dddf18e23002f64ed4142d8"
     }
   },
-  "baseline_source_sha256": "b13cda3b7a4ae5458d4a4d4f7680a55d702156553efc26fa3b3a5aa86db25ae7",
+  "baseline_source_sha256": "15bb26b5e26a68ae715e6df597e4be981dc5fc2f1a1cfe1d81f4bacd408d81bb",
   "figures": {
     "contrast-basque": {
       "kind": "three-way",

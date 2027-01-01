@@ -42,6 +42,7 @@ def main():
  p.add_argument('--seed',type=int,default=1111);p.add_argument('--device',default='cuda:0')
  args=p.parse_args();lang=args.language;BASE=outside_repository(args.work);SHARED=args.upstream.expanduser().resolve();verify_runtime_source()
  preflight=read(preparation_file(BASE));assert preflight.get('seed',1111)==args.seed,'Prepared inputs use a different seed'
+ assert preflight['dataset_version']=='0.4-predicate-domains-v1','Prepared inputs are not retained v0.4'
  assert lang in preflight['languages'],'Language preparation not complete'
  d=preflight['languages'][lang]
  for split,row in d['splits'].items():

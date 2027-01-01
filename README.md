@@ -24,11 +24,11 @@ The [baseline instructions](docs/baseline.html) document a separate frozen Stanz
 
 | Record | Scope |
 | --- | --- |
-| [Full baseline results](results/full.json) and [table](results/full-table.tex) | Historical v0.3 target identified in the result record |
+| [Full v0.4 baseline results](results/full-v04.json), [table](results/full-v04-table.tex) and [verification](results/full-v04-verification.json) | Main-paper Penn-style target, pinned to retained v0.4 |
 | [Structure-preserving results](results/alt-v2.json) and [table](results/alt-v2-table.tex) | Shared-label, source-structure comparison |
 | [Current structural patches](docs/data-patches/README.md) | Documented v0.4 Penn-style target |
 
-Recorded results remain tied to their dataset and checkpoint hashes. Changing packaging or supplying a different dataset does not establish a new score. Reproduction commands preserve each recorded condition's input-hash checks.
+The primary result manifest contains the measured counts for all 56 main-table cells, selected checkpoint hashes, and the identities of all 24 released and recorded input files. Where byte hashes differ, complete trees were verified identical after terminal NFC and PTB bracket-alias normalization; phrase labels, functions, POS and structure are preserved. Recorded results remain tied to their dataset and checkpoint hashes. Changing packaging or supplying a different dataset does not establish a new score. Reproduction commands preserve each recorded condition's input-hash checks.
 
 ## Automatic structural validation
 

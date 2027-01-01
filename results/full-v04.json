@@ -1,0 +1,1372 @@
+{
+  "format": "spmrl-results-1",
+  "dataset_version": "0.4-predicate-domains-v1",
+  "training_condition": "full pretrained word/predicted-XPOS-pair static arity-specific non-binary bottom-up",
+  "seed": 1111,
+  "complete_passes": 10,
+  "columns": [
+    "raw_sentence",
+    "raw_token",
+    "raw_pos",
+    "raw_constituency",
+    "gold_boundary_pos",
+    "gold_boundary_constituency",
+    "gold_pos_constituency"
+  ],
+  "data_release": {
+    "configuration": "configs/predicate-domains-v1.json",
+    "sha256": "9a65808024b15434689e12858629ace36501ae2db1e1030c1fcc7b47ca646cbf"
+  },
+  "input_identity_policy": "Retain exact released-file and recorded training-file hashes. Where byte hashes differ, compare the complete ordered trees after NFC normalization and interpretation of the six PTB bracket aliases in terminals only. All phrase labels, functions, POS and tree structure must remain identical.",
+  "evaluation": {
+    "sentence": "jp-preprocessing; complete aligned sentence spans",
+    "token": "jp-preprocessing; one-to-one aligned terminal spans",
+    "pos": "jp-evalb; one-to-one aligned native XPOS; punctuation retained",
+    "constituency": "jp-evalb; labeled aligned spans with multiset matching; technical roots and POS excluded; function suffixes omitted; punctuation retained"
+  },
+  "languages": {
+    "basque": {
+      "percent": {
+        "raw_sentence": 100.0,
+        "raw_token": 100.0,
+        "raw_pos": 97.1196648337261,
+        "raw_constituency": 85.59945400773489,
+        "gold_boundary_pos": 97.1196648337261,
+        "gold_boundary_constituency": 85.59945400773489,
+        "gold_pos_constituency": 87.14567227527664
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11127,
+            "precision": 0.971196648337261,
+            "recall": 0.971196648337261,
+            "f1": 0.971196648337261,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13234,
+            "matched": 11288,
+            "precision": 0.8529545111077528,
+            "recall": 0.8590563165905631,
+            "f1": 0.8559945400773489,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11127,
+            "precision": 0.971196648337261,
+            "recall": 0.971196648337261,
+            "f1": 0.971196648337261,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13234,
+            "matched": 11288,
+            "precision": 0.8529545111077528,
+            "recall": 0.8590563165905631,
+            "f1": 0.8559945400773489,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 946,
+            "system": 946,
+            "matched": 946,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 11457,
+            "system": 11457,
+            "matched": 11457,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 13140,
+            "system": 13248,
+            "matched": 11498,
+            "precision": 0.8679045893719807,
+            "recall": 0.8750380517503805,
+            "f1": 0.8714567227527664,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "c92d8aca5720acb853ead46720470935ad741b6ff52f97b089f9c81838f115b1",
+        "pos": "f846be9dde848cc2442c5c8bcbe84964c1f462810abc8414bd672708d97d63a4",
+        "parser": "c95f86ea53085b68fb506b66a792ec43767050c71d7357c842753f3766e291c9"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 9,
+        "best_dev_f1": 86.05430459428142,
+        "train_sentences": 7577,
+        "tree_presentations": 75770
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "af66649951d43c87c77e16fca9b7d4fb286ceda227f7fee04875bb57ad9ab03c",
+          "recorded_input_sha256": "eb6b9c37b7e5540342b38a15d039c981dafa93f74b1ce60599137c23a50ff5b1",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "d310eb36ef28baa3c380e166d608a76c9b1ee99f5be5c527f79f06599a6bcde6"
+        },
+        "dev": {
+          "released_sha256": "005b54c0b7adbcc56ad9e45d3588f0858406d62c66c31761431dbf608ccb6589",
+          "recorded_input_sha256": "005b54c0b7adbcc56ad9e45d3588f0858406d62c66c31761431dbf608ccb6589",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "cd1db13cef5b7f675aee25aceaa6be6ba4daaa463d60d72c8c8d94feb9093222",
+          "recorded_input_sha256": "cd1db13cef5b7f675aee25aceaa6be6ba4daaa463d60d72c8c8d94feb9093222",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "709860f0c576787e442963b65bfd87e14523e1209fb5ef4e0fd364c04bfbe06d",
+        "dev": "455ca392dfcbcf52d51a53d361311afaab8cdce7deb8d9ace9adf2627bd289ef",
+        "test": "0aff39678202005d3d0cee8be85916c0b81fee6edd8dd332eb93c9bd436d8efe"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "0b2d1d02abf498d603818571df8354fba72e13099e394cc8a0ddc4e35bfd4128",
+        "training_record_sha256": "1b408d49fcc46f16b0bedcda05e8637fcb99fabac818e31f330f848aec554b0a"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 946
+    },
+    "french": {
+      "percent": {
+        "raw_sentence": 93.73003194888179,
+        "raw_token": 99.93020055706603,
+        "raw_pos": 98.2909107830168,
+        "raw_constituency": 86.14808731689617,
+        "gold_boundary_pos": 98.3394490533929,
+        "gold_boundary_constituency": 86.61502947517027,
+        "gold_pos_constituency": 86.7772615833707
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2467,
+            "matched": 2347,
+            "precision": 0.9513579246047832,
+            "recall": 0.9236521054702873,
+            "f1": 0.9373003194888179,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75215,
+            "matched": 75163,
+            "precision": 0.9993086485408496,
+            "recall": 0.9992953626887896,
+            "f1": 0.9993020055706603,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75215,
+            "matched": 73930,
+            "precision": 0.9829156418267633,
+            "recall": 0.9829025739204424,
+            "f1": 0.9829091078301679,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 52528,
+            "system": 52194,
+            "matched": 45108,
+            "precision": 0.8642372686515691,
+            "recall": 0.8587420042643923,
+            "f1": 0.8614808731689616,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2541,
+            "matched": 2541,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 73967,
+            "precision": 0.9833944905339289,
+            "recall": 0.9833944905339289,
+            "f1": 0.9833944905339289,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 52528,
+            "system": 52306,
+            "matched": 45401,
+            "precision": 0.8679883760945207,
+            "recall": 0.8643199817240329,
+            "f1": 0.8661502947517027,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 2541,
+            "system": 2541,
+            "matched": 2541,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 75216,
+            "system": 75216,
+            "matched": 75216,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 52528,
+            "system": 52299,
+            "matched": 45483,
+            "precision": 0.8696724602764871,
+            "recall": 0.865881053914103,
+            "f1": 0.867772615833707,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "d87c40f04b2a9c40a995c0d5eec32b2cb85abce2f48bd21736e9d4dc3a2130a3",
+        "pos": "835a01cca1914cb72c0005850fcba02ecd761ac877634b9edec3e2b10a748d5e",
+        "parser": "ce02a78b066265b9e6c1172ddf692715f26db45c706f6eea16211065416b7c7c"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 6,
+        "best_dev_f1": 86.62842339008142,
+        "train_sentences": 14759,
+        "tree_presentations": 147590
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "87c288473d98e07b807db8ead4e85d1bee7ac0520d76f87f15a42884b8d0e669",
+          "recorded_input_sha256": "13a2523a665c056c23ce5090f9a19419fc853219fbb2a1ebd32d632795840d23",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "0ce75ace2869e8f3c949cd1027dc9a3233c9487a17361c01af74e1ad48a996d2"
+        },
+        "dev": {
+          "released_sha256": "be3c8b09d833f81045e5665de5d7248284ef17213662af205f3e13bf724b8bc2",
+          "recorded_input_sha256": "f06274a5521816cdd6a767a5d6a99c64680da040dbf0abb528076899ceea2c4d",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "e30fda5fe6940c54af31692227f9cecbcbcf2942ddf354e1a0410d98f6a2fc4b"
+        },
+        "test": {
+          "released_sha256": "2aab5fa3b75eb5babb9d62a1f7bb7af232815f3e6b6ac4c22829df2229642dd7",
+          "recorded_input_sha256": "2200c8bcf24d337ea917f1a6a222103d7fa73d1cc08e480b0c08cb8f97dce912",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "849b20d6a12110eb8f2ecbdae14fdd90c18c52c8ae8f1f8a5255bf8d4363db48"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "d507297188459152ce5f6682698dd1dbb5abea2aae55fe4aa1fb42e981b187bb",
+        "dev": "931af1a8f69235713242e046ead4198dbe2283c2cf40c4aaa59e8661ccf672d6",
+        "test": "5bcf17be10abaa5424145b1566ff1f50e78fabcf227212164c7a6abf7c62f331"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "aa20386050bd14dc48d795ab8aee7c79cee48116016750a63709947bb8ac3373",
+        "training_record_sha256": "5ab54c02f1343f79957b08605dcb3833be8c984393960436fc3d243ee4b6b44c"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 2541
+    },
+    "german": {
+      "percent": {
+        "raw_sentence": 89.4315533488702,
+        "raw_token": 99.9706540877769,
+        "raw_pos": 98.92724387539943,
+        "raw_constituency": 91.71800828199171,
+        "gold_boundary_pos": 98.95330637798357,
+        "gold_boundary_constituency": 92.53104492680464,
+        "gold_pos_constituency": 92.6057546693589
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 5000,
+            "system": 4869,
+            "matched": 4413,
+            "precision": 0.9063462723351817,
+            "recall": 0.8826,
+            "f1": 0.894315533488702,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92008,
+            "matched": 91979,
+            "precision": 0.9996848100165203,
+            "recall": 0.9997282726837964,
+            "f1": 0.9997065408777689,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92008,
+            "matched": 91019,
+            "precision": 0.9892509347013303,
+            "recall": 0.9892939437415764,
+            "f1": 0.9892724387539943,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49691,
+            "system": 49319,
+            "matched": 45405,
+            "precision": 0.9206391046047162,
+            "recall": 0.9137469561892496,
+            "f1": 0.9171800828199171,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 5000,
+            "system": 5000,
+            "matched": 5000,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 91041,
+            "precision": 0.9895330637798356,
+            "recall": 0.9895330637798356,
+            "f1": 0.9895330637798356,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49691,
+            "system": 49359,
+            "matched": 45826,
+            "precision": 0.9284223748455196,
+            "recall": 0.9222193153689803,
+            "f1": 0.9253104492680464,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 5000,
+            "system": 5000,
+            "matched": 5000,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 92004,
+            "system": 92004,
+            "matched": 92004,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 49691,
+            "system": 49359,
+            "matched": 45863,
+            "precision": 0.9291719848457222,
+            "recall": 0.9229639170071039,
+            "f1": 0.9260575466935891,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "cd799374c77f1f5f97921a287deec7972059e904f194439b38547d1be68f3b42",
+        "pos": "61294583e70bc710d1a6876b761d064f87fc9abc5fa5d2c01490bf8f4d15f8cb",
+        "parser": "7db73b097e026ad0d33ac84fa9d61471b09ccd6dd0d516e99b768c4f63e1dc9e"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 5,
+        "best_dev_f1": 94.77158574503707,
+        "train_sentences": 40472,
+        "tree_presentations": 404720
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "c24d8179165973899223a1200d5c06f592806791d881aef816b46be0a2edd902",
+          "recorded_input_sha256": "c24d8179165973899223a1200d5c06f592806791d881aef816b46be0a2edd902",
+          "equivalence": "byte-identical"
+        },
+        "dev": {
+          "released_sha256": "bf24952e7f9010c41c70e1e793acb6f9d7572fc3a71ed099b06ca317408a600c",
+          "recorded_input_sha256": "bf24952e7f9010c41c70e1e793acb6f9d7572fc3a71ed099b06ca317408a600c",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "f942cafce39f14758bf6797256d10cfef74c91fc3a4edf26cad6cf5620a2526c",
+          "recorded_input_sha256": "f942cafce39f14758bf6797256d10cfef74c91fc3a4edf26cad6cf5620a2526c",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "771ee745eb0cb3505e135655382341d377da0b4c19e6f3f536ee1b4835db2d79",
+        "dev": "8fe06a1dcdc38dd28655890109466a9cb5c00cd12f1b68c98afae8308db9bbb8",
+        "test": "2fa0192b34f8ea81de11469687c945be28fff457937d64dab7f3f03f8eef43b4"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "1bb1fa13e9ed6d821d1f8a1d383394fc35106c783b04c76e61ae714d3cb99e94",
+        "training_record_sha256": "86b879e6de7e58a3add42af294c4ef56fe80db06756460770492f1fafe638da7"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 5000
+    },
+    "hebrew": {
+      "percent": {
+        "raw_sentence": 98.88579387186628,
+        "raw_token": 99.94412257741963,
+        "raw_pos": 97.37964297267888,
+        "raw_constituency": 89.63665547935211,
+        "gold_boundary_pos": 97.44675844216967,
+        "gold_boundary_constituency": 89.80473424593562,
+        "gold_pos_constituency": 90.24518388791594
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 716,
+            "system": 720,
+            "matched": 710,
+            "precision": 0.9861111111111112,
+            "recall": 0.9916201117318436,
+            "f1": 0.9888579387186629,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 17005,
+            "matched": 16992,
+            "precision": 0.9992355189650103,
+            "recall": 0.9996470172961525,
+            "f1": 0.9994412257741964,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 17005,
+            "matched": 16556,
+            "precision": 0.9735960011761247,
+            "recall": 0.9739969408165666,
+            "f1": 0.9737964297267888,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17032,
+            "system": 17233,
+            "matched": 15357,
+            "precision": 0.8911390935994894,
+            "recall": 0.90165570690465,
+            "f1": 0.8963665547935211,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 716,
+            "system": 716,
+            "matched": 716,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16564,
+            "precision": 0.9744675844216967,
+            "recall": 0.9744675844216967,
+            "f1": 0.9744675844216967,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17032,
+            "system": 17229,
+            "matched": 15384,
+            "precision": 0.892913111614139,
+            "recall": 0.9032409581963363,
+            "f1": 0.8980473424593561,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 716,
+            "system": 716,
+            "matched": 716,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 16998,
+            "system": 16998,
+            "matched": 16998,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 17032,
+            "system": 17228,
+            "matched": 15459,
+            "precision": 0.897318319015556,
+            "recall": 0.9076444340065759,
+            "f1": 0.9024518388791594,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "e39a31cea939956f60547f99b660baa9babfcd50ff339ad0754ecd7f91278500",
+        "pos": "0b88aca6825bb03b471a38c74c5dc92275067e79893b9b659935b182826c0154",
+        "parser": "dc12bfe2f0948c3344dffbbd4f2118d81d9f47571bab3616182516e8f5966343"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 10,
+        "best_dev_f1": 90.68968554567076,
+        "train_sentences": 5000,
+        "tree_presentations": 50000
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "40549b8dfde615e02b06388b28ff51eb4d846f94864963527a02f83df0555147",
+          "recorded_input_sha256": "40549b8dfde615e02b06388b28ff51eb4d846f94864963527a02f83df0555147",
+          "equivalence": "byte-identical"
+        },
+        "dev": {
+          "released_sha256": "606910c62b2c29708fb494aefde625da4b7c5e6e464e97b0bab18038332488cf",
+          "recorded_input_sha256": "606910c62b2c29708fb494aefde625da4b7c5e6e464e97b0bab18038332488cf",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "f1a4b0944e580ff580fda3f67468115d7653c8fd399ab4018007aae5421c5fee",
+          "recorded_input_sha256": "f1a4b0944e580ff580fda3f67468115d7653c8fd399ab4018007aae5421c5fee",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "6c5d848bd179334b0b6d4e41d6a080ab49073c6c1c917e9c3ea6f3d2cfd00bb4",
+        "dev": "c435baec460dbf1bc9adabe287f395b7dd503c238afc9ce0689b633d0e25cc20",
+        "test": "b9abebc0189555fa6a524e973a2c2baae1959aa98a9decd42e49167078972b8f"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "eebd39bec5113b1aed7327515bb71b1f0c444125f0c5729f3d0c46cafb842ccb",
+        "training_record_sha256": "87bbd4d53cfc6a6d4cabbb98cfcb371dd869dc6915b3d845e0625aba4b2badfe"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 716
+    },
+    "hungarian": {
+      "percent": {
+        "raw_sentence": 97.9187314172448,
+        "raw_token": 99.93219317411285,
+        "raw_pos": 98.13405660614279,
+        "raw_constituency": 90.98748083801738,
+        "gold_boundary_pos": 98.19670484227446,
+        "gold_boundary_constituency": 91.15937400191632,
+        "gold_pos_constituency": 91.81699179464258
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1009,
+            "matched": 988,
+            "precision": 0.979187314172448,
+            "recall": 0.979187314172448,
+            "f1": 0.979187314172448,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19911,
+            "matched": 19896,
+            "precision": 0.9992466475817388,
+            "recall": 0.9993972272453285,
+            "f1": 0.9993219317411286,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19911,
+            "matched": 19538,
+            "precision": 0.98126663653257,
+            "recall": 0.9814145067309624,
+            "f1": 0.9813405660614279,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15607,
+            "matched": 14245,
+            "precision": 0.9127314666495803,
+            "recall": 0.9070359758038841,
+            "f1": 0.9098748083801738,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1009,
+            "matched": 1009,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19549,
+            "precision": 0.9819670484227446,
+            "recall": 0.9819670484227446,
+            "f1": 0.9819670484227446,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15605,
+            "matched": 14271,
+            "precision": 0.9145145786606856,
+            "recall": 0.9086914995224451,
+            "f1": 0.9115937400191632,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 1009,
+            "system": 1009,
+            "matched": 1009,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 19908,
+            "system": 19908,
+            "matched": 19908,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 15705,
+            "system": 15616,
+            "matched": 14379,
+            "precision": 0.9207863729508197,
+            "recall": 0.9155682903533906,
+            "f1": 0.9181699179464258,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "7e8371f6573852e2005c355a40b6c37abf4d7b1c846b57d6fc739d40cc631aec",
+        "pos": "8c821a7b49bb131dc2c7319682405647df5e92e87d11c1d02060767aa9ef8358",
+        "parser": "4d0d16e3033bf0c39d6708b601b924d7652edbf14cfcb1330ed0ed4122e50746"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 6,
+        "best_dev_f1": 90.2785280580825,
+        "train_sentences": 8146,
+        "tree_presentations": 81460
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "467db5a49be7510f876d59dd85f2c2aa45a021661a36c10a73e6e735dbc107cf",
+          "recorded_input_sha256": "467db5a49be7510f876d59dd85f2c2aa45a021661a36c10a73e6e735dbc107cf",
+          "equivalence": "byte-identical"
+        },
+        "dev": {
+          "released_sha256": "490423e6c16b4d711e21aeb4fa38ac7528a78c13c69c3bcae96f93e558218de5",
+          "recorded_input_sha256": "490423e6c16b4d711e21aeb4fa38ac7528a78c13c69c3bcae96f93e558218de5",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "5c6b095593dbc140f77880ff4e0873faeb4dee590b8e795202c80eef95a663fc",
+          "recorded_input_sha256": "5c6b095593dbc140f77880ff4e0873faeb4dee590b8e795202c80eef95a663fc",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "8c0bd3d961798da2229c0ec6c33012e378fb6eeae5e4bbb3919df3b4a74b01e5",
+        "dev": "214031b7def3900f07d6fea75c8cf5260fd1ad289f4c634ae2c03064313fc92e",
+        "test": "519cb98f3134afa01eac9fb446a56441ea04eb6b2ed03511faf0dc8f8dd6b9a0"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "d6bed8ca84bf912efea9d37f0c07ccefd35326ea16363bb7e22084369dcf88d3",
+        "training_record_sha256": "c9a29ad6e3914aad3b11548d58b90958fa6aa56fbc568fb05869b43ba9f69997"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 1009
+    },
+    "korean": {
+      "percent": {
+        "raw_sentence": 99.93439755084191,
+        "raw_token": 99.83774250440916,
+        "raw_pos": 83.98236331569665,
+        "raw_constituency": 85.05744115065694,
+        "gold_boundary_pos": 84.10773461185926,
+        "gold_boundary_constituency": 85.07505698043018,
+        "gold_pos_constituency": 85.99355362804958
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2286,
+            "matched": 2285,
+            "precision": 0.9995625546806649,
+            "recall": 0.9991254919108001,
+            "f1": 0.999343975508419,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28334,
+            "matched": 28304,
+            "precision": 0.9989412013834968,
+            "recall": 0.9978142847070437,
+            "f1": 0.9983774250440917,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28334,
+            "matched": 23809,
+            "precision": 0.8402978753441096,
+            "recall": 0.8393499259677079,
+            "f1": 0.8398236331569665,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 38101,
+            "system": 38238,
+            "matched": 32466,
+            "precision": 0.8490506825670798,
+            "recall": 0.8521036193275767,
+            "f1": 0.8505744115065694,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2287,
+            "matched": 2287,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 23858,
+            "precision": 0.8410773461185926,
+            "recall": 0.8410773461185926,
+            "f1": 0.8410773461185926,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 38101,
+            "system": 38241,
+            "matched": 32474,
+            "precision": 0.8491932742344604,
+            "recall": 0.8523135875698801,
+            "f1": 0.8507505698043017,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 2287,
+            "system": 2287,
+            "matched": 2287,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 28366,
+            "system": 28366,
+            "matched": 28366,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 38101,
+            "system": 38221,
+            "matched": 32816,
+            "precision": 0.8585855943067947,
+            "recall": 0.8612897299283483,
+            "f1": 0.8599355362804958,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "91c1f6300b4ef5d3c39a937c40a4127b0079287a955166dd4164173a7f05c04c",
+        "pos": "378afbe00bfbbe981c65c3da1f47609540e1796e57fadb8f57cd698fd247c049",
+        "parser": "36dbb1295004a14ea6fa449170a33e768e99716652ab4b5fdf8f4fb5306c8cd3"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 10,
+        "best_dev_f1": 84.84365546652501,
+        "train_sentences": 23010,
+        "tree_presentations": 230100
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "7afd5e703a8220614577fa736bf2bb6afb55fcc7161162e3b54e82a6cb8540ac",
+          "recorded_input_sha256": "9762316895d7658c4cd6ead74cc28ecccc208ae60a4b5025cfa65ba5ee45c848",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "528611973da6102d353dc10c79f8d0d13088bed7a7f9d3e2593e862da80f12ea"
+        },
+        "dev": {
+          "released_sha256": "b1f725c8ac95a380c91e959608e6348c7a09deb0d16718b199f8a9b7b20a6d17",
+          "recorded_input_sha256": "10d78a76a0939dfe70db8706754e80a33fea9382ba27fd1c9583f0a414a24d4b",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "c61528c37ec735f1b81829cd2dbdf5690579b62618cc335a8f2d326156995e85"
+        },
+        "test": {
+          "released_sha256": "0d65ab85ca85736fac7975ae99c14c8ef065249d3b2b4b54abb0d386caac95e1",
+          "recorded_input_sha256": "b34bb427500e178f09f857d20c88eb717eb8cdbeb10b23af5d2fb22bf27af0a0",
+          "equivalence": "normalized-tree-identical",
+          "released_and_recorded_canonical_sha256": "840ca25e876443be2f54be5d4b3c7d098e1b8db90576fb9f6579763105aee7b9"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "d80f054098c590a5664d162f4dd29da4da6a189549f0a33689a2baec0d9ef135",
+        "dev": "968b20ce09620851302d4ef92ea4b5433a59b7ef6becc04a989e345c28123414",
+        "test": "96c1d15318dc5b0f8498b1b641661bc7e55aa5bb2bbb1f24531cc977204711ed"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "55d369ba8de608037968628ded6bb852c05e20db8bcb256775df63960c6c5761",
+        "training_record_sha256": "1b82fde6e58907f74d75271a85b950a4e8c9429dd1601ff92c88c786409df8be"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 2287
+    },
+    "polish": {
+      "percent": {
+        "raw_sentence": 99.45155393053017,
+        "raw_token": 99.9759961593855,
+        "raw_pos": 98.83581373019683,
+        "raw_constituency": 95.71502323180175,
+        "gold_boundary_pos": 98.85968071059897,
+        "gold_boundary_constituency": 95.8017041053447,
+        "gold_pos_constituency": 96.04461427243622
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 822,
+            "system": 819,
+            "matched": 816,
+            "precision": 0.9963369963369964,
+            "recall": 0.9927007299270073,
+            "f1": 0.9945155393053017,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8333,
+            "matched": 8330,
+            "precision": 0.999639985599424,
+            "recall": 0.9998799663905894,
+            "f1": 0.999759961593855,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8333,
+            "matched": 8235,
+            "precision": 0.9882395295811832,
+            "recall": 0.988476773496579,
+            "f1": 0.9883581373019683,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9711,
+            "matched": 9270,
+            "precision": 0.9545875810936052,
+            "recall": 0.9597266797805156,
+            "f1": 0.9571502323180175,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 822,
+            "system": 822,
+            "matched": 822,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8236,
+            "precision": 0.9885968071059896,
+            "recall": 0.9885968071059896,
+            "f1": 0.9885968071059896,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9706,
+            "matched": 9276,
+            "precision": 0.9556975066968886,
+            "recall": 0.9603478620975257,
+            "f1": 0.958017041053447,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 822,
+            "system": 822,
+            "matched": 822,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 8331,
+            "system": 8331,
+            "matched": 8331,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9659,
+            "system": 9707,
+            "matched": 9300,
+            "precision": 0.9580714947975688,
+            "recall": 0.9628325913655658,
+            "f1": 0.9604461427243622,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "83ebb71b68d79ab16a3c82b7500ebb83d5a7290f79750ab8d4a3d97cf94104d8",
+        "pos": "1deb477202f0ab7b13ffa03feb106bdcf0ebe12d6da977d5b03f55ead496abf0",
+        "parser": "9f9b79acf3625060782fdb1a8757dd10cc526cab844383ba48337d9590a583b9"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 8,
+        "best_dev_f1": 96.1972334235108,
+        "train_sentences": 6578,
+        "tree_presentations": 65780
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "f8e627250cb255d2fa24708b16d1198b83015ddc8061dc84543f91ca260218e4",
+          "recorded_input_sha256": "f8e627250cb255d2fa24708b16d1198b83015ddc8061dc84543f91ca260218e4",
+          "equivalence": "byte-identical"
+        },
+        "dev": {
+          "released_sha256": "de733227e854347dd31e19b4011715e955e03cbf614d5e74f5f1f39f8dade035",
+          "recorded_input_sha256": "de733227e854347dd31e19b4011715e955e03cbf614d5e74f5f1f39f8dade035",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "f5c6ebbae586bb7f7f45c3a9814ad9b71ec1230800c70778c7fcec0bc03c4c6c",
+          "recorded_input_sha256": "f5c6ebbae586bb7f7f45c3a9814ad9b71ec1230800c70778c7fcec0bc03c4c6c",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "993db541540ce273a1d3a5e2cf682430b9d45aed09fb1318d2928b157f93ffef",
+        "dev": "f5a1bee7b8d47f2c5ebcdc8fba9a25f9ff01ec56a4e93960890d1acfbe43f416",
+        "test": "173940be437d55eb6411192a2f8e115158946ebb2a60906ced8621c8b90902e7"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "9e73c8572adec7a659a55319d1a3ffdb9235ba93228c1d30deb45fff419b5d1f",
+        "training_record_sha256": "25411cde4a6ecf045b5acd1db7f8f825454f79def8808d9a150deac4688409f9"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 822
+    },
+    "swedish": {
+      "percent": {
+        "raw_sentence": 97.15142428785607,
+        "raw_token": 99.98594781957,
+        "raw_pos": 98.93671834746358,
+        "raw_constituency": 89.49340450649284,
+        "gold_boundary_pos": 98.96018735362998,
+        "gold_boundary_constituency": 89.77056921418672,
+        "gold_pos_constituency": 89.82902911125944
+      },
+      "counts": {
+        "raw": {
+          "sentence": {
+            "gold": 666,
+            "system": 668,
+            "matched": 648,
+            "precision": 0.9700598802395209,
+            "recall": 0.972972972972973,
+            "f1": 0.9715142428785607,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10674,
+            "matched": 10673,
+            "precision": 0.9999063144088439,
+            "recall": 0.9998126463700234,
+            "f1": 0.9998594781957,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10674,
+            "matched": 10561,
+            "precision": 0.9894135281993629,
+            "recall": 0.989320843091335,
+            "f1": 0.9893671834746358,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9701,
+            "matched": 8718,
+            "precision": 0.8986702401814246,
+            "recall": 0.8912287875690043,
+            "f1": 0.8949340450649284,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "reference": {
+          "sentence": {
+            "gold": 666,
+            "system": 666,
+            "matched": 666,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10564,
+            "precision": 0.9896018735362998,
+            "recall": 0.9896018735362998,
+            "f1": 0.9896018735362998,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9701,
+            "matched": 8745,
+            "precision": 0.9014534584063498,
+            "recall": 0.8939889593130239,
+            "f1": 0.8977056921418672,
+            "evaluator": "jp-evalb"
+          }
+        },
+        "goldpos": {
+          "sentence": {
+            "gold": 666,
+            "system": 666,
+            "matched": 666,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "token": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-preprocessing"
+          },
+          "pos": {
+            "gold": 10675,
+            "system": 10675,
+            "matched": 10675,
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "evaluator": "jp-evalb (aligned POS F1)"
+          },
+          "constituency": {
+            "gold": 9782,
+            "system": 9695,
+            "matched": 8748,
+            "precision": 0.9023207839092315,
+            "recall": 0.8942956450623595,
+            "f1": 0.8982902911125944,
+            "evaluator": "jp-evalb"
+          }
+        }
+      },
+      "checkpoints_sha256": {
+        "tokenizer": "e837bf76666553e78f9129c5e64c52136a7e8c77e94f52a9a99828ae59e01672",
+        "pos": "e9838c7f6023aea890271123091e834eb733b9faad8754be4a41ad6afaacc3c1",
+        "parser": "f2b9c04d718acb80a3537309a835d5f37daf05b90236ce6df63ada433da7353e"
+      },
+      "training": {
+        "epochs": 10,
+        "best_epoch": 9,
+        "best_dev_f1": 86.05774896876841,
+        "train_sentences": 5000,
+        "tree_presentations": 50000
+      },
+      "data_identity": {
+        "train": {
+          "released_sha256": "f11d71047254ccebe20901bb79854e364b104f1e4ad12146f5677241145b7180",
+          "recorded_input_sha256": "f11d71047254ccebe20901bb79854e364b104f1e4ad12146f5677241145b7180",
+          "equivalence": "byte-identical"
+        },
+        "dev": {
+          "released_sha256": "5c20b0371dafacf80dbbedee5c808ca8469523e37489c9021264af4d5ed89eb2",
+          "recorded_input_sha256": "5c20b0371dafacf80dbbedee5c808ca8469523e37489c9021264af4d5ed89eb2",
+          "equivalence": "byte-identical"
+        },
+        "test": {
+          "released_sha256": "2b0833265efceb364380f68f990ef7fde7cd3361c7b35b0d27ed3847f2fb5e86",
+          "recorded_input_sha256": "2b0833265efceb364380f68f990ef7fde7cd3361c7b35b0d27ed3847f2fb5e86",
+          "equivalence": "byte-identical"
+        }
+      },
+      "predicted_input_sha256": {
+        "train": "35cdea53e291e7db08fbc90b53374b1486e966f76fa8ae5ed301b8e6933a5f55",
+        "dev": "9e51949b346e95a274a225ee3061739757931d1652c49e60b6c0f85afb2f1a23",
+        "test": "248c979521445d9439fb50c9b2f9f57f245b1e5d6def1f22715353915359c66c"
+      },
+      "provenance": {
+        "evaluation_record_sha256": "a3404abab625c4f01f759da24d251063c44d38e2140ea0578ce60b92bbc1b52b",
+        "training_record_sha256": "71b1136b28dd9ab4f9bb047e2a31424d8ecd36343875f737fa99083aef94c220"
+      },
+      "all_text_preserved": true,
+      "gold_test_sentences": 666
+    }
+  }
+}

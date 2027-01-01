@@ -30,7 +30,10 @@ def main():
  assert trained['settings']['system']=='BOTTOM_UP' and trained['settings']['seed']==args.seed
  verify_runtime_source(trained)
  assert trained['settings']['runtime']==runtime_versions()
- preflight=read(preparation_file(BASE))['languages'][language]
+ prepared=read(preparation_file(BASE))
+ assert prepared['dataset_version']=='0.4-predicate-domains-v1','Prepared inputs are not retained v0.4'
+ assert trained['settings']['dataset_version']==prepared['dataset_version'],'Checkpoint uses a different annotation target'
+ preflight=prepared['languages'][language]
  frozen={str(p):digest(p) for p in [run/'models/best.pt',SHARED/'models/pos'/language/str(args.seed)/'best.pt',SHARED/'models/tokenize'/language/str(args.seed)/'tokenizer.pt']}
  assert frozen[str(SHARED/'models/pos'/language/str(args.seed)/'best.pt')]==preflight['pos_checkpoint_sha256']
  assert frozen[str(SHARED/'models/tokenize'/language/str(args.seed)/'tokenizer.pt')]==preflight['tokenizer_checkpoint_sha256']

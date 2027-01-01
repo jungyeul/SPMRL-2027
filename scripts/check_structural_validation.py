@@ -12,7 +12,10 @@ def main():
  assert manifest['target_release']==release['version']=='0.4-predicate-domains-v1'
  assert manifest['existing_parsing_results_unchanged'] and manifest['all_input_hashes_preserved']
  for name,value in manifest['audit_source_sha256'].items():assert digest(ROOT/name)==value,('Audit source differs',name)
- for name,value in manifest['existing_parsing_results_sha256'].items():assert digest(ROOT/name)==value,('Existing parser results differ',name)
+ withdrawn={'results/full.json','results/full-table.tex','results/verification.json'}
+ for name,value in manifest['existing_parsing_results_sha256'].items():
+  if (ROOT/name).is_file():assert digest(ROOT/name)==value,('Retained comparison results differ',name)
+  else:assert name in withdrawn,('Unexpected missing result record',name)
  total=0;csv_rows={}
  for language in ['english']+manifest['languages']:
   report=json.loads((reports/(language+'.json')).read_text());assert set(report['checks'])==set(RULES)
@@ -43,5 +46,5 @@ def main():
   for row in rows:
    expected=csv_rows[(row['language'],row['construction'])]
    for field in ('candidates','automatically_assessed')+STATUSES:assert int(row[field])==expected[field]
- print('Verified eight v0.4 treebanks (136,644 sentences), English PTB Revised (43,947 sentences), 600 yield-preserving controls, report denominators, audit-source identities and unchanged parser results.')
+ print('Verified eight v0.4 treebanks (136,644 sentences), English PTB Revised (43,947 sentences), 600 yield-preserving controls, report denominators, audit-source identities and retained comparison-result identities.')
 if __name__=='__main__':main()
