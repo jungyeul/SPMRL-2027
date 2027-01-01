@@ -103,7 +103,20 @@ class Plain(HTMLParser):
 def root_entry(filename):
     """Support root URLs when Pages serves the repository rather than docs/."""
     target = 'docs/' if filename == 'index.html' else 'docs/' + filename
-    title = TITLE if filename == 'index.html' else 'Data patches' if filename == 'data-patches.html' else 'Baseline and reproduction' if filename == 'baseline.html' else filename[:-5].capitalize() + ' guidelines'
+    if filename == 'index.html':
+        title = TITLE
+    elif filename == 'data-patches.html':
+        title = 'Data patches'
+    elif filename == 'baseline.html':
+        title = 'Baseline and reproduction'
+    elif filename == 'validation.html':
+        title = 'Automatic structural validation'
+    elif filename == 'validation-reports.html':
+        title = 'Structural validation reports'
+    elif filename.startswith('validation-'):
+        title = filename.removeprefix('validation-').removesuffix('.html').capitalize()+' structural validation'
+    else:
+        title = filename[:-5].capitalize()+' guidelines'
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -444,9 +457,9 @@ class Builder:
         language_nav = ''.join(f'<a href="{l.lower()}.html"'+(' aria-current="page"' if filename == l.lower()+'.html' else '')+'>'+l+'</a>' for l in LANGUAGES)
         html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)} | SPMRL harmonisation</title><meta name="description" content="Penn-style SPMRL harmonisation guidelines, structural release v0.4. Original and harmonised analyses, label mappings, predicate–argument structures and sentence examples."><meta name="color-scheme" content="light"><link rel="stylesheet" href="assets/guidelines.css"><script src="assets/guidelines.js" defer></script></head>
-<body><a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="shell" aria-label="Main navigation"><a class="brand" href="index.html">SPMRL harmonisation</a><div class="nav-links"><a href="index.html#languages">Languages</a><a href="index.html#principles">Conversion principles</a><a href="index.html#search">Find a construction</a><a href="data-patches.html">Data patches</a><a href="references.html">References</a><a href="{REPO}">Baseline</a></div></nav></header>
+<body><a class="skip" href="#main">Skip to content</a><header class="mast"><nav class="shell" aria-label="Main navigation"><a class="brand" href="index.html">SPMRL harmonisation</a><div class="nav-links"><a href="index.html#languages">Languages</a><a href="index.html#principles">Conversion principles</a><a href="index.html#search">Find a construction</a><a href="data-patches.html">Data patches</a><a href="references.html">References</a><a href="{REPO}">Baseline</a><a href="validation.html">Validation</a><a href="validation-reports.html">Language reports</a></div></nav></header>
 <div class="shell layout">{sidebar}<main id="main">{content}</main></div>
-<footer><div class="shell"><p>{TITLE} · Structural release v0.4</p><nav aria-label="Language guidelines">{language_nav}</nav><div class="footer-links"><a href="source/guidelines.tex" download>LaTeX source</a><a href="source/references.bib" download>BibTeX</a><a href="data-patches.html">Reconstruct the data</a><a href="{REPO}">Code and reproduction</a></div></div></footer></body></html>'''
+<footer><div class="shell"><p>{TITLE} · Structural release v0.4</p><nav aria-label="Language guidelines">{language_nav}</nav><div class="footer-links"><a href="source/guidelines.tex" download>LaTeX source</a><a href="source/references.bib" download>BibTeX</a><a href="data-patches.html">Reconstruct the data</a><a href="{REPO}">Code and reproduction</a><a href="validation.html">Validation process</a><a href="validation-reports.html">Language reports</a></div></div></footer></body></html>'''
         self.outputs[SITE/filename] = html
 
     def build(self):
@@ -470,7 +483,7 @@ class Builder:
             prev = LANGUAGES[n-2] if n > 1 else None
             nxt = LANGUAGES[n] if n < 8 else None
             neighbors = ''.join(f'<a href="{l.lower()}.html"><small>{direction}</small>{l}</a>' for l,direction in [(prev,'Previous language'),(nxt,'Next language')] if l)
-            self.page(slug+'.html', lang+' conversion guidelines', f'<div class="entry-title"><p class="eyebrow">Language {n} / 8 · v0.4</p><h1>{lang}</h1><p class="subtitle">Original analyses and Penn-style conversion</p><p class="contrast-jump"><a href="#fig:contrast-{slug}">Compare original, structure-preserving SPMRL and Penn-style structure</a></p></div><article class="guideline">{content}</article><nav class="neighbors" aria-label="Other languages">{neighbors}</nav>', sidebar)
+            self.page(slug+'.html', lang+' conversion guidelines', f'<div class="entry-title"><p class="eyebrow">Language {n} / 8 · v0.4</p><h1>{lang}</h1><p class="subtitle">Original analyses and Penn-style conversion</p><p class="contrast-jump"><a href="#fig:contrast-{slug}">Compare original, structure-preserving SPMRL and Penn-style structure</a> · <a href="validation-{slug}.html">Structural validation report</a></p></div><article class="guideline">{content}</article><nav class="neighbors" aria-label="Other languages">{neighbors}</nav>', sidebar)
         cards = []
         for n,l in enumerate(LANGUAGES,1):
             count = sum(1 for f in self.figures if figure_key(f.group()).startswith(l.lower()+'-'))
@@ -478,13 +491,16 @@ class Builder:
         items = ''.join(f'<li data-search="{escape(t["language"]+" "+t["title"]+" "+t["text"],quote=True)}"><a href="{t["url"]}"><span>{t["language"]} · {t["number"]}</span><strong>{escape(t["title"])}</strong></a></li>' for t in self.search)
         home = f'''<section class="hero"><p class="eyebrow">Eight languages · Penn-style constituency harmonisation</p><h1>{TITLE}</h1><p class="lead">How source-specific phrase structures become a shared Penn-style representation, explained through their categories, grammatical functions and predicate–argument relations.</p><p class="release">Structural release <code>0.4-predicate-domains-v1</code></p><div class="hero-links"><a href="#languages">Read the language guidelines</a><a href="data-patches.html">Reconstruct the data</a><a href="source/guidelines.tex" download>Download the LaTeX source</a></div></section>
 <section class="home-section" id="languages"><h2>Language guidelines</h2><p>Each chapter compares original SPMRL, structure-preserving SPMRL and Penn-style structural harmonisation, with changed domains and attachments highlighted, followed by label mappings, full sentence examples and construction inventories.</p><ul class="language-grid">{''.join(cards)}</ul></section>
+<section class="home-section" id="validation"><h2>Automatic structural validation</h2><p>An independent, read-only audit checks declared Penn-style principles across all eight retained v0.4 treebanks, using English PTB Revised as the reference. The reports distinguish conforming instances, review flags, recognized exceptions and unresolved cases, with assessed coverage for each construction. Human linguistic validation remains future work; flag counts are not linguistic error rates. Datasets and parsing scores are unchanged.</p><p><a href="validation.html">Read the validation process</a> · <a href="validation-reports.html">Open all eight language reports and the English reference</a></p></section>
 <section class="home-section" id="principles"><h2>Scope and conversion principles</h2>{intro}</section>
 <section class="home-section" id="search"><h2>Find a construction</h2><form role="search"><label for="search-input">Search languages, phrase labels, constructions or examples</label><div class="search-field"><input id="search-input" type="search" name="q" placeholder="For example, NP-OBJ, copula, nominalisation" autocomplete="off"><button type="reset">Clear</button></div></form><p id="search-count" class="metadata" aria-live="polite">{len(self.search)} construction and inventory entries</p><p id="no-results" hidden>No matching entry. Try another phrase label or construction.</p><ul class="search-results">{items}</ul></section>'''
         self.page('index.html', TITLE, home)
         self.references()
         self.data_patches()
         self.baseline()
-        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html','data-patches.html','baseline.html'],'baseline_source_sha256':sha256((SITE/'baseline.md').read_bytes()).hexdigest(),'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
+        from validation_pages import build_validation_pages
+        validation = build_validation_pages(self, ROOT)
+        manifest = {'title':TITLE,'release':'0.4-predicate-domains-v1','source_sha256':sha256(SOURCE.read_bytes()).hexdigest(),'languages':LANGUAGES,'pages':['index.html']+[l.lower()+'.html' for l in LANGUAGES]+['references.html','data-patches.html','baseline.html']+validation['pages'],'validation':validation,'baseline_source_sha256':sha256((SITE/'baseline.md').read_bytes()).hexdigest(),'figures':self.figure_data,'tables':len(self.tables),'table_body_rows':self.tokens['table_rows'],'examples':len(self.examples),'construction_entries':len(self.search),'paired_figures':sum(v['kind']=='paired' for v in self.figure_data.values()),'comparison_figures':sum(v['kind']=='three-way' for v in self.figure_data.values()),'comparison_images':sum(len(v['panels']) for v in self.figure_data.values() if v['kind']=='three-way')}
         self.outputs[SITE/'guidelines-manifest.json'] = json.dumps(manifest, ensure_ascii=False, indent=2)+'\n'
         for filename in manifest['pages']:
             self.outputs[ROOT/filename] = root_entry(filename)
@@ -572,7 +588,8 @@ def main():
             target = destination/path.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(text)
-        for path in baseline_dependencies():
+        from validation_pages import validation_dependencies
+        for path in sorted(set(baseline_dependencies()) | set(validation_dependencies(ROOT))):
             target = destination/path.relative_to(ROOT)
             target.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(path, target)
@@ -580,7 +597,7 @@ def main():
             shutil.copytree(SITE/folder, destination/'docs'/folder, dirs_exist_ok=True)
         for marker in [destination/'.nojekyll', destination/'docs/.nojekyll']:
             marker.write_text('')
-        print('Exported static guidelines and data patches with both root and docs/ URLs.')
+        print('Exported static guidelines, validation reports and data patches with both root and docs/ URLs.')
     manifest = json.loads(outputs[SITE/'guidelines-manifest.json'])
     print(('Checked' if args.check or args.export else 'Built')+f" {len(manifest['pages'])} guideline pages and root entries, {manifest['paired_figures']} paired figures, {manifest['comparison_figures']} three-way comparisons, {manifest['tables']} tables and {manifest['construction_entries']} construction entries.")
 

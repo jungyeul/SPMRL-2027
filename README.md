@@ -1,6 +1,6 @@
 # Harmonised Penn-style SPMRL
 
-**[Read the complete harmonisation guidelines](docs/index.html)** · **[Reconstruct the data](docs/data-patches.html)** · **[Run the baseline](docs/baseline.html)**
+**[Read the complete harmonisation guidelines](docs/index.html)** · **[Reconstruct the data](docs/data-patches.html)** · **[Run the baseline](docs/baseline.html)** · **[Validation and language reports](docs/validation-reports.html)**
 
 This review repository contains the complete eight-language guidelines, 54 tree figures, word-free structural patches, conversion methods, a task-specific Stanza parser, the bundled evaluation framework, exact configurations and reported result records. Full treebanks, model weights, complete predictions and machine-specific experiment records are excluded.
 
@@ -30,6 +30,12 @@ The [baseline instructions](docs/baseline.html) document a separate frozen Stanz
 
 Recorded results remain tied to their dataset and checkpoint hashes. Changing packaging or supplying a different dataset does not establish a new score. Reproduction commands preserve each recorded condition's input-hash checks.
 
+## Automatic structural validation
+
+The [validation process](docs/validation.html) audits all eight retained v0.4 treebanks against declared Penn-style principles, using English PTB Revised (LDC2015T13) as the reference. [Per-language HTML reports](docs/validation-reports.html) provide construction-level counts, assessed coverage, flags, exceptions and unresolved cases. Controlled structural faults and behavioural tests check the implementation. The audit covers 136,644 SPMRL sentences and a 43,947-sentence English reference. All 600 controlled faults were detected; this is a check of those faults, not a linguistic accuracy estimate. Datasets and existing parsing scores are unchanged. Human linguistic validation remains future work, including adjudication of flagged and unresolved cases and sampling of automatically conforming cases; independent annotator agreement has not been measured.
+
+Read the reports for [Basque](docs/validation-basque.html), [French](docs/validation-french.html), [German](docs/validation-german.html), [Hebrew](docs/validation-hebrew.html), [Hungarian](docs/validation-hungarian.html), [Korean](docs/validation-korean.html), [Polish](docs/validation-polish.html), [Swedish](docs/validation-swedish.html), and the [English reference and controls](docs/validation-english.html). [Machine-readable counts](validation/reports/summary.csv) and [input/source identities](validation/reports/manifest.json) accompany the HTML pages.
+
 ## Repository contents
 
 | Location | Purpose |
@@ -39,6 +45,7 @@ Recorded results remain tied to their dataset and checkpoint hashes. Changing pa
 | `baseline/`, `revisions/` | Preparation, parser training and evaluation |
 | `evaluation/`, `vendor/stanza/` | Bundled evaluators and task-specific Stanza source |
 | `configs/`, `results/`, `tests/` | Exact settings, recorded scores and checks |
+| `validation/` | Independent structural checks, language profiles and word-free audit reports |
 | `scripts/` | Reproducible site generation and validation |
 
 ## Website and rights

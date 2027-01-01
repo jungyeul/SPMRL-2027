@@ -8,6 +8,8 @@ The [guidelines](index.html) contain all eight language chapters, 30 paired exam
 python3 scripts/check_patch_release.py
 python3 scripts/build_guidelines.py
 python3 scripts/check_guidelines.py
+python3 scripts/check_structural_validation.py
+python3 scripts/check_validation_pages.py
 ```
 
 These commands use only the standard library and do not train models. The source generator uses relative navigation and no owner-linked canonical URLs. Tree SVGs are preserved byte-for-byte; changing their Forest source requires the existing `latex` and `dvisvgm` rendering workflow. Do not copy LaTeX logs or other local build records into a review release.
@@ -15,6 +17,12 @@ These commands use only the standard library and do not train models. The source
 ## Preview
 
 From the repository root, run `python3 -m http.server 8000`, then open `http://localhost:8000/`. The root entry opens `docs/`. The [baseline page](baseline.html) is generated from `baseline.md`, with HTML navigation for both root and `docs/` URLs. The Markdown file remains available as a source download. All root language URLs and their `docs/` counterparts are supported.
+
+## Validation pages
+
+The [validation process](validation.html), [report overview](validation-reports.html), eight language reports and English reference are static HTML. Their counts come directly from the preserved JSON in `validation/reports/`; rebuilding the site does not re-audit or alter any dataset. JSON, CSV and Markdown files remain source downloads. The generator records their hashes and verifies the HTML counts against them. Human linguistic validation remains future work.
+
+The workflow exports both root and `docs/` entry pages, report downloads and the data-free checks. Use `python3 scripts/build_guidelines.py --export /outside-repository/site` to prepare a standalone copy. The export contains no corpus files, weights or machine-specific records.
 
 ## Anonymous website
 

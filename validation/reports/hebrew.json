@@ -1,0 +1,1756 @@
+{
+  "protocol": "penn-principles-audit-1",
+  "language": "hebrew",
+  "target_release": "0.4-predicate-domains-v1",
+  "sentences": 6216,
+  "tokens": 156345,
+  "profile_note": "Native subj/obj/comp/ccomp relations; participial, copular and nonverbal predicates are distinguished.",
+  "checks": {
+    "verbal_projection": {
+      "description": "Overt verbal projection",
+      "candidates": 16664,
+      "automatically_assessed": 16009,
+      "conforming": 15605,
+      "flagged": 404,
+      "exception": 653,
+      "unresolved": 2,
+      "assessed_percent": 96.0694,
+      "flagged_percent_of_assessed": 2.5236,
+      "reasons": {
+        "conforming:adjectival_predicate_projection": 300,
+        "conforming:local_VP_projection": 15305,
+        "exception:bound_or_nonverbal_copular_realisation": 316,
+        "exception:clause_level_inversion_head": 2,
+        "exception:fragment_or_parenthetical_use": 26,
+        "exception:nonfinite_nominal_or_modifier_use": 309,
+        "flagged:finite_verbal_head_without_local_VP": 404,
+        "unresolved:verbal_use_or_finiteness_not_established": 2
+      },
+      "evidence": {
+        "native_XPOS": 16664
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 46,
+          "span": [
+            16,
+            17
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "finite_verbal_head_without_local_VP"
+        },
+        {
+          "split": "train",
+          "sentence": 91,
+          "span": [
+            2,
+            3
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "finite_verbal_head_without_local_VP"
+        },
+        {
+          "split": "train",
+          "sentence": 95,
+          "span": [
+            33,
+            34
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "finite_verbal_head_without_local_VP"
+        },
+        {
+          "split": "train",
+          "sentence": 106,
+          "span": [
+            15,
+            16
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "finite_verbal_head_without_local_VP"
+        },
+        {
+          "split": "train",
+          "sentence": 119,
+          "span": [
+            10,
+            11
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "finite_verbal_head_without_local_VP"
+        }
+      ]
+    },
+    "surface_subject": {
+      "description": "Surface-subject placement",
+      "candidates": 9065,
+      "automatically_assessed": 9063,
+      "conforming": 9060,
+      "flagged": 3,
+      "exception": 2,
+      "unresolved": 0,
+      "assessed_percent": 99.9779,
+      "flagged_percent_of_assessed": 0.0331,
+      "reasons": {
+        "conforming:subject_at_clause_level": 9060,
+        "exception:postverbal_subject_continuity_policy": 2,
+        "flagged:surface_subject_function_not_represented": 3
+      },
+      "evidence": {
+        "native_gold_dependency": 9065
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 201,
+          "span": [
+            2,
+            52
+          ],
+          "governor": 1,
+          "role": "SBJ",
+          "source_relation": "subj",
+          "reason": "surface_subject_function_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 2003,
+          "span": [
+            0,
+            4
+          ],
+          "governor": null,
+          "role": "SBJ",
+          "source_relation": "subj",
+          "reason": "surface_subject_function_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 2633,
+          "span": [
+            1,
+            17
+          ],
+          "governor": 0,
+          "role": "SBJ",
+          "source_relation": "subj",
+          "reason": "surface_subject_function_not_represented"
+        }
+      ]
+    },
+    "complement_domain": {
+      "description": "Predicate–complement domain",
+      "candidates": 21941,
+      "automatically_assessed": 10542,
+      "conforming": 10127,
+      "flagged": 415,
+      "exception": 8371,
+      "unresolved": 3028,
+      "assessed_percent": 48.047,
+      "flagged_percent_of_assessed": 3.9366,
+      "reasons": {
+        "conforming:complement_in_governing_VP_chain": 10127,
+        "exception:coordination_scope_requires_review": 9,
+        "exception:copular_nonverbal_predication": 60,
+        "exception:intervening_surface_subject": 837,
+        "exception:inversion_or_fragment": 30,
+        "exception:native_nonverbal_governor": 3312,
+        "exception:nonverbal_or_root_predication": 4121,
+        "exception:parenthetical_interruption": 2,
+        "flagged:complement_and_governor_in_different_clauses": 7,
+        "flagged:complement_outside_governing_projection": 408,
+        "unresolved:governing_predicate_not_identified": 10,
+        "unresolved:governor_clause_not_identified": 13,
+        "unresolved:source_relation_does_not_establish_selection": 3005
+      },
+      "evidence": {
+        "native_gold_dependency": 21941
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 96,
+          "span": [
+            0,
+            5
+          ],
+          "governor": 6,
+          "role": "OBJ",
+          "source_relation": "obj",
+          "reason": "complement_outside_governing_projection"
+        },
+        {
+          "split": "train",
+          "sentence": 132,
+          "span": [
+            38,
+            39
+          ],
+          "governor": 39,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "complement_outside_governing_projection"
+        },
+        {
+          "split": "train",
+          "sentence": 141,
+          "span": [
+            2,
+            3
+          ],
+          "governor": 4,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "complement_outside_governing_projection"
+        },
+        {
+          "split": "train",
+          "sentence": 143,
+          "span": [
+            0,
+            1
+          ],
+          "governor": 1,
+          "role": "OBJ",
+          "source_relation": "obj",
+          "reason": "complement_outside_governing_projection"
+        },
+        {
+          "split": "train",
+          "sentence": 155,
+          "span": [
+            0,
+            12
+          ],
+          "governor": 13,
+          "role": "COMP",
+          "source_relation": "ccomp",
+          "reason": "complement_outside_governing_projection"
+        }
+      ]
+    },
+    "embedded_clause": {
+      "description": "Embedded clause boundaries",
+      "candidates": 16224,
+      "automatically_assessed": 16074,
+      "conforming": 16059,
+      "flagged": 15,
+      "exception": 0,
+      "unresolved": 150,
+      "assessed_percent": 99.0754,
+      "flagged_percent_of_assessed": 0.0933,
+      "reasons": {
+        "conforming:SBAR_has_clause_daughter": 5899,
+        "conforming:embedded_clause_boundary_preserved": 10160,
+        "flagged:finite_SBAR_predication_without_inner_clause": 3,
+        "flagged:source_clause_boundary_not_represented": 12,
+        "unresolved:reduced_or_nonfinite_SBAR_requires_review": 150
+      },
+      "evidence": {
+        "native_clause_boundary": 16133,
+        "target_SBAR_shell": 91
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 554,
+          "span": [
+            6,
+            18
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "source_clause_boundary_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 554,
+          "span": [
+            5,
+            18
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "source_clause_boundary_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 917,
+          "span": [
+            4,
+            12
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "source_clause_boundary_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 2474,
+          "span": [
+            10,
+            27
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "source_clause_boundary_not_represented"
+        },
+        {
+          "split": "train",
+          "sentence": 2630,
+          "span": [
+            4,
+            24
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "source_clause_boundary_not_represented"
+        }
+      ]
+    },
+    "coordination": {
+      "description": "Coordination level and category",
+      "candidates": 2589,
+      "automatically_assessed": 606,
+      "conforming": 588,
+      "flagged": 18,
+      "exception": 341,
+      "unresolved": 1642,
+      "assessed_percent": 23.4067,
+      "flagged_percent_of_assessed": 2.9703,
+      "reasons": {
+        "conforming:matching_conjunct_level_and_category": 588,
+        "exception:discourse_initial_coordinator": 341,
+        "flagged:coordination_mother_category_mismatch": 11,
+        "flagged:mixed_word_and_phrase_coordination_level": 7,
+        "unresolved:conjunct_categories_not_established": 85,
+        "unresolved:coordination_or_fragment_scope_underspecified": 18,
+        "unresolved:two_conjunct_domains_not_identified": 1386,
+        "unresolved:unlike_or_shared_head_coordination_requires_review": 153
+      },
+      "evidence": {
+        "native_coordinator_XPOS": 2589
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 177,
+          "span": [
+            29,
+            30
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "coordination_mother_category_mismatch"
+        },
+        {
+          "split": "train",
+          "sentence": 538,
+          "span": [
+            67,
+            68
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "coordination_mother_category_mismatch"
+        },
+        {
+          "split": "train",
+          "sentence": 544,
+          "span": [
+            1,
+            2
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "coordination_mother_category_mismatch"
+        },
+        {
+          "split": "train",
+          "sentence": 556,
+          "span": [
+            19,
+            20
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "coordination_mother_category_mismatch"
+        },
+        {
+          "split": "train",
+          "sentence": 1074,
+          "span": [
+            27,
+            28
+          ],
+          "governor": null,
+          "role": "",
+          "source_relation": "",
+          "reason": "coordination_mother_category_mismatch"
+        }
+      ]
+    },
+    "nonverbal_predication": {
+      "description": "Nonverbal predicate representation",
+      "candidates": 3407,
+      "automatically_assessed": 1635,
+      "conforming": 1630,
+      "flagged": 5,
+      "exception": 437,
+      "unresolved": 1335,
+      "assessed_percent": 47.9894,
+      "flagged_percent_of_assessed": 0.3058,
+      "reasons": {
+        "conforming:nonverbal_predicate_category_retained": 1630,
+        "exception:overt_or_bound_copular_realisation": 437,
+        "flagged:nonverbal_predicate_forced_into_verbal_category": 5,
+        "unresolved:nonverbal_predicative_function_not_explicit": 84,
+        "unresolved:predicative_category_requires_language_review": 339,
+        "unresolved:predicative_span_restructured": 912
+      },
+      "evidence": {
+        "native_gold_dependency": 1282,
+        "native_predicative_function": 2125
+      },
+      "flag_examples": [
+        {
+          "split": "train",
+          "sentence": 239,
+          "span": [
+            5,
+            6
+          ],
+          "governor": null,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "nonverbal_predicate_forced_into_verbal_category"
+        },
+        {
+          "split": "train",
+          "sentence": 614,
+          "span": [
+            2,
+            3
+          ],
+          "governor": null,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "nonverbal_predicate_forced_into_verbal_category"
+        },
+        {
+          "split": "train",
+          "sentence": 2780,
+          "span": [
+            2,
+            3
+          ],
+          "governor": null,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "nonverbal_predicate_forced_into_verbal_category"
+        },
+        {
+          "split": "train",
+          "sentence": 3849,
+          "span": [
+            1,
+            2
+          ],
+          "governor": null,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "nonverbal_predicate_forced_into_verbal_category"
+        },
+        {
+          "split": "train",
+          "sentence": 4343,
+          "span": [
+            1,
+            2
+          ],
+          "governor": null,
+          "role": "PRD",
+          "source_relation": "prd",
+          "reason": "nonverbal_predicate_forced_into_verbal_category"
+        }
+      ]
+    }
+  },
+  "splits": {
+    "train": {
+      "sentences": 5000,
+      "tokens": 128046,
+      "source_sha256": "83b6c62757f86909f9b016d592345fec40b65284f7147e19bcce750bd8b0d238",
+      "target_sha256": "40549b8dfde615e02b06388b28ff51eb4d846f94864963527a02f83df0555147",
+      "checks": {
+        "verbal_projection": {
+          "description": "Overt verbal projection",
+          "candidates": 13683,
+          "automatically_assessed": 13137,
+          "conforming": 12785,
+          "flagged": 352,
+          "exception": 544,
+          "unresolved": 2,
+          "assessed_percent": 96.0096,
+          "flagged_percent_of_assessed": 2.6795,
+          "reasons": {
+            "conforming:adjectival_predicate_projection": 238,
+            "conforming:local_VP_projection": 12547,
+            "exception:bound_or_nonverbal_copular_realisation": 272,
+            "exception:clause_level_inversion_head": 2,
+            "exception:fragment_or_parenthetical_use": 15,
+            "exception:nonfinite_nominal_or_modifier_use": 255,
+            "flagged:finite_verbal_head_without_local_VP": 352,
+            "unresolved:verbal_use_or_finiteness_not_established": 2
+          },
+          "evidence": {
+            "native_XPOS": 13683
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 46,
+              "span": [
+                16,
+                17
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "train",
+              "sentence": 91,
+              "span": [
+                2,
+                3
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "train",
+              "sentence": 95,
+              "span": [
+                33,
+                34
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "train",
+              "sentence": 106,
+              "span": [
+                15,
+                16
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "train",
+              "sentence": 119,
+              "span": [
+                10,
+                11
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            }
+          ]
+        },
+        "surface_subject": {
+          "description": "Surface-subject placement",
+          "candidates": 7456,
+          "automatically_assessed": 7454,
+          "conforming": 7451,
+          "flagged": 3,
+          "exception": 2,
+          "unresolved": 0,
+          "assessed_percent": 99.9732,
+          "flagged_percent_of_assessed": 0.0402,
+          "reasons": {
+            "conforming:subject_at_clause_level": 7451,
+            "exception:postverbal_subject_continuity_policy": 2,
+            "flagged:surface_subject_function_not_represented": 3
+          },
+          "evidence": {
+            "native_gold_dependency": 7456
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 201,
+              "span": [
+                2,
+                52
+              ],
+              "governor": 1,
+              "role": "SBJ",
+              "source_relation": "subj",
+              "reason": "surface_subject_function_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 2003,
+              "span": [
+                0,
+                4
+              ],
+              "governor": null,
+              "role": "SBJ",
+              "source_relation": "subj",
+              "reason": "surface_subject_function_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 2633,
+              "span": [
+                1,
+                17
+              ],
+              "governor": 0,
+              "role": "SBJ",
+              "source_relation": "subj",
+              "reason": "surface_subject_function_not_represented"
+            }
+          ]
+        },
+        "complement_domain": {
+          "description": "Predicate–complement domain",
+          "candidates": 18086,
+          "automatically_assessed": 8686,
+          "conforming": 8347,
+          "flagged": 339,
+          "exception": 6916,
+          "unresolved": 2484,
+          "assessed_percent": 48.0261,
+          "flagged_percent_of_assessed": 3.9028,
+          "reasons": {
+            "conforming:complement_in_governing_VP_chain": 8347,
+            "exception:coordination_scope_requires_review": 8,
+            "exception:copular_nonverbal_predication": 43,
+            "exception:intervening_surface_subject": 694,
+            "exception:inversion_or_fragment": 26,
+            "exception:native_nonverbal_governor": 2791,
+            "exception:nonverbal_or_root_predication": 3354,
+            "flagged:complement_and_governor_in_different_clauses": 4,
+            "flagged:complement_outside_governing_projection": 335,
+            "unresolved:governing_predicate_not_identified": 9,
+            "unresolved:governor_clause_not_identified": 12,
+            "unresolved:source_relation_does_not_establish_selection": 2463
+          },
+          "evidence": {
+            "native_gold_dependency": 18086
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 96,
+              "span": [
+                0,
+                5
+              ],
+              "governor": 6,
+              "role": "OBJ",
+              "source_relation": "obj",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "train",
+              "sentence": 132,
+              "span": [
+                38,
+                39
+              ],
+              "governor": 39,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "train",
+              "sentence": 141,
+              "span": [
+                2,
+                3
+              ],
+              "governor": 4,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "train",
+              "sentence": 143,
+              "span": [
+                0,
+                1
+              ],
+              "governor": 1,
+              "role": "OBJ",
+              "source_relation": "obj",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "train",
+              "sentence": 155,
+              "span": [
+                0,
+                12
+              ],
+              "governor": 13,
+              "role": "COMP",
+              "source_relation": "ccomp",
+              "reason": "complement_outside_governing_projection"
+            }
+          ]
+        },
+        "embedded_clause": {
+          "description": "Embedded clause boundaries",
+          "candidates": 13531,
+          "automatically_assessed": 13399,
+          "conforming": 13386,
+          "flagged": 13,
+          "exception": 0,
+          "unresolved": 132,
+          "assessed_percent": 99.0245,
+          "flagged_percent_of_assessed": 0.097,
+          "reasons": {
+            "conforming:SBAR_has_clause_daughter": 4919,
+            "conforming:embedded_clause_boundary_preserved": 8467,
+            "flagged:finite_SBAR_predication_without_inner_clause": 3,
+            "flagged:source_clause_boundary_not_represented": 10,
+            "unresolved:reduced_or_nonfinite_SBAR_requires_review": 132
+          },
+          "evidence": {
+            "native_clause_boundary": 13450,
+            "target_SBAR_shell": 81
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 554,
+              "span": [
+                6,
+                18
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 554,
+              "span": [
+                5,
+                18
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 917,
+              "span": [
+                4,
+                12
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 2474,
+              "span": [
+                10,
+                27
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            },
+            {
+              "split": "train",
+              "sentence": 2630,
+              "span": [
+                4,
+                24
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            }
+          ]
+        },
+        "coordination": {
+          "description": "Coordination level and category",
+          "candidates": 2149,
+          "automatically_assessed": 459,
+          "conforming": 446,
+          "flagged": 13,
+          "exception": 279,
+          "unresolved": 1411,
+          "assessed_percent": 21.3588,
+          "flagged_percent_of_assessed": 2.8322,
+          "reasons": {
+            "conforming:matching_conjunct_level_and_category": 446,
+            "exception:discourse_initial_coordinator": 279,
+            "flagged:coordination_mother_category_mismatch": 10,
+            "flagged:mixed_word_and_phrase_coordination_level": 3,
+            "unresolved:conjunct_categories_not_established": 66,
+            "unresolved:coordination_or_fragment_scope_underspecified": 16,
+            "unresolved:two_conjunct_domains_not_identified": 1193,
+            "unresolved:unlike_or_shared_head_coordination_requires_review": 136
+          },
+          "evidence": {
+            "native_coordinator_XPOS": 2149
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 177,
+              "span": [
+                29,
+                30
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            },
+            {
+              "split": "train",
+              "sentence": 538,
+              "span": [
+                67,
+                68
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            },
+            {
+              "split": "train",
+              "sentence": 544,
+              "span": [
+                1,
+                2
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            },
+            {
+              "split": "train",
+              "sentence": 556,
+              "span": [
+                19,
+                20
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            },
+            {
+              "split": "train",
+              "sentence": 1074,
+              "span": [
+                27,
+                28
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            }
+          ]
+        },
+        "nonverbal_predication": {
+          "description": "Nonverbal predicate representation",
+          "candidates": 2787,
+          "automatically_assessed": 1300,
+          "conforming": 1295,
+          "flagged": 5,
+          "exception": 376,
+          "unresolved": 1111,
+          "assessed_percent": 46.6451,
+          "flagged_percent_of_assessed": 0.3846,
+          "reasons": {
+            "conforming:nonverbal_predicate_category_retained": 1295,
+            "exception:overt_or_bound_copular_realisation": 376,
+            "flagged:nonverbal_predicate_forced_into_verbal_category": 5,
+            "unresolved:nonverbal_predicative_function_not_explicit": 70,
+            "unresolved:predicative_category_requires_language_review": 270,
+            "unresolved:predicative_span_restructured": 771
+          },
+          "evidence": {
+            "native_gold_dependency": 1068,
+            "native_predicative_function": 1719
+          },
+          "flag_examples": [
+            {
+              "split": "train",
+              "sentence": 239,
+              "span": [
+                5,
+                6
+              ],
+              "governor": null,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "nonverbal_predicate_forced_into_verbal_category"
+            },
+            {
+              "split": "train",
+              "sentence": 614,
+              "span": [
+                2,
+                3
+              ],
+              "governor": null,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "nonverbal_predicate_forced_into_verbal_category"
+            },
+            {
+              "split": "train",
+              "sentence": 2780,
+              "span": [
+                2,
+                3
+              ],
+              "governor": null,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "nonverbal_predicate_forced_into_verbal_category"
+            },
+            {
+              "split": "train",
+              "sentence": 3849,
+              "span": [
+                1,
+                2
+              ],
+              "governor": null,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "nonverbal_predicate_forced_into_verbal_category"
+            },
+            {
+              "split": "train",
+              "sentence": 4343,
+              "span": [
+                1,
+                2
+              ],
+              "governor": null,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "nonverbal_predicate_forced_into_verbal_category"
+            }
+          ]
+        }
+      },
+      "root_errors": {},
+      "category_inventory": {
+        "ADJP": 8393,
+        "ADVP": 3428,
+        "CONJP": 144,
+        "FRAG": 502,
+        "INTJ": 431,
+        "NP": 63975,
+        "NX": 77,
+        "PP": 19175,
+        "PRN": 576,
+        "QP": 187,
+        "S": 13380,
+        "SBAR": 5054,
+        "SBARQ": 23,
+        "SQ": 209,
+        "TOP": 5000,
+        "VP": 12924,
+        "X": 480
+      },
+      "structure_change": {
+        "source_internal_nodes": 257381,
+        "target_internal_nodes": 128958,
+        "matched_unlabelled_spans_with_multiplicity": 120974,
+        "changed_tree_shapes": 5000,
+        "unlabelled_bracket_f1": 0.6262582861165971
+      },
+      "source_evidence_alignment": {
+        "method": "identical_sentence_order",
+        "source_trees": 5000,
+        "native_dependency_sentences": 5000,
+        "aligned": 5000,
+        "unaligned_source_trees": 0,
+        "unaligned_dependency_sentences": 0,
+        "unmatched_source_ordinals_1based": [],
+        "unmatched_dependency_ordinals_1based": [],
+        "native_dependency_sha256": "886b10a61720d8bb5ef994301c2544d748d308e09fc15a728e5fef0caaf3fc84"
+      }
+    },
+    "dev": {
+      "sentences": 500,
+      "tokens": 11301,
+      "source_sha256": "875d6e9912b05e2df4221a29697aeca25a3bfec098abf27730d81ffee2e32bd0",
+      "target_sha256": "606910c62b2c29708fb494aefde625da4b7c5e6e464e97b0bab18038332488cf",
+      "checks": {
+        "verbal_projection": {
+          "description": "Overt verbal projection",
+          "candidates": 1221,
+          "automatically_assessed": 1171,
+          "conforming": 1147,
+          "flagged": 24,
+          "exception": 50,
+          "unresolved": 0,
+          "assessed_percent": 95.905,
+          "flagged_percent_of_assessed": 2.0495,
+          "reasons": {
+            "conforming:adjectival_predicate_projection": 20,
+            "conforming:local_VP_projection": 1127,
+            "exception:bound_or_nonverbal_copular_realisation": 25,
+            "exception:fragment_or_parenthetical_use": 4,
+            "exception:nonfinite_nominal_or_modifier_use": 21,
+            "flagged:finite_verbal_head_without_local_VP": 24
+          },
+          "evidence": {
+            "native_XPOS": 1221
+          },
+          "flag_examples": [
+            {
+              "split": "dev",
+              "sentence": 15,
+              "span": [
+                13,
+                14
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "dev",
+              "sentence": 48,
+              "span": [
+                24,
+                25
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "dev",
+              "sentence": 65,
+              "span": [
+                18,
+                19
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "dev",
+              "sentence": 73,
+              "span": [
+                13,
+                14
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "dev",
+              "sentence": 79,
+              "span": [
+                1,
+                2
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            }
+          ]
+        },
+        "surface_subject": {
+          "description": "Surface-subject placement",
+          "candidates": 677,
+          "automatically_assessed": 677,
+          "conforming": 677,
+          "flagged": 0,
+          "exception": 0,
+          "unresolved": 0,
+          "assessed_percent": 100.0,
+          "flagged_percent_of_assessed": 0.0,
+          "reasons": {
+            "conforming:subject_at_clause_level": 677
+          },
+          "evidence": {
+            "native_gold_dependency": 677
+          },
+          "flag_examples": []
+        },
+        "complement_domain": {
+          "description": "Predicate–complement domain",
+          "candidates": 1771,
+          "automatically_assessed": 895,
+          "conforming": 864,
+          "flagged": 31,
+          "exception": 703,
+          "unresolved": 173,
+          "assessed_percent": 50.5364,
+          "flagged_percent_of_assessed": 3.4637,
+          "reasons": {
+            "conforming:complement_in_governing_VP_chain": 864,
+            "exception:copular_nonverbal_predication": 6,
+            "exception:intervening_surface_subject": 78,
+            "exception:inversion_or_fragment": 4,
+            "exception:native_nonverbal_governor": 274,
+            "exception:nonverbal_or_root_predication": 340,
+            "exception:parenthetical_interruption": 1,
+            "flagged:complement_outside_governing_projection": 31,
+            "unresolved:governor_clause_not_identified": 1,
+            "unresolved:source_relation_does_not_establish_selection": 172
+          },
+          "evidence": {
+            "native_gold_dependency": 1771
+          },
+          "flag_examples": [
+            {
+              "split": "dev",
+              "sentence": 13,
+              "span": [
+                8,
+                11
+              ],
+              "governor": 11,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "dev",
+              "sentence": 52,
+              "span": [
+                5,
+                7
+              ],
+              "governor": 7,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "dev",
+              "sentence": 64,
+              "span": [
+                0,
+                11
+              ],
+              "governor": 12,
+              "role": "COMP",
+              "source_relation": "ccomp",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "dev",
+              "sentence": 67,
+              "span": [
+                26,
+                37
+              ],
+              "governor": 38,
+              "role": "COMP",
+              "source_relation": "ccomp",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "dev",
+              "sentence": 70,
+              "span": [
+                0,
+                2
+              ],
+              "governor": 2,
+              "role": "PRD",
+              "source_relation": "prd",
+              "reason": "complement_outside_governing_projection"
+            }
+          ]
+        },
+        "embedded_clause": {
+          "description": "Embedded clause boundaries",
+          "candidates": 1119,
+          "automatically_assessed": 1108,
+          "conforming": 1108,
+          "flagged": 0,
+          "exception": 0,
+          "unresolved": 11,
+          "assessed_percent": 99.017,
+          "flagged_percent_of_assessed": 0.0,
+          "reasons": {
+            "conforming:SBAR_has_clause_daughter": 403,
+            "conforming:embedded_clause_boundary_preserved": 705,
+            "unresolved:reduced_or_nonfinite_SBAR_requires_review": 11
+          },
+          "evidence": {
+            "native_clause_boundary": 1116,
+            "target_SBAR_shell": 3
+          },
+          "flag_examples": []
+        },
+        "coordination": {
+          "description": "Coordination level and category",
+          "candidates": 184,
+          "automatically_assessed": 56,
+          "conforming": 52,
+          "flagged": 4,
+          "exception": 30,
+          "unresolved": 98,
+          "assessed_percent": 30.4348,
+          "flagged_percent_of_assessed": 7.1429,
+          "reasons": {
+            "conforming:matching_conjunct_level_and_category": 52,
+            "exception:discourse_initial_coordinator": 30,
+            "flagged:mixed_word_and_phrase_coordination_level": 4,
+            "unresolved:conjunct_categories_not_established": 7,
+            "unresolved:coordination_or_fragment_scope_underspecified": 2,
+            "unresolved:two_conjunct_domains_not_identified": 80,
+            "unresolved:unlike_or_shared_head_coordination_requires_review": 9
+          },
+          "evidence": {
+            "native_coordinator_XPOS": 184
+          },
+          "flag_examples": [
+            {
+              "split": "dev",
+              "sentence": 209,
+              "span": [
+                22,
+                23
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "mixed_word_and_phrase_coordination_level"
+            },
+            {
+              "split": "dev",
+              "sentence": 249,
+              "span": [
+                6,
+                7
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "mixed_word_and_phrase_coordination_level"
+            },
+            {
+              "split": "dev",
+              "sentence": 311,
+              "span": [
+                2,
+                3
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "mixed_word_and_phrase_coordination_level"
+            },
+            {
+              "split": "dev",
+              "sentence": 347,
+              "span": [
+                14,
+                15
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "mixed_word_and_phrase_coordination_level"
+            }
+          ]
+        },
+        "nonverbal_predication": {
+          "description": "Nonverbal predicate representation",
+          "candidates": 268,
+          "automatically_assessed": 139,
+          "conforming": 139,
+          "flagged": 0,
+          "exception": 28,
+          "unresolved": 101,
+          "assessed_percent": 51.8657,
+          "flagged_percent_of_assessed": 0.0,
+          "reasons": {
+            "conforming:nonverbal_predicate_category_retained": 139,
+            "exception:overt_or_bound_copular_realisation": 28,
+            "unresolved:nonverbal_predicative_function_not_explicit": 5,
+            "unresolved:predicative_category_requires_language_review": 26,
+            "unresolved:predicative_span_restructured": 70
+          },
+          "evidence": {
+            "native_gold_dependency": 98,
+            "native_predicative_function": 170
+          },
+          "flag_examples": []
+        }
+      },
+      "root_errors": {},
+      "category_inventory": {
+        "ADJP": 795,
+        "ADVP": 359,
+        "CONJP": 10,
+        "FRAG": 62,
+        "INTJ": 41,
+        "NP": 5629,
+        "NX": 6,
+        "PP": 1639,
+        "PRN": 35,
+        "QP": 10,
+        "S": 1183,
+        "SBAR": 414,
+        "SBARQ": 1,
+        "SQ": 28,
+        "TOP": 500,
+        "VP": 1159,
+        "X": 29
+      },
+      "structure_change": {
+        "source_internal_nodes": 22730,
+        "target_internal_nodes": 11400,
+        "matched_unlabelled_spans_with_multiplicity": 10697,
+        "changed_tree_shapes": 500,
+        "unlabelled_bracket_f1": 0.6268385584529739
+      },
+      "source_evidence_alignment": {
+        "method": "identical_sentence_order",
+        "source_trees": 500,
+        "native_dependency_sentences": 500,
+        "aligned": 500,
+        "unaligned_source_trees": 0,
+        "unaligned_dependency_sentences": 0,
+        "unmatched_source_ordinals_1based": [],
+        "unmatched_dependency_ordinals_1based": [],
+        "native_dependency_sha256": "8969bcc65736dcf78e1c874ac87a01c0695556a1d8ec7480d97e89932731f06d"
+      }
+    },
+    "test": {
+      "sentences": 716,
+      "tokens": 16998,
+      "source_sha256": "3c854ee8bbc45f1ffae161c45aee1e40e8eb3651375005259888c15cac42cfb7",
+      "target_sha256": "f1a4b0944e580ff580fda3f67468115d7653c8fd399ab4018007aae5421c5fee",
+      "checks": {
+        "verbal_projection": {
+          "description": "Overt verbal projection",
+          "candidates": 1760,
+          "automatically_assessed": 1701,
+          "conforming": 1673,
+          "flagged": 28,
+          "exception": 59,
+          "unresolved": 0,
+          "assessed_percent": 96.6477,
+          "flagged_percent_of_assessed": 1.6461,
+          "reasons": {
+            "conforming:adjectival_predicate_projection": 42,
+            "conforming:local_VP_projection": 1631,
+            "exception:bound_or_nonverbal_copular_realisation": 19,
+            "exception:fragment_or_parenthetical_use": 7,
+            "exception:nonfinite_nominal_or_modifier_use": 33,
+            "flagged:finite_verbal_head_without_local_VP": 28
+          },
+          "evidence": {
+            "native_XPOS": 1760
+          },
+          "flag_examples": [
+            {
+              "split": "test",
+              "sentence": 15,
+              "span": [
+                3,
+                4
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "test",
+              "sentence": 18,
+              "span": [
+                3,
+                4
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "test",
+              "sentence": 54,
+              "span": [
+                10,
+                11
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "test",
+              "sentence": 80,
+              "span": [
+                24,
+                25
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            },
+            {
+              "split": "test",
+              "sentence": 81,
+              "span": [
+                8,
+                9
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "finite_verbal_head_without_local_VP"
+            }
+          ]
+        },
+        "surface_subject": {
+          "description": "Surface-subject placement",
+          "candidates": 932,
+          "automatically_assessed": 932,
+          "conforming": 932,
+          "flagged": 0,
+          "exception": 0,
+          "unresolved": 0,
+          "assessed_percent": 100.0,
+          "flagged_percent_of_assessed": 0.0,
+          "reasons": {
+            "conforming:subject_at_clause_level": 932
+          },
+          "evidence": {
+            "native_gold_dependency": 932
+          },
+          "flag_examples": []
+        },
+        "complement_domain": {
+          "description": "Predicate–complement domain",
+          "candidates": 2084,
+          "automatically_assessed": 961,
+          "conforming": 916,
+          "flagged": 45,
+          "exception": 752,
+          "unresolved": 371,
+          "assessed_percent": 46.1132,
+          "flagged_percent_of_assessed": 4.6826,
+          "reasons": {
+            "conforming:complement_in_governing_VP_chain": 916,
+            "exception:coordination_scope_requires_review": 1,
+            "exception:copular_nonverbal_predication": 11,
+            "exception:intervening_surface_subject": 65,
+            "exception:native_nonverbal_governor": 247,
+            "exception:nonverbal_or_root_predication": 427,
+            "exception:parenthetical_interruption": 1,
+            "flagged:complement_and_governor_in_different_clauses": 3,
+            "flagged:complement_outside_governing_projection": 42,
+            "unresolved:governing_predicate_not_identified": 1,
+            "unresolved:source_relation_does_not_establish_selection": 370
+          },
+          "evidence": {
+            "native_gold_dependency": 2084
+          },
+          "flag_examples": [
+            {
+              "split": "test",
+              "sentence": 23,
+              "span": [
+                0,
+                11
+              ],
+              "governor": 12,
+              "role": "COMP",
+              "source_relation": "comp",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "test",
+              "sentence": 46,
+              "span": [
+                0,
+                35
+              ],
+              "governor": 36,
+              "role": "COMP",
+              "source_relation": "comp",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "test",
+              "sentence": 58,
+              "span": [
+                0,
+                27
+              ],
+              "governor": 29,
+              "role": "COMP",
+              "source_relation": "ccomp",
+              "reason": "complement_and_governor_in_different_clauses"
+            },
+            {
+              "split": "test",
+              "sentence": 61,
+              "span": [
+                21,
+                40
+              ],
+              "governor": 18,
+              "role": "COMP",
+              "source_relation": "ccomp",
+              "reason": "complement_outside_governing_projection"
+            },
+            {
+              "split": "test",
+              "sentence": 63,
+              "span": [
+                0,
+                9
+              ],
+              "governor": 10,
+              "role": "COMP",
+              "source_relation": "comp",
+              "reason": "complement_outside_governing_projection"
+            }
+          ]
+        },
+        "embedded_clause": {
+          "description": "Embedded clause boundaries",
+          "candidates": 1574,
+          "automatically_assessed": 1567,
+          "conforming": 1565,
+          "flagged": 2,
+          "exception": 0,
+          "unresolved": 7,
+          "assessed_percent": 99.5553,
+          "flagged_percent_of_assessed": 0.1276,
+          "reasons": {
+            "conforming:SBAR_has_clause_daughter": 577,
+            "conforming:embedded_clause_boundary_preserved": 988,
+            "flagged:source_clause_boundary_not_represented": 2,
+            "unresolved:reduced_or_nonfinite_SBAR_requires_review": 7
+          },
+          "evidence": {
+            "native_clause_boundary": 1567,
+            "target_SBAR_shell": 7
+          },
+          "flag_examples": [
+            {
+              "split": "test",
+              "sentence": 405,
+              "span": [
+                3,
+                18
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            },
+            {
+              "split": "test",
+              "sentence": 406,
+              "span": [
+                7,
+                33
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "source_clause_boundary_not_represented"
+            }
+          ]
+        },
+        "coordination": {
+          "description": "Coordination level and category",
+          "candidates": 256,
+          "automatically_assessed": 91,
+          "conforming": 90,
+          "flagged": 1,
+          "exception": 32,
+          "unresolved": 133,
+          "assessed_percent": 35.5469,
+          "flagged_percent_of_assessed": 1.0989,
+          "reasons": {
+            "conforming:matching_conjunct_level_and_category": 90,
+            "exception:discourse_initial_coordinator": 32,
+            "flagged:coordination_mother_category_mismatch": 1,
+            "unresolved:conjunct_categories_not_established": 12,
+            "unresolved:two_conjunct_domains_not_identified": 113,
+            "unresolved:unlike_or_shared_head_coordination_requires_review": 8
+          },
+          "evidence": {
+            "native_coordinator_XPOS": 256
+          },
+          "flag_examples": [
+            {
+              "split": "test",
+              "sentence": 573,
+              "span": [
+                2,
+                3
+              ],
+              "governor": null,
+              "role": "",
+              "source_relation": "",
+              "reason": "coordination_mother_category_mismatch"
+            }
+          ]
+        },
+        "nonverbal_predication": {
+          "description": "Nonverbal predicate representation",
+          "candidates": 352,
+          "automatically_assessed": 196,
+          "conforming": 196,
+          "flagged": 0,
+          "exception": 33,
+          "unresolved": 123,
+          "assessed_percent": 55.6818,
+          "flagged_percent_of_assessed": 0.0,
+          "reasons": {
+            "conforming:nonverbal_predicate_category_retained": 196,
+            "exception:overt_or_bound_copular_realisation": 33,
+            "unresolved:nonverbal_predicative_function_not_explicit": 9,
+            "unresolved:predicative_category_requires_language_review": 43,
+            "unresolved:predicative_span_restructured": 71
+          },
+          "evidence": {
+            "native_gold_dependency": 116,
+            "native_predicative_function": 236
+          },
+          "flag_examples": []
+        }
+      },
+      "root_errors": {},
+      "category_inventory": {
+        "ADJP": 1099,
+        "ADVP": 371,
+        "FRAG": 58,
+        "INTJ": 35,
+        "NP": 8928,
+        "NX": 6,
+        "PP": 2382,
+        "PRN": 88,
+        "QP": 31,
+        "S": 1725,
+        "SBAR": 586,
+        "SBARQ": 6,
+        "SQ": 2,
+        "TOP": 716,
+        "VP": 1672,
+        "X": 43
+      },
+      "structure_change": {
+        "source_internal_nodes": 34050,
+        "target_internal_nodes": 17032,
+        "matched_unlabelled_spans_with_multiplicity": 15977,
+        "changed_tree_shapes": 716,
+        "unlabelled_bracket_f1": 0.625543244195607
+      },
+      "source_evidence_alignment": {
+        "method": "identical_sentence_order",
+        "source_trees": 716,
+        "native_dependency_sentences": 716,
+        "aligned": 716,
+        "unaligned_source_trees": 0,
+        "unaligned_dependency_sentences": 0,
+        "unmatched_source_ordinals_1based": [],
+        "unmatched_dependency_ordinals_1based": [],
+        "native_dependency_sha256": "b4995d38041a702efb330f5c4cb752f267f00957d28038ce7a87ac46e4ec16c0"
+      }
+    }
+  },
+  "input_files": {
+    "train": {
+      "source_file": "train5k.Hebrew.gold.ptb",
+      "source_sha256": "83b6c62757f86909f9b016d592345fec40b65284f7147e19bcce750bd8b0d238",
+      "target_sha256": "40549b8dfde615e02b06388b28ff51eb4d846f94864963527a02f83df0555147"
+    },
+    "dev": {
+      "source_file": "dev.Hebrew.gold.ptb",
+      "source_sha256": "875d6e9912b05e2df4221a29697aeca25a3bfec098abf27730d81ffee2e32bd0",
+      "target_sha256": "606910c62b2c29708fb494aefde625da4b7c5e6e464e97b0bab18038332488cf"
+    },
+    "test": {
+      "source_file": "test.Hebrew.gold.ptb",
+      "source_sha256": "3c854ee8bbc45f1ffae161c45aee1e40e8eb3651375005259888c15cac42cfb7",
+      "target_sha256": "f1a4b0944e580ff580fda3f67468115d7653c8fd399ab4018007aae5421c5fee"
+    }
+  },
+  "audit_source_sha256": {
+    "validation/__init__.py": "b35abf4640ce6cee34bfab1f4c142fe3ba5554d4be52c3708919fde8911c6118",
+    "validation/audit.py": "7da47bc4129e8d72fbaa7c1fbfb5e03a63fe98091e49544a04a45f1de27bac2c",
+    "validation/checks.py": "fba8da357f81074cd2238fba7b190525e934833a2e366dd08787256d7d5937a3",
+    "validation/controls.py": "c09612e30a8e945f778482cfd5fe55943ee31900c740791eed3d443310784a15",
+    "validation/reference.py": "cd101a66b6672cef89d40d68ccb296f75edeb5f62d11a97865e3601ea7fe3c7b",
+    "validation/trees.py": "4734652099fb84f9201bb638a7108f1916be44a657e7baa4aac7c1bc2ba51b1e",
+    "validation/profiles.json": "5562ef7c0b3415d0cb3857dec70259619fb7ec5847ee47b3e57a12d8ccb8387b"
+  }
+}

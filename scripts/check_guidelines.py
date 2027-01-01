@@ -40,7 +40,7 @@ def main():
     assert manifest['source_sha256']==sha256(SOURCE.read_bytes()).hexdigest()
     assert manifest['languages']==LANGUAGES
     documents={name:Document((SITE/name).read_text()) for name in manifest['pages']}
-    assert len(documents)==12
+    assert len(documents)==23
     assert manifest['paired_figures']==30 and manifest['comparison_figures']==8 and manifest['comparison_images']==24
     assert len(manifest['figures'])==38
     for name, doc in documents.items():
@@ -52,7 +52,7 @@ def main():
             if url.scheme or url.netloc:continue
             path=SITE / unquote(url.path or name)
             assert path.is_file(), ('Missing file',name,link)
-            boundary = SITE.parent if name == 'baseline.html' else SITE
+            boundary = SITE.parent if name == 'baseline.html' or name.startswith('validation') else SITE
             assert path.resolve().is_relative_to(boundary.resolve()), ('Site escape',name,link)
             if url.fragment:
                 assert path.suffix=='.html'
@@ -70,6 +70,7 @@ def main():
         assert ident in baseline.ids and title in baseline.text
     for name,doc in documents.items():
         assert 'baseline.html' in doc.links, ('Baseline navigation',name)
+        assert 'validation.html' in doc.links and 'validation-reports.html' in doc.links, ('Validation navigation', name)
         for link in doc.links:
             if urlsplit(link).path == 'baseline.md':
                 assert name == 'baseline.html' and link in doc.downloads, ('Markdown navigation',name,link)
@@ -134,6 +135,6 @@ def main():
     assert len(expected_assets)==54
     assert len(list((SITE/'assets/trees').glob('*.svg')))==30
     assert len(list((SITE/'assets/contrasts').glob('*.svg')))==24
-    print(f'Checked 12 pages and root entries, including HTML baseline and data patches; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
+    print(f'Checked {len(documents)} pages and root entries, including HTML baseline, validation reports and data patches; 8 direct three-way comparisons; 30 complete paired examples; {counts["table"]} tables; 54 source-linked Forest SVGs; all links and anchors. Source SHA256: {manifest["source_sha256"]}')
 
 if __name__=='__main__':main()

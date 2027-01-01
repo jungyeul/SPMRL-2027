@@ -12,3 +12,10 @@
 @media print{.contrast-jump,.figure-controls{display:none}.structural-contrast{break-inside:auto}.contrast-panel{break-inside:avoid}.contrast-panel .tree-frame{overflow:visible;max-height:none}.contrast-panel .tree-frame img{max-width:100%;height:auto}.contrast-brackets:not([open]){display:none}}
 
 .release-note{margin:1.2rem 0 2rem;padding:1rem 1.2rem;border-left:3px solid var(--accent,#176c65);background:#f3f7f6}.release-note h2{margin-top:0;font-size:1.05rem}
+
+/* Structural audit tables and word-free review locations. */
+.audit-navigation { margin: 1.2rem 0; line-height: 2; }
+.validation-audit details { margin: 1rem 0; padding: .8rem 1rem; border: 1px solid var(--rule); border-radius: .35rem; }
+.validation-audit summary { cursor: pointer; font-weight: 600; }
+.validation-audit details[open] > summary { margin-bottom: .8rem; }
+.validation-audit .table-frame td code { overflow-wrap: anywhere; }

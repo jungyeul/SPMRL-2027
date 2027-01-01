@@ -1,0 +1,599 @@
+{
+  "version": "penn-principles-audit-1",
+  "target_release": "0.4-predicate-domains-v1",
+  "reference_manual": {
+    "title": "Bracketing Guidelines for Treebank II Style",
+    "year": 1995,
+    "citation_key": "bies-EtAl:1995",
+    "url": "https://svn.spraakdata.gu.se/repos/richard/pub/kl2013_web/penn-manual.pdf",
+    "sections": [
+      "1.1",
+      "1.2",
+      "1.3",
+      "7",
+      "13",
+      "15"
+    ]
+  },
+  "profiles": {
+    "english": {
+      "verbs": [
+        "VB",
+        "VBD",
+        "VBG",
+        "VBN",
+        "VBP",
+        "VBZ",
+        "MD"
+      ],
+      "finite": [
+        "VBD",
+        "VBP",
+        "VBZ",
+        "MD"
+      ],
+      "nonfinite": [
+        "VBG",
+        "VBN"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "CC"
+      ],
+      "nouns": [
+        "NN",
+        "NNS",
+        "NNP",
+        "NNPS",
+        "PRP",
+        "WP"
+      ],
+      "adjectives": [
+        "JJ",
+        "JJR",
+        "JJS"
+      ],
+      "adpositions": [
+        "IN",
+        "TO"
+      ],
+      "clauses": [
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ",
+        "RRC"
+      ],
+      "source_subjects": [
+        "SBJ"
+      ],
+      "source_predicates": [
+        "PRD"
+      ],
+      "relations": {},
+      "evidence_note": "Function-retaining, overt-terminal English WSJ trees. Unmarked NP and clause complements are identified only as immediate VP dependents with a direct verbal head."
+    },
+    "basque": {
+      "verbs": [
+        "ADI",
+        "ADL",
+        "ADT"
+      ],
+      "finite": [
+        "ADL",
+        "ADT"
+      ],
+      "nonfinite": [
+        "ADI"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "LOT"
+      ],
+      "nouns": [
+        "IZE",
+        "IZEN",
+        "IZEARR",
+        "IZEIZB",
+        "IOR"
+      ],
+      "adjectives": [
+        "ADJ"
+      ],
+      "adpositions": [],
+      "clauses": [
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SUJ"
+      ],
+      "source_predicates": [
+        "ATR"
+      ],
+      "relations": {
+        "ncsubj": "SBJ",
+        "ccomp_subj": "SBJ",
+        "xcomp_subj": "SBJ",
+        "ncobj": "OBJ",
+        "nczobj": "IOBJ",
+        "ccomp_obj": "COMP",
+        "xcomp_obj": "COMP",
+        "ncpred": "PRD"
+      },
+      "evidence_note": "Native gold dependency ncsubj/ncobj/ccomp/xcomp relations; ADI participles are not universally finite."
+    },
+    "french": {
+      "verbs": [
+        "V",
+        "VIMP",
+        "VS",
+        "VINF",
+        "VPP",
+        "VPR"
+      ],
+      "finite": [
+        "V",
+        "VIMP",
+        "VS"
+      ],
+      "nonfinite": [
+        "VINF",
+        "VPP",
+        "VPR"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "CC"
+      ],
+      "nouns": [
+        "NC",
+        "NPP",
+        "PRO",
+        "CLS",
+        "CLO",
+        "CLR",
+        "PROREL",
+        "PROWH"
+      ],
+      "adjectives": [
+        "ADJ",
+        "ADJWH"
+      ],
+      "adpositions": [
+        "P",
+        "P+D",
+        "P+PRO"
+      ],
+      "clauses": [
+        "SENT",
+        "Sint",
+        "Ssub",
+        "Srel",
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SUJ"
+      ],
+      "source_predicates": [
+        "ATS",
+        "ATO"
+      ],
+      "relations": {
+        "suj": "SBJ",
+        "obj": "OBJ",
+        "a_obj": "SELECTED_PP",
+        "de_obj": "SELECTED_PP",
+        "p_obj": "SELECTED_PP",
+        "obj.cpl": "COMP",
+        "ats": "PRD",
+        "ato": "PRD"
+      },
+      "evidence_note": "Native gold suj/obj and selected a_obj/de_obj/p_obj relations; obj.p is adposition-internal and is not classified as a verbal argument. Explicit nonverbal MWE groups and mwehead features distinguish internal verbal-looking components from ordinary clausal predicates.",
+      "nonverbal_mwe": [
+        "MWN",
+        "MWA",
+        "MWADV",
+        "MWP",
+        "MWD",
+        "MWPRO",
+        "MWI",
+        "MWC"
+      ]
+    },
+    "german": {
+      "verbs": [
+        "VVFIN",
+        "VAFIN",
+        "VMFIN",
+        "VVIMP",
+        "VAIMP",
+        "VVINF",
+        "VVIZU",
+        "VVPP",
+        "VAINF",
+        "VAPP",
+        "VMINF",
+        "VMPP"
+      ],
+      "finite": [
+        "VVFIN",
+        "VAFIN",
+        "VMFIN",
+        "VVIMP",
+        "VAIMP"
+      ],
+      "nonfinite": [
+        "VVINF",
+        "VVIZU",
+        "VVPP",
+        "VAINF",
+        "VAPP",
+        "VMINF",
+        "VMPP"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "KON"
+      ],
+      "nouns": [
+        "NN",
+        "NE",
+        "PPER",
+        "PDS",
+        "PIS",
+        "PRELS",
+        "PWS"
+      ],
+      "adjectives": [
+        "ADJA",
+        "ADJD"
+      ],
+      "adpositions": [
+        "APPR",
+        "APPRART",
+        "APPO",
+        "APZR"
+      ],
+      "clauses": [
+        "S",
+        "CS",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SB"
+      ],
+      "source_predicates": [
+        "PD"
+      ],
+      "relations": {
+        "SB": "SBJ",
+        "OA": "OBJ",
+        "OA2": "OBJ",
+        "DA": "IOBJ",
+        "OC": "COMP",
+        "OP": "SELECTED_PP",
+        "PD": "PRD"
+      },
+      "evidence_note": "Native SB/OA/DA/OC/OP/PD relations; SBP logical subjects are distinct from surface SB subjects."
+    },
+    "hebrew": {
+      "verbs": [
+        "VB",
+        "VB_TOINFINITIVE",
+        "BN",
+        "BNT",
+        "MD",
+        "EX",
+        "COP"
+      ],
+      "finite": [
+        "VB",
+        "MD",
+        "EX",
+        "COP"
+      ],
+      "nonfinite": [
+        "VB_TOINFINITIVE",
+        "BN",
+        "BNT"
+      ],
+      "adjectival": [
+        "BN",
+        "BNT"
+      ],
+      "copulas": [
+        "COP",
+        "EX"
+      ],
+      "coordinators": [
+        "CC"
+      ],
+      "nouns": [
+        "NN",
+        "NNT",
+        "NNP",
+        "PRP",
+        "S_PRN",
+        "NN_S_PP"
+      ],
+      "adjectives": [
+        "JJ",
+        "JJT"
+      ],
+      "adpositions": [
+        "IN",
+        "PREPOSITION"
+      ],
+      "clauses": [
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ",
+        "SQBAR",
+        "RRC"
+      ],
+      "source_subjects": [
+        "SUBJ"
+      ],
+      "source_predicates": [
+        "PRD"
+      ],
+      "relations": {
+        "subj": "SBJ",
+        "obj": "OBJ",
+        "comp": "COMP",
+        "ccomp": "COMP",
+        "xcomp": "COMP",
+        "relcomp": "UNCERTAIN_COMP",
+        "prd": "PRD"
+      },
+      "evidence_note": "Native subj/obj/comp/ccomp relations; participial, copular and nonverbal predicates are distinguished."
+    },
+    "hungarian": {
+      "verbs": [
+        "V",
+        "INF"
+      ],
+      "finite": [],
+      "nonfinite": [
+        "INF"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "C",
+        "CONJ"
+      ],
+      "nouns": [
+        "N",
+        "P"
+      ],
+      "adjectives": [
+        "A"
+      ],
+      "adpositions": [
+        "S"
+      ],
+      "clauses": [
+        "CP",
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SUBJ"
+      ],
+      "source_predicates": [
+        "PRED"
+      ],
+      "relations": {
+        "SUBJ": "SBJ",
+        "OBJ": "OBJ",
+        "OBL": "UNCERTAIN_OBLIQUE",
+        "PRED": "PRD"
+      },
+      "evidence_note": "Native SUBJ/OBJ/PRED relations; bare OBL does not establish argument selection. Deleted-node VAN-/ELL- role suffixes remain source evidence."
+    },
+    "korean": {
+      "verbs": [
+        "pvg",
+        "pvd",
+        "xsv"
+      ],
+      "finite": [],
+      "nonfinite": [],
+      "adjectival": [
+        "pvd"
+      ],
+      "copulas": [
+        "jp",
+        "VCP"
+      ],
+      "coordinators": [
+        "jcj"
+      ],
+      "nouns": [
+        "ncn",
+        "ncpa",
+        "ncps",
+        "nq",
+        "nbu",
+        "nbn",
+        "npd",
+        "npp"
+      ],
+      "adjectives": [
+        "pvd",
+        "mma",
+        "mmd",
+        "mmn"
+      ],
+      "adpositions": [],
+      "clauses": [
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SBJ"
+      ],
+      "source_predicates": [
+        "PRD"
+      ],
+      "relations": {
+        "sbj": "SBJ",
+        "obj": "OBJ",
+        "comp": "COMP",
+        "sub": "UNCERTAIN_SUBORDINATE"
+      },
+      "evidence_note": "Native sbj/obj evidence; sub alone does not distinguish an argument clause from an adjunct. Composite XPOS is preserved, and analysed into components only in the audit."
+    },
+    "polish": {
+      "verbs": [
+        "fin",
+        "praet",
+        "bedzie",
+        "impt",
+        "winien",
+        "imps",
+        "inf",
+        "pcon",
+        "pant"
+      ],
+      "finite": [
+        "fin",
+        "praet",
+        "bedzie",
+        "impt",
+        "winien",
+        "imps"
+      ],
+      "nonfinite": [
+        "inf",
+        "pcon",
+        "pant"
+      ],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "conj"
+      ],
+      "nouns": [
+        "subst",
+        "depr",
+        "ppron12",
+        "ppron3",
+        "siebie"
+      ],
+      "adjectives": [
+        "adj",
+        "adja",
+        "adjp",
+        "pact",
+        "ppas"
+      ],
+      "adpositions": [
+        "prep"
+      ],
+      "clauses": [
+        "zdanie",
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ",
+        "fzd"
+      ],
+      "source_subjects": [
+        "subj"
+      ],
+      "source_predicates": [
+        "pred",
+        "pd"
+      ],
+      "relations": {
+        "subj": "SBJ",
+        "obj": "OBJ",
+        "obj_th": "OBJ",
+        "iobj": "IOBJ",
+        "comp": "COMP",
+        "comp_fin": "COMP",
+        "comp_inf": "COMP",
+        "pred": "PRD",
+        "pd": "PRD"
+      },
+      "evidence_note": "Native subj/obj/comp/comp_fin/comp_inf relations. Relations with nonverbal governors are reported separately."
+    },
+    "swedish": {
+      "verbs": [
+        "VB"
+      ],
+      "finite": [],
+      "nonfinite": [],
+      "adjectival": [],
+      "copulas": [],
+      "coordinators": [
+        "KN"
+      ],
+      "nouns": [
+        "NN",
+        "PM",
+        "PN"
+      ],
+      "adjectives": [
+        "JJ",
+        "PC"
+      ],
+      "adpositions": [
+        "PP",
+        "P"
+      ],
+      "clauses": [
+        "S",
+        "SQ",
+        "SINV",
+        "SBAR",
+        "SBARQ"
+      ],
+      "source_subjects": [
+        "SS",
+        "FS",
+        "ES"
+      ],
+      "source_predicates": [
+        "SP"
+      ],
+      "relations": {
+        "SS": "SBJ",
+        "FS": "SBJ",
+        "ES": "SBJ",
+        "OO": "OBJ",
+        "IO": "IOBJ",
+        "OA": "UNCERTAIN_OBLIQUE",
+        "SP": "PRD"
+      },
+      "evidence_note": "Native SS/FS/ES/OO/IO/SP relations; OA is retained as selection-uncertain. VB finiteness is read from native features where present."
+    }
+  }
+}
